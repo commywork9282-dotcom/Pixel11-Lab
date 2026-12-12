@@ -123,6 +123,11 @@ bash start-pixel11.sh --board mp
 bash start-pixel11.sh --state "$HOME/pixel11-data"
 ```
 
+Use `--cache-dir /path/to/cache` to put the factory download cache on a
+different filesystem. This is useful when the guest disk is on a RAM disk
+with a per-user quota. Keep enough space on the filesystem that holds
+`data.qcow2` for apps and their data.
+
 ## If it does not start
 
 - Run `--check` first. It checks basic host requirements without downloading

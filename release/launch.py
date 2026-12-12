@@ -110,7 +110,7 @@ def boot(args, firmware, session):
     boot_log = args.state / "boot.log"
     print(f"Boot log: {boot_log}\nScreen file: {screen}", flush=True)
     dataset = python(LEAN / "factory-disk.py", "--stock", stock,
-                     "--cache", args.state / "factory.bin", "--socket", disk,
+                     "--cache", args.cache_dir / "factory.bin", "--socket", disk,
                      "--odm", RUNTIME / "odm-gpu.img")
     with disk_log.open("w") as output, managed(dataset, stdout=output, stderr=subprocess.STDOUT) as server:
         wait_for_disk(server, disk, disk_log)
@@ -142,6 +142,7 @@ def main():
     base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share"))
     parser = argparse.ArgumentParser(description="Run the Pixel 11 Android 17 guest.")
     parser.add_argument("--state", type=Path, default=base / "pixel11-lab")
+    parser.add_argument("--cache-dir", type=Path, help="store the factory download cache separately from the guest disk")
     parser.add_argument("--board", choices=("dvt", "mp"), default="dvt")
     parser.add_argument("--memory-mib", type=int, default=6144)
     parser.add_argument("--seconds", type=int, default=604800)
@@ -155,7 +156,9 @@ def main():
         print("Host checks passed.")
         return 0
     args.state = args.state.resolve()
+    args.cache_dir = (args.cache_dir or args.state).resolve()
     args.state.mkdir(parents=True, exist_ok=True, mode=0o700)
+    args.cache_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (args.state / "boot.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
