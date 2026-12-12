@@ -127,6 +127,8 @@ def boot(args, firmware, session):
             "--console", session / "console.sock", "--frames", screen, "--touch", touch,
             "--memory-mib", args.memory_mib, "--seconds", args.seconds, "--quiet",
         )
+        if args.internet:
+            command.append("--internet")
         if args.adb_port:
             command.extend(("--adb", str(args.adb_port), "--debug"))
         with managed(command) as guest:
@@ -143,6 +145,7 @@ def main():
     parser.add_argument("--board", choices=("dvt", "mp"), default="dvt")
     parser.add_argument("--memory-mib", type=int, default=6144)
     parser.add_argument("--seconds", type=int, default=604800)
+    parser.add_argument("--internet", action="store_true", help="connect Android through virtual Ethernet")
     parser.add_argument("--adb-port", type=int, choices=range(1024, 65536), metavar="PORT")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--check", action="store_true", help="check this host without downloading firmware")

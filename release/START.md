@@ -2,7 +2,7 @@
 
 [Русская версия](START.ru.md)
 
-Get the archive for your PC from [GitHub Releases](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases/tag/v0.1.0-preview.1).
+Get the archive for your PC from [GitHub Releases](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases).
 Use the `linux-x86_64.tar.gz` asset on Linux or the `windows-wsl2-x86_64.zip`
 asset on Windows. Both include QEMU and lz4. Keep about 16 GB free where the
 guest data will live. The VM uses 6 GiB of RAM by default. Keep the PC online
@@ -71,6 +71,25 @@ For a dependency check, run the following from the same folder. Use
 wsl --distribution Ubuntu-24.04 --exec bash ./start-pixel11.sh --check
 ```
 
+## Internet access
+
+The launcher starts Android offline by default. To connect it through
+virtual Ethernet, stop the VM and run this from the extracted folder on Linux.
+
+```sh
+bash start-pixel11.sh --internet
+```
+
+On Windows, run this in PowerShell from the same folder. Keep the
+`PIXEL11_DISTRO` setting above if you use a named Ubuntu distribution.
+
+```powershell
+& '.\Start Pixel 11.cmd' -Internet
+```
+
+Android gets its network settings automatically. QEMU routes the traffic
+through your PC's connection, including when the PC uses Wi-Fi.
+
 ## First boot
 
 1. Leave the launch terminal open. Preparing the firmware and loading
@@ -78,8 +97,8 @@ wsl --distribution Ubuntu-24.04 --exec bash ./start-pixel11.sh --check
    firmware as Android reads them.
 2. Click and drag in the phone window as you would tap and swipe on a phone.
    Choose a language and region. You can skip copying from another device.
-3. On the Wi-Fi screen choose **Set up offline**, then **Continue**. The
-   virtual phone runs without an internet connection or Google sign-in.
+3. If you launched offline, choose **Set up offline** and then **Continue**
+   on the Wi-Fi screen.
 4. Finish the remaining setup prompts. On the home screen, swipe up to see
    the apps and open **Settings**.
 

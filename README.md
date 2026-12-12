@@ -6,7 +6,7 @@ how a screen actually looks and moves.
 
 The build runs on x86-64 Linux. Pixel Launcher, SystemUI and Settings work.
 QEMU provides the devices the guest needs, and the lab uses a test KeyMint
-service. The guest stays offline.
+service. The launcher can connect the guest through virtual Ethernet.
 
 ## Downloads
 

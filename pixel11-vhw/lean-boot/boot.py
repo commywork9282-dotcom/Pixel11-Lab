@@ -72,8 +72,9 @@ def main():
     parser.add_argument("--screen", type=Path, help="VNC socket for viewer.py")
     parser.add_argument("--touch", type=Path, help="second QEMU control socket, for viewer.py")
     parser.add_argument("--cpu", default="max,sve-max-vq=1,sme=off,pmu=off")
+    parser.add_argument("--internet", action="store_true", help="attach virtual Ethernet with internet access")
     parser.add_argument("--adb", type=int, metavar="PORT",
-                        help="adb on this host's 127.0.0.1:PORT; the guest network reaches nothing else")
+                        help="forward this host's 127.0.0.1:PORT to guest adb")
     parser.add_argument("--graphics", choices=("gpu", "cpu"),
                         help="screen and touch; gpu draws on the host's graphics card and needs the gpu /odm layer")
     parser.add_argument("--frames", type=Path, help="file that always holds the guest's current screen, for viewer.py")
@@ -148,8 +149,11 @@ def main():
         if args.screen:
             command[command.index("-display"):command.index("-display") + 2] = []
             command += ["-vnc", f"unix:{args.screen},share=ignore"]
-        if args.adb:
-            command += ["-netdev", f"user,id=net,restrict=on,hostfwd=tcp:127.0.0.1:{args.adb}-:5555",
+        if args.internet or args.adb:
+            network = "user,id=net" if args.internet else "user,id=net,restrict=on"
+            if args.adb:
+                network += f",hostfwd=tcp:127.0.0.1:{args.adb}-:5555"
+            command += ["-netdev", network,
                         "-device", "virtio-net-pci,netdev=net,bus=pcie.0,addr=4"]
         for device in devices:
             command += ["-device", device]

@@ -23,7 +23,7 @@ The lab adds one thing to the disk, an `odm` partition. It is listed in a replac
 | Bluetooth | Declared but off: there is no radio. Settings crashes on three pages when it is declared absent: Connected devices, Sound and Accessibility. |
 | Battery | Reported as full and on mains. |
 | `com.android.pixeldisplayservice` | Uninstalled for user 0. It needs the panel's HAL and otherwise crashes and restarts for ever. |
-| Network | Isolated. Only adb on `127.0.0.1:5555` reaches the guest. Google's setup wizard was skipped through settings, and no terms were accepted. |
+| Network | `--internet` connects virtio Ethernet to QEMU's user-mode network. Without it, the guest runs offline. `--adb` optionally forwards a loopback port to the guest. |
 
 The open guest parts come from Cuttlefish build 17174557 (`aosp_cf_arm64_only_phone`). They are drivers and test HALs; no part of the system image or the interface is replaced.
 

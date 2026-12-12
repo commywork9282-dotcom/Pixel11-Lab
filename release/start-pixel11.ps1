@@ -1,4 +1,4 @@
-param([switch]$Check)
+param([switch]$Check, [switch]$Internet)
 
 $ErrorActionPreference = 'Stop'
 $distro = if ($env:PIXEL11_DISTRO) { $env:PIXEL11_DISTRO } else { 'Ubuntu' }
@@ -16,6 +16,7 @@ try {
     }
     $launchArgs = @()
     if ($Check) { $launchArgs += '--check' }
+    if ($Internet) { $launchArgs += '--internet' }
     & wsl.exe --distribution $distro --exec bash ./start-pixel11.sh @launchArgs
     exit $LASTEXITCODE
 } finally {
