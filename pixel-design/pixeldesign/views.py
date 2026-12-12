@@ -1,4 +1,3 @@
-"""What is on the screen, as a list of elements with sizes in dp: the window manager's own dump, joined with accessibility text and the pixels."""
 import io, re, struct, zipfile
 import numpy as np
 from . import device as dev
@@ -6,7 +5,6 @@ from .device import DENSITY as D
 
 
 class Reader:
-    """android.view.ViewHierarchyEncoder's stream: a type letter, then the value; a map ends at key 0."""
     def __init__(self, b): self.b, self.p = b, 0
 
     def num(self, f):
@@ -73,7 +71,6 @@ def walk(v, out, window, ox, oy, sx, sy, alpha, depth, clip):
 
 
 def windows():
-    """Every visible window's views, flat and in drawing order."""
     b = dev.adb("exec-out", "cmd window dump-visible-window-views", raw=True, timeout=30)
     try: z = zipfile.ZipFile(io.BytesIO(b))
     except zipfile.BadZipFile: raise dev.PixelError("the guest gave no view dump: %r" % b[:200])
@@ -99,7 +96,6 @@ def far(a, b): return int(np.abs(np.asarray(a, int) - np.asarray(b, int)).max())
 
 
 def radius(inside, side):
-    """The radius that best fits a corner. inside[y][x] is true for the shape's pixels, the corner at 0,0."""
     n = min(inside.shape[0], inside.shape[1])
     first = np.array([int(np.argmax(r)) if r.any() else n for r in inside[:n]], float)
     if n < 2: return 0.0
@@ -114,7 +110,6 @@ def radius(inside, side):
 
 
 def mode(p):
-    """The commonest colour of some pixels, and the share of them that have it."""
     q, c = np.unique(p.reshape(-1, 3) >> 1, axis=0, return_counts=True)
     top = q[c.argmax()] * 2
     near = p.reshape(-1, 3)[np.abs(p.reshape(-1, 3).astype(int) - top).max(1) <= 3]
@@ -122,7 +117,6 @@ def mode(p):
 
 
 def surface(img, rect):
-    """The plain-coloured shape that fills a box or most of it, if it stands out from what is around: colour, box, corner radii, all in pixels."""
     H, W = img.shape[:2]
     l, t, r, b = (int(round(v)) for v in (rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3]))
     l, t, r, b = max(l, 0), max(t, 0), min(r, W), min(b, H)
@@ -157,7 +151,6 @@ def surface(img, rect):
 
 
 def ink(img, rect, fill=None):
-    """The colour furthest from the background in a box: what its text or icon is drawn in."""
     ix, iy = rect[2] * 0.15, rect[3] * 0.15
     l, t, r, b = (int(v) for v in (max(rect[0] + ix, 0), max(rect[1] + iy, 0), rect[0] + rect[2] - ix, rect[1] + rect[3] - iy))
     p = img[t:b, l:r].reshape(-1, 3).astype(int)
@@ -172,7 +165,6 @@ def ink(img, rect, fill=None):
 
 
 def elements(img=None, text=True):
-    """All visible elements. Each: window, class, id, text, rect in dp, and what is known of padding, type, colour, surface."""
     views = [e for e in windows() if e["shown"] and e["rect"][2] >= 1 and e["rect"][3] >= 1]
     shade = {"NotificationShade", "StatusBar"}
     if any(e["window"] == "NotificationShade" for e in views) and dev.foreground() == "NotificationShade":
@@ -275,7 +267,6 @@ def describe(e, roles=None):
 
 
 def plain(e):
-    """A wrapper that says nothing about the design."""
     return not (e["text"] or e["desc"] or "fill" in e or "sp" in e or "ink" in e or any(e["pad"]) or e["elevation"] or e["clickable"] or (e["id"] and any(e["margin"])) or "Image" in e["class"])
 
 

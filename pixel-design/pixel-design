@@ -1,5 +1,11 @@
 #!/usr/bin/python3
-"""Design instrument over the virtual Pixel 11.
+import os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pixeldesign import device as dev
+
+
+HELP = """Design instrument over the virtual Pixel 11.
 
   pixel-design status
   pixel-design screen [NAME]                 screenshot
@@ -22,14 +28,10 @@
 
 An action is one argument: pixel-design do "open settings:display" "tap Dark theme"
 """
-import os, sys
-sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pixeldesign import device as dev
 
 
 def main(a):
-    if not a or a[0] in ("-h", "--help", "help"): print(__doc__); return 0
+    if not a or a[0] in ("-h", "--help", "help"): print(HELP); return 0
     verb, rest = a[0], a[1:]
     if verb == "mcp":
         from pixeldesign import mcp
@@ -62,7 +64,7 @@ def main(a):
         from pixeldesign import icons
         if rest[1] == "find" and len(rest) > 2: r = icons.search(rest[0], " ".join(rest[2:])), []
         else: r = icons.icon(rest[0], [x for x in rest[1:] if x not in ("light", "dark")], True if "dark" in rest else False if "light" in rest else None, pairs.get("state", ""))
-    else: print(__doc__, file=sys.stderr); return 2
+    else: print(HELP, file=sys.stderr); return 2
     print(r[0])
     return 0
 

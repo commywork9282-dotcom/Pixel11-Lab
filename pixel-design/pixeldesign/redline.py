@@ -1,4 +1,3 @@
-"""A redline: the screen with every element's box, its size, and the gaps between neighbours drawn on it, as in a designer's handoff."""
 import re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -16,7 +15,6 @@ def kind(e):
 
 
 def parents(els):
-    """Index of each element's parent in the flat, drawn-order list (-1 for a window's root)."""
     out, stack, window = [], [], None
     for i, e in enumerate(els):
         if e["window"] != window: window, stack = e["window"], []
@@ -31,7 +29,6 @@ def inside(r, box, slack=1):
 
 
 def gaps(els, par, chosen):
-    """Gaps between neighbouring children of one parent: [(a, b, axis, gap px)], a before b."""
     kids = {}
     for i in chosen: kids.setdefault(par[i], []).append(i)
     out = []
@@ -71,7 +68,6 @@ def name_of(e):
 
 
 def redline(target=None):
-    """target: None for the whole screen, text/description/id of one element, or x,y,w,h in dp."""
     dev.ready()
     img = dev.screenshot()
     roles = tok.by_colour()

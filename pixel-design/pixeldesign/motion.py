@@ -1,4 +1,3 @@
-"""Animations: played slowly, filmed from the host's side of the display, and put on one sheet."""
 import os, re, subprocess, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +8,6 @@ STEP = 4
 
 
 def film(action, slow=5, area=None):
-    """The picture before an action, and the frames of it as [(seconds since the first change, image array)]. area: x, y, w, h in pixels."""
     step = 1 if area else STEP
     frames = dev.Frames()
     cmd = dev.command(action)

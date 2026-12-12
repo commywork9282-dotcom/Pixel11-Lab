@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Type commands on the guest serial console; print what came back. con.py SECONDS CMD..."""
 import socket,sys,time,threading,re
 s=socket.socket(socket.AF_UNIX); s.connect('/tmp/claude-1000/s/425897342529/scratchpad/work/con.sock'); s.settimeout(30)
 out=bytearray()

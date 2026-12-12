@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Inspect concatenated FDTs and Android DTBO v0 entries."""
-
 import argparse
 import json
 import re
@@ -139,7 +137,7 @@ def summarize(blob, *, include_nodes):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Inspect concatenated FDTs and Android DTBO v0 entries.')
     parser.add_argument("--dtb", type=Path, required=True)
     parser.add_argument("--dtbo", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

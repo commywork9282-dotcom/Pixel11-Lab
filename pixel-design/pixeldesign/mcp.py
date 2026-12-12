@@ -1,4 +1,3 @@
-"""The MCP server: newline-delimited JSON-RPC on stdin and stdout. Nothing but answers may go to stdout."""
 import base64, io, json, sys, traceback
 from . import device as dev, icons, redline, tools
 

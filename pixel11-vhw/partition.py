@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Read selected EROFS paths from a stored factory partition over HTTPS."""
-
 import argparse
 import json
 import os
@@ -34,7 +32,7 @@ class RangeRequest(socketserver.StreamRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Read selected EROFS paths from a stored factory partition over HTTPS.')
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--helper", type=Path, required=True, help="compiled range-image.c")
     parser.add_argument("--dump-erofs", default="dump.erofs")

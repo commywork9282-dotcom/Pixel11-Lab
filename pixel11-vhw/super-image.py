@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Build and verify a sparse raw CUBS super image from verified factory members."""
-
 import argparse
 import hashlib
 import json
@@ -233,7 +231,7 @@ def verify(stock, image):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Build and verify a sparse raw CUBS super image from verified factory members.')
     parser.add_argument("action", choices=("build", "verify"))
     parser.add_argument("--stock", type=Path, required=True)
     parser.add_argument("--image", type=Path, required=True)

@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Check the stock driver's mailbox initialization against an experimental trace."""
-
 import argparse
 import re
 from pathlib import Path
@@ -30,7 +28,7 @@ def expected_init(major, global_addr, client_addr, first_index):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Check the stock driver's mailbox initialization against an experimental trace.")
     parser.add_argument("trace", type=Path)
     parser.add_argument("--major", type=int, choices=(1, 2, 3), required=True)
     parser.add_argument("--scope", choices=("sc", "adsp", "adsp-ambss"), default="sc")

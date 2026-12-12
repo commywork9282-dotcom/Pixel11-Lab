@@ -1,4 +1,3 @@
-"""Icons and other drawables: drawn by Android itself, and vectors written out as SVG."""
 import json, os, re
 from PIL import Image, ImageDraw, ImageFont
 from . import device as dev, tokens as tok
@@ -7,7 +6,6 @@ TMP = "/data/local/tmp/pd-draw"
 
 
 def names(pkg):
-    """Every drawable name of a package. Kept in out/, as asking takes a few seconds and the firmware does not change."""
     pkg = tok.package(pkg)
     cache = os.path.join(dev.OUT, ".cache", "drawables-%s.json" % pkg)
     if os.path.exists(cache): return json.load(open(cache))
@@ -27,7 +25,6 @@ def search(pkg, word, limit=150):
 
 
 def tree(text):
-    """The probe's XML listing (one element a line, two spaces of indent a level; a value may run over lines) as nested [tag, attrs, children]."""
     root, stack = [None, {}, []], []
     for m in re.finditer(r'^( *)<([\w:.-]+)((?:\s+[\w:^-]+="[^"]*")*)\s*>', text, re.M):
         depth = len(m.group(1)) // 2
@@ -48,7 +45,6 @@ NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|[A-Za-z]")
 
 
 def path(d):
-    """Android path data as strict SVG: Android takes arc flags written as 1.0, SVG readers want 0 or 1."""
     d = d.split(" = ")[-1].strip()
     if not re.search(r"[Aa]", d): return d
     out, cmd, k = [], None, 0
@@ -70,7 +66,6 @@ class Svg:
         self.pkg, self.defs, self.notes, self.n, self.colours = pkg, [], [], 0, set()
 
     def paint(self, v, tinted):
-        """fill or stroke: (svg colour, opacity, note)."""
         if v is None or v in ("@null", "#00000000"): return "none", 1.0
         val = v.split(" = ")[-1].strip()
         if re.fullmatch(r"#[0-9a-fA-F]{8}", val):
@@ -160,7 +155,6 @@ class Svg:
 
 
 def svg(pkg, xml):
-    """(svg text, width dp, height dp, notes) of a vector drawable listed by the probe, or None if it is no vector."""
     t, outer = tree(xml), []
     while t and t[0] != "vector" and len(outer) < 4:
         if t[0] == "layer-list":
@@ -196,7 +190,6 @@ def svg(pkg, xml):
 
 
 def icon(pkg, wanted, dark=None, state="", px=384, into=None):
-    """Draws drawables as the system does, and writes vectors out as SVG. wanted: names, mipmap/NAME, or app:PACKAGE for an app's icon."""
     dev.ready()
     pkg = tok.package(pkg)
     if dark is None: dark = dev.night()

@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Read-only NBD export of a 4K-sector GPT disk built from original CUBS images.
-
-Small partitions come from extracted factory members. 'super' uses the project's
-liblp layout, with payload bytes fetched on demand from Google's archive and
-cached in a sparse file. misc, metadata and userdata are blank, like a wiped phone.
-The partition order and LBAs are the lab's own, not the physical UFS layout.
-"""
-
 import argparse
 import http.client
 import runpy
@@ -40,8 +32,6 @@ FACTORY_PARTITIONS = {
 
 
 class Remote:
-    """Factory archive ranges, cached by chunk in a sparse file."""
-
     def __init__(self, cache):
         self.size = factory_reader().size
         self.url = urlsplit(URL)
@@ -244,7 +234,16 @@ def serve(conn, total, extents):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            'Read-only NBD export of a 4K-sector GPT disk built from original CUBS images.\n'
+            '\n'
+            "Small partitions come from extracted factory members. 'super' uses the project's\n"
+            "liblp layout, with payload bytes fetched on demand from Google's archive and\n"
+            'cached in a sparse file. misc, metadata and userdata are blank, like a wiped phone.\n'
+            "The partition order and LBAs are the lab's own, not the physical UFS layout.\n"
+        )
+    )
     parser.add_argument("--stock", type=Path, nargs="+", required=True)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--socket", type=Path, required=True)

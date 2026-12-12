@@ -1,4 +1,3 @@
-"""The guest machine itself: started as a user service, so that it outlives whoever started it."""
 import os, re, subprocess, time
 from . import device as dev
 
@@ -75,7 +74,6 @@ def pipe(first, second):
 
 
 def save():
-    """Copy the guest's files, its disk included, from memory to the 2 TB disk, so that they survive a restart of the PC."""
     if alive(): raise dev.PixelError("stop the guest first (vm stop): its disk changes while it runs")
     gone = [p for p in (LAB + "/work/up.sh", DATA) if not os.path.exists(p)]
     if gone: raise dev.PixelError("nothing to save, these are missing: " + ", ".join(gone))
@@ -94,7 +92,6 @@ def save():
 
 
 def restore():
-    """Put back whatever is missing from the saved copy. Files that are there already are kept as they are."""
     if alive(): raise dev.PixelError("the guest is running")
     if not os.path.exists(ARCHIVE): raise dev.PixelError("no saved copy at %s. Is the 2 TB disk mounted?" % ARCHIVE)
     t0 = time.time()

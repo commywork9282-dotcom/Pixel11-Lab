@@ -1,4 +1,3 @@
-"""Which curve an animation follows: its progress measured frame by frame, then fitted to Google's named easings and to springs."""
 import json, os, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +8,6 @@ LINEAR = {"linear": {"cubicBezier": [0, 0, 1, 1]}}
 
 
 def bezier_table(x1, y1, x2, y2, n=2001):
-    """y at evenly spaced x for a cubic Bézier from 0,0 to 1,1, as Android's PathInterpolator samples it."""
     s = np.linspace(0, 1, 20001)
     bx = 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s ** 2 * x2 + s ** 3
     by = 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s ** 2 * y2 + s ** 3
@@ -17,7 +15,6 @@ def bezier_table(x1, y1, x2, y2, n=2001):
 
 
 def path_table(d, n=2001):
-    """y at evenly spaced x for an SVG path of cubic segments, as in a PathInterpolator's pathData."""
     nums = [float(v) for v in re.findall(r"-?[\d.]+(?:e-?\d+)?", d)]
     p0, xs, ys = nums[:2], [], []
     rest = nums[2:]
@@ -36,7 +33,6 @@ _EASINGS = None
 
 
 def easings():
-    """name: table, for the firmware's own easings (kit/tokens/motion.json) and linear; names of identical curves joined by =."""
     global _EASINGS
     if _EASINGS is not None: return _EASINGS
     try: e = json.load(open(os.path.join(dev.KIT, "tokens", "motion.json")))["easings"]
@@ -53,7 +49,6 @@ def easings():
 
 
 def spring(t, stiffness, zeta):
-    """Position of a spring released at rest from 0 towards 1, for mass 1, as Android's SpringForce moves it."""
     w = np.sqrt(stiffness)
     t = np.maximum(t, 0)
     if zeta < 1:
@@ -66,8 +61,6 @@ def spring(t, stiffness, zeta):
 
 
 def shift(p, q, lo, hi):
-    """The s in [lo, hi] for which p[i] best matches q[i + s], to a tenth of a pixel, and how badly.
-    What comes in from beyond the end counts as background, so that an empty overlap cannot match."""
     n = len(p)
     bg = np.median(np.concatenate([q[:max(1, n // 20)], q[-max(1, n // 20):]]))
     errs, ss = [], np.arange(int(np.floor(lo)), int(np.ceil(hi)) + 1)
@@ -86,8 +79,6 @@ def shift(p, q, lo, hi):
 
 
 def progress(before, frames, step):
-    """Ways of saying how far along each frame is, 0 before and 1 at the end: [(progress, how measured)].
-    The colour blend from the first picture to the last always; movement along an axis too where the picture slides."""
     B, E = before.astype(np.float32), frames[-1].astype(np.float32)
     d = E - B
     m = np.abs(d).max(2) > 20
@@ -96,7 +87,6 @@ def progress(before, frames, step):
     blend = np.array([((f.astype(np.float32)[m] - B[m]) * d[m]).sum() / dd for f in frames])
     ys, xs = np.where(m)
     def prof(img, axis):
-        """Brightness along one axis, across only the part that changes."""
         g = img.astype(np.float32).mean(2)
         return g[:, xs.min():xs.max() + 1].mean(1) if axis == 0 else g[ys.min():ys.max() + 1, :].mean(0)
     best = None
@@ -129,8 +119,6 @@ DURATIONS = np.concatenate([np.arange(0.03, 0.5, 0.005), np.arange(0.5, 1.2, 0.0
 STIFF = np.geomspace(40, 6000, 90)
 ZETA = np.round(np.arange(0.3, 1.001, 0.025), 3)
 def fit(t, y):
-    """Best easing+duration and best spring for progress y at times t (seconds, at normal speed, the first changed frame at 0).
-    The curve may begin up to 60 ms before the first frame that changed, or later than it, when something small (a ripple) comes first."""
     t, y = np.asarray(t, float), np.asarray(y, float)
     t, y = np.concatenate([t, t[-1] + np.arange(1, 13) * 0.025]), np.concatenate([y, np.ones(12)])
     DELAYS = np.arange(-0.06, min(0.5, 0.6 * t[-13]) + 0.0001, 0.004)
@@ -157,7 +145,6 @@ def fit(t, y):
 
 
 def named(kind, value, more=None):
-    """The firmware's name for a duration or a spring, when one is close."""
     try: m = json.load(open(os.path.join(dev.KIT, "tokens", "motion.json")))
     except (OSError, ValueError): return ""
     if kind == "duration":
@@ -212,7 +199,6 @@ def plot(t, y, fits, how):
 
 
 def study(before, got, slow, step):
-    """Lines of text and a plot, or ([], None) if the change is too small to measure."""
     frames = [f for _, f in got]
     ways = progress(before, frames, step)
     if not ways or len(got) < 4: return ["curve: too few frames or too small a change to fit one"], None

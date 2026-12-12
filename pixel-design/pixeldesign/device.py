@@ -1,4 +1,3 @@
-"""The guest phone: adb, screen frames, input, and getting it to a given screen."""
 import io, json, mmap, os, re, struct, subprocess, time, zlib
 import xml.etree.ElementTree as ET
 import numpy as np
@@ -31,7 +30,6 @@ def sh(cmd, timeout=60): return adb("shell", cmd, timeout=timeout)
 
 
 def ready():
-    """Connected and booted, or a PixelError that says what to do."""
     for again in range(2):
         try:
             if adb("shell", "getprop sys.boot_completed", timeout=10).strip() == "1": return True
@@ -46,7 +44,6 @@ def quote(s): return "'" + s.replace("'", "'\\''") + "'"
 
 
 def screenshot():
-    """What the apps draw, as an RGB image of 1080x2424: no cutout and no rounded display corners in it."""
     b = adb("exec-out", "screencap", raw=True, timeout=30)
     if len(b) < 16: raise PixelError("no screenshot")
     w, h, fmt, _ = struct.unpack_from("<4I", b)
@@ -55,7 +52,6 @@ def screenshot():
 
 
 class Frames:
-    """The host side of the guest's display, for following movement. seq is odd while a frame is being written."""
     def __init__(self):
         try: fd = os.open(FRAMES, os.O_RDONLY)
         except OSError: raise PixelError("no live frames at %s: was the guest started with --frames?" % FRAMES)
@@ -79,7 +75,6 @@ class Frames:
 
 
 def settle(quiet=0.8, limit=12.0):
-    """Waits until the picture has stopped changing. Returns seconds waited."""
     t0 = time.time()
     try: f = Frames()
     except PixelError:
@@ -119,7 +114,6 @@ def collapse(): sh("cmd statusbar collapse")
 
 
 def go(place):
-    """The shell command that brings a place up. The shade is put away first, so that places do not depend on one another."""
     p = place.strip()
     k = p.lower().replace(" ", "_").replace("-", "_")
     shut = "cmd statusbar collapse; "
@@ -146,7 +140,6 @@ def px(dp): return int(round(float(dp) * DENSITY))
 
 
 def nodes(limit=40):
-    """The accessibility tree of every window, as plain dicts: text is here and nowhere else."""
     b = adb("exec-out", "uiautomator dump --windows /data/local/tmp/pd-ui.xml >/dev/null 2>&1; cat /data/local/tmp/pd-ui.xml; rm -f /data/local/tmp/pd-ui.xml", raw=True, timeout=limit)
     try: root = ET.fromstring(b)
     except ET.ParseError: return []
@@ -162,12 +155,10 @@ def nodes(limit=40):
 
 
 def plain(s):
-    """For comparing: Google writes curly quotes, people type straight ones."""
     return s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').strip().lower()
 
 
 def locate(what):
-    """Pixel centre of something named by its text, description or id, or of 'X,Y' in dp."""
     m = re.fullmatch(r"\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*", what)
     if m: return px(m.group(1)), px(m.group(2))
     w = plain(what)
@@ -183,8 +174,6 @@ def locate(what):
 
 
 def command(action):
-    """One action, written as text, as a shell command:
-    open PLACE | tap WHAT | hold WHAT | swipe X1,Y1 X2,Y2 [MS] | scroll up/down | key NAME | type TEXT      (WHAT: a name on screen, or X,Y in dp)"""
     verb, _, rest = action.strip().partition(" ")
     verb, rest = verb.lower(), rest.strip()
     if verb == "open": return go(rest)
@@ -204,11 +193,14 @@ def command(action):
         if k not in KEYS: raise PixelError("no key %r; there are: %s" % (rest, ", ".join(KEYS)))
         return "input keyevent %d" % KEYS[k]
     if verb == "type": return "input text " + quote(rest.replace(" ", "%s"))
-    raise PixelError("unknown action %r. " % action + command.__doc__)
+    raise PixelError(
+        "unknown action %r. One action, written as text, as a shell command:\n"
+        "open PLACE | tap WHAT | hold WHAT | swipe X1,Y1 X2,Y2 [MS] | scroll up/down | "
+        "key NAME | type TEXT      (WHAT: a name on screen, or X,Y in dp)" % action
+    )
 
 
 def do(actions):
-    """Runs actions one after the other, waiting for the screen to rest in between."""
     for a in [actions] if isinstance(actions, str) else actions:
         out = sh("{ %s\n} 2>&1" % command(a), timeout=60)
         if re.search(r"^Error|^Exception occurred|No activities found|does not exist", out, re.M): raise PixelError("%s: %s" % (a, "that package has nothing to open" if "Bad component name: No" in out else out.strip()[:300]))

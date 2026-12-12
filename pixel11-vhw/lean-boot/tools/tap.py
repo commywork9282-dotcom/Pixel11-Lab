@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""tap.py X Y | tap.py X1 Y1 X2 Y2 [MS]: touch the guest screen (pixels of 1080x2424)"""
 import socket,json,sys,time
 s=socket.socket(socket.AF_UNIX); s.connect('/tmp/claude-1000/s/425897342529/scratchpad/work/qmp.sock'); s.settimeout(30); f=s.makefile('rw'); f.readline()
 def q(c,**a):

@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Derive a device tree that lists only hardware the QEMU machine really has.
-
-Starts from a composed stock CUBS tree. Every node with a 'compatible' is set to
-status = "disabled" unless it is on the keep list, so no stock driver touches an
-unimplemented MMIO block. Factory images are only read.
-"""
-
 import argparse
 import subprocess
 import sys
@@ -63,7 +56,15 @@ def irq_map(gic, parent_cells):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            'Derive a device tree that lists only hardware the QEMU machine really has.\n'
+            '\n'
+            "Starts from a composed stock CUBS tree. Every node with a 'compatible' is set to\n"
+            'status = "disabled" unless it is on the keep list, so no stock driver touches an\n'
+            'unimplemented MMIO block. Factory images are only read.\n'
+        )
+    )
     parser.add_argument("--dtb", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--keep", nargs="*", default=[], help="extra compatibles to leave enabled")

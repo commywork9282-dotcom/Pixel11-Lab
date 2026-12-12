@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Build the lab's read-only /odm image: open replacements for hardware the lab lacks.
-
-Factory images stay untouched. /odm is Android's own override layer; the factory
-system image ships it as links into /vendor/odm, which the layer copies verbatim.
-Every file gets the label the stock policy already assigns to that role.
-"""
-
 import argparse
 import io
 import json
@@ -22,7 +15,6 @@ SELINUX_FILES = {
 
 
 def label(path, kind):
-    """Labels from the stock plat_file_contexts rules for /odm; kind overrides for executables."""
     if kind:
         return kind
     if path.startswith("etc/selinux/") and path.rsplit("/", 1)[1] in SELINUX_FILES:
@@ -41,7 +33,15 @@ def label(path, kind):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Build the lab's read-only /odm image: open replacements for hardware the lab lacks.\n"
+            '\n'
+            "Factory images stay untouched. /odm is Android's own override layer; the factory\n"
+            'system image ships it as links into /vendor/odm, which the layer copies verbatim.\n'
+            'Every file gets the label the stock policy already assigns to that role.\n'
+        )
+    )
     parser.add_argument("--plan", type=Path, required=True, help="JSON: list of {path, from|text, mode, label}")
     parser.add_argument("--root", type=Path, required=True, help="base directory for relative 'from' paths")
     parser.add_argument("--output", type=Path, required=True)

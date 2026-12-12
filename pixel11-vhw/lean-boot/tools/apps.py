@@ -1,4 +1,3 @@
-"""Start every launcher app, time it, keep a picture of the screen, note crashes and ANRs."""
 import subprocess,sys,time,re,json
 from PIL import Image
 S='/tmp/claude-1000/s/425897342529/scratchpad'

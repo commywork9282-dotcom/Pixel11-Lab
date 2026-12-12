@@ -1,4 +1,3 @@
-"""Design values of the firmware: the colours in force now, and every named colour, size, duration and style."""
 import glob, json, os, re, tempfile
 from . import device as dev
 
@@ -14,7 +13,6 @@ TONES = ["system_%s_%d" % (p, t) for p in ("accent1", "accent2", "accent3", "neu
 
 
 def lookup(names):
-    """Framework colours as the window manager resolves them now: the wallpaper's colours are visible only there, not to the probe."""
     out = {}
     for i in range(0, len(names), 60):
         part = " ".join(names[i:i + 60])
@@ -24,7 +22,6 @@ def lookup(names):
 
 
 def roles():
-    """Material roles in force now, by the names Material uses: primary, onSurface..."""
     return {n[13].lower() + n[14:]: c for n, c in lookup(["materialColor" + r for r in ROLES]).items()}
 
 
@@ -33,7 +30,6 @@ ORDER = ["surface", "background", "surfaceContainer", "surfaceContainerHigh", "s
 
 
 def by_colour(r=None):
-    """RRGGBB -> role, the most likely first where several share a colour."""
     r = r or roles()
     out = {}
     for n in ORDER + sorted(r):
@@ -66,7 +62,6 @@ _OVERLAYS = None
 
 
 def overlays():
-    """Paths of the overlays on the framework that are in force, lowest priority first, as the probe needs them."""
     global _OVERLAYS
     if _OVERLAYS is None:
         got = dev.sh("for n in $(cmd overlay list android | sed -n 's/^\\[x\\] //p'); do cmd overlay dump $n | grep -m1 mBaseCodePath | sed 's/.*: //'; done", timeout=60)
@@ -86,7 +81,6 @@ def package(p): return PACKAGES.get(p.lower(), p)
 
 
 def resource(pkg, kind, names):
-    """kind: style, theme, xml or names. See probe/Probe.java."""
     pkg = package(pkg)
     names = [names] if isinstance(names, str) else names
     if kind == "style": return probe("style", pkg, "-", *names)
@@ -97,7 +91,6 @@ def resource(pkg, kind, names):
 
 
 def resolve(source, palette):
-    """A probe's 'system_accent1_100*0.5' as a colour, given the palette. Lightness changes (~) are beyond this: None."""
     m = re.fullmatch(r"(\w+?)(?:\*([\d.]+))?(~.*)?", source)
     if not m or m.group(3) or m.group(1) not in palette: return None
     c = palette[m.group(1)].lstrip("#")[-6:]
@@ -105,7 +98,6 @@ def resolve(source, palette):
 
 
 def all_values(palettes):
-    """Every named value, with wallpaper colours put right. palettes: {'day': {name: colour}, 'night': ...} of the framework's."""
     v = probe("values", *PACKAGES.values(), timeout=240)
     for pkg, types in v.items():
         for n, c in types.get("color", {}).items():
@@ -119,7 +111,6 @@ def all_values(palettes):
 
 
 def search(query, limit=80):
-    """Saved values whose 'package type/name' holds every word of the query."""
     words = query.lower().split()
     out, alone = [], dict.fromkeys(words, 0)
     for f in sorted(glob.glob(os.path.join(dev.KIT, "tokens", "values-*.json"))):

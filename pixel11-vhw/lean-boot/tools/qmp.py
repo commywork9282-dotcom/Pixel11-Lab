@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""qmp.py shot FILE | tap X Y | hmp CMD"""
 import socket,json,sys,time
 s=socket.socket(socket.AF_UNIX); s.connect('/tmp/claude-1000/s/425897342529/scratchpad/work/qmp.sock'); s.settimeout(60); f=s.makefile('rw'); f.readline()
 def q(c,**a):

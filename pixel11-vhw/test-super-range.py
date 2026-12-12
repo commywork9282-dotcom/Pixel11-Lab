@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Check the read-only full factory super export using the libnbd client."""
-
 import argparse
 import hashlib
 import json
@@ -12,7 +10,7 @@ import nbd
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Check the read-only full factory super export using the libnbd client.')
     parser.add_argument("--socket", required=True)
     parser.add_argument("--stock", type=Path, required=True)
     args = parser.parse_args()

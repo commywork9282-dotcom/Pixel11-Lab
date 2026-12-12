@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Test SGIA registers and GIC pending state on the stock CUBS wiring."""
-
 import argparse
 import socket
 import subprocess
@@ -106,7 +104,7 @@ def exercise(channel):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Test SGIA registers and GIC pending state on the stock CUBS wiring.')
     parser.add_argument("--qemu", type=Path, required=True)
     parser.add_argument("--dtb", type=Path, required=True)
     args = parser.parse_args()

@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Inventory and extract Google's pinned cubs factory ZIP without flashing it."""
-
 import argparse
 import contextlib
 import hashlib
@@ -30,8 +28,6 @@ BOOT_FILES = (
 
 
 class ArchiveReader(io.RawIOBase):
-    """Read from an HTTP archive or bounded slice of a seekable archive."""
-
     def __init__(self, *, size, fetch):
         super().__init__()
         self.size = size
@@ -170,7 +166,7 @@ def extract(archive, name, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Inventory and extract Google's pinned cubs factory ZIP without flashing it.")
     parser.add_argument("--archive", type=Path, help="use a complete, locally verified factory ZIP")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("action", choices=("inventory", "boot", "extract"))

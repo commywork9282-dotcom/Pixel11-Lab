@@ -1,4 +1,3 @@
-"""What an agent can ask for. Every function returns (text, [images]); the command line and the MCP server are two faces of these."""
 import glob, os, re, subprocess, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -54,7 +53,6 @@ def colours(a, names, n=8):
 
 
 def measure(target):
-    """target: 'x,y,w,h' in dp, or the text, description or id of something on screen."""
     dev.ready()
     img = dev.screenshot()
     names = tok.by_colour()
@@ -87,7 +85,6 @@ def measure(target):
 
 
 def point(img, x, y, names):
-    """Everything under one point, outermost first, and the colour there."""
     X, Y = x * dev.DENSITY, y * dev.DENSITY
     if not (0 <= X < img.width and 0 <= Y < img.height): raise dev.PixelError("%g,%g is off the screen, which is 411x923 dp" % (x, y))
     els = views.elements(img)
@@ -100,7 +97,6 @@ def point(img, x, y, names):
 
 
 def press(target):
-    """What pressing does to an element: the state layer's colour, strength and shape. The finger is lifted by cancelling, so nothing is clicked."""
     dev.ready()
     X, Y = dev.locate(target)
     names = tok.by_colour()
@@ -177,12 +173,10 @@ def press(target):
 
 
 def tok_roles():
-    """Role colours in force, by colour: {#RRGGBB: role}."""
     return {"#" + c: r for c, r in tok.by_colour().items()}
 
 
 def find(query, limit=60):
-    """The saved screen specifications (kit/screens) searched for lines holding every word: works with the guest off."""
     words = query.lower().split()
     out = []
     for f in sorted(glob.glob(os.path.join(dev.KIT, "screens", "*", "*.txt"))):
@@ -233,7 +227,6 @@ def resource(package, kind, names):
 
 
 def compare(image, screen_box=None, image_box=None):
-    """Puts a picture of one's own work next to the phone's screen. Boxes x,y,w,h: the screen's in dp, the image's in its pixels."""
     dev.ready()
     try: theirs = Image.open(image).convert("RGB")
     except OSError as e: raise dev.PixelError("cannot read %s: %s" % (image, e))

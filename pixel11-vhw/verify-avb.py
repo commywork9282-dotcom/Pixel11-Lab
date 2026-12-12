@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Verify available stock AVB metadata, chained keys and partition bytes."""
-
 import argparse
 import hashlib
 import importlib.util
@@ -60,7 +58,7 @@ def verify_verity_samples(avbtool, desc, read, capacity):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Verify available stock AVB metadata, chained keys and partition bytes.')
     parser.add_argument("--avbtool", type=Path, required=True)
     parser.add_argument("--stock", type=Path, required=True)
     parser.add_argument("--extra", type=Path, action="append", default=[])

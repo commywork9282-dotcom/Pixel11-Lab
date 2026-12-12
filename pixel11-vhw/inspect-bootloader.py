@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Read the observed CUBS FBPK v2 bundle and compare its storage metadata."""
-
 import argparse
 import hashlib
 import json
@@ -110,7 +108,7 @@ def read_super_metadata(data):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Read the observed CUBS FBPK v2 bundle and compare its storage metadata.')
     parser.add_argument("bundle", type=Path)
     parser.add_argument("--compare", type=Path, help="directory of separately extracted secure images")
     parser.add_argument("--super-empty", type=Path, help="stock super_empty.img for the size cross-check")

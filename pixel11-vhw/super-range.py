@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""nbdkit Python plugin exposing the factory CUBS logical partitions read-only."""
-
 import errno
 import json
 import runpy

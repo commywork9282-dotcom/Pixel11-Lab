@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Create an empty qcow2 overlay for guest writes over the read-only factory disk export."""
 import json, subprocess, sys
 qemu, target, sock = sys.argv[1:4]
 p = subprocess.Popen([qemu, "-M", "none", "-nodefaults", "-display", "none", "-qmp", "stdio"],

@@ -1,4 +1,3 @@
-"""Builds kit/: the design reference that stays when the guest is off."""
 import json, os, re
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
@@ -40,7 +39,6 @@ TYPE = ["%s%s" % (a, b) for a in ("Display", "Headline", "Title", "Body", "Label
 
 
 def fonts():
-    """Axes of every named family of the firmware: {family: {weight: {axis: value}}}."""
     x = dev.sh("cat /product/etc/fonts_customization.xml")
     out = {}
     for f in ET.fromstring(x[x.index("<fonts-modification"):].encode()).iter("family"):
@@ -79,7 +77,6 @@ def easings():
 
 
 def qml_ease(v):
-    """Qt's bezierCurve wants the control points and the end of every piece."""
     if "cubicBezier" in v: return v["cubicBezier"] + [1, 1]
     n = [float(x) for x in re.findall(r"-?\d*\.?\d+", v["path"])]
     return n[2:]
@@ -150,7 +147,6 @@ def capture(name, how, mode, roles):
 
 
 def overview(mode):
-    """All screens of one theme, small, on one picture."""
     known, found = [n for n, _ in PLACES], {f[:-4] for f in os.listdir(os.path.join(SCREENS, mode)) if f.endswith(".png")}
     names = [n for n in known if n in found] + sorted(found - set(known))
     w, h, cols = 216, 485, 8
@@ -221,7 +217,6 @@ def main(a):
 
 
 def make_icons(only=()):
-    """kit/icons/PACKAGE/: each icon drawn by Android (dark theme, 192 px) and, for vectors, as SVG; index.txt says what each is."""
     if not dev.night(): raise dev.PixelError("put the phone in the dark theme first: the icons are drawn in it")
     font = ImageFont.load_default(13)
     for pkg, pattern in ICON_SETS.items():
@@ -239,7 +234,6 @@ def make_icons(only=()):
 
 
 def overview(into, pics):
-    """overview.png: all icons of a folder on one sheet, with their names."""
     font, cell, cols = ImageFont.load_default(11), 96, 10
     sheet = Image.new("RGB", (cols * (cell + 12) + 12, -(-len(pics) // cols) * (cell + 22) + 8), "#8c8c8c")
     d = ImageDraw.Draw(sheet)

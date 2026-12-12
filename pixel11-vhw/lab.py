@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Prepare stock boot components and run a bounded, serial-only QEMU lab."""
-
 import argparse
 import json
 import resource
@@ -126,7 +124,7 @@ def probe(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Prepare stock boot components and run a bounded, serial-only QEMU lab.')
     operations = parser.add_subparsers(required=True, dest="operation")
     unpack = operations.add_parser("prepare")
     unpack.add_argument("--stock", type=Path, required=True)

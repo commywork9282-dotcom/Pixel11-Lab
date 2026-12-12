@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Boot the stock kernel, ramdisks and partitions on the lean CUBS tree."""
-
 import argparse
 import hashlib
 import json
@@ -13,7 +11,6 @@ from pathlib import Path
 
 
 def vbmeta_digest(stock):
-    """Digest and size over the original vbmeta chain, as the bootloader reports them."""
 
     def vbmeta(name):
         data = next(d / f"{name}.img" for d in stock if (d / f"{name}.img").exists()).read_bytes()
@@ -45,7 +42,6 @@ def vbmeta_digest(stock):
 
 
 def cpio(files):
-    """A newc archive fragment, which the kernel unpacks on top of the stock ramdisks."""
     out = bytearray()
     for number, (name, data) in enumerate([*files.items(), ("TRAILER!!!", b"")], 1):
         path = name.encode() + b"\0"
@@ -58,7 +54,7 @@ def cpio(files):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Boot the stock kernel, ramdisks and partitions on the lean CUBS tree.')
     parser.add_argument("--qemu", required=True)
     parser.add_argument("--prepared", type=Path, required=True, help="output of lab.py prepare")
     parser.add_argument("--stock", type=Path, nargs="+", required=True)

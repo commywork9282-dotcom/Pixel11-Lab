@@ -1,7 +1,3 @@
-"""powerhint.py IN OUT: the phone's own power hints without the knobs of hardware that is absent here.
-
-Left as shipped, the power service retries every missing knob without end, at the highest priority.
-"""
 import json, sys
 j = json.load(open(sys.argv[1]))
 keep = lambda n: n.get("Type", "File") != "File" or n["Path"].startswith(("/proc/vendor_sched/", "/dev/cpuset/"))

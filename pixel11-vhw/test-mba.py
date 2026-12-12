@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Test the CUBS AONSS doorbell transport with a synthetic qtest peer."""
-
 import argparse
 import socket
 import subprocess
@@ -85,7 +83,7 @@ def exercise(channel, bank):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Test the CUBS AONSS doorbell transport with a synthetic qtest peer.')
     parser.add_argument("--qemu", required=True, type=Path)
     parser.add_argument("--dtb", required=True, type=Path)
     parser.add_argument("--bank", choices=BANKS, default="sc")

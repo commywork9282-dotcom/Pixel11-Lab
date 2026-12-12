@@ -1,10 +1,4 @@
 #!/usr/bin/python3
-"""Ordinary window onto the lab guest's screen. Closing it does not stop the guest.
-
-viewer.py SCREEN TOUCH: SCREEN is the file boot.py --frames made QEMU draw into, TOUCH a QMP socket.
-Never on top, never full screen, takes no focus and grabs neither mouse nor keyboard.
-A left click or drag becomes a touch on the guest's multitouch screen.
-"""
 import ctypes, json, mmap, os, socket, struct, sys, time
 import gi
 gi.require_version("Gtk", "3.0")
@@ -21,7 +15,6 @@ LINEAR_MIPMAP_NEAREST, READ_FB, DRAW_FB, COLOR0, COLOR_BIT = 0x2701, 0x8CA8, 0x8
 
 
 class Guest:
-    """The QMP connection: carries touches, and its end tells that the guest is gone."""
     def __init__(self): self.s = None
 
     def alive(self):
@@ -47,7 +40,6 @@ class Guest:
 
 
 class Screen:
-    """The shared file: a head of seven words, pixels at 4096. seq is odd while a frame is being written."""
     def __init__(self): self.map = self.raw = None; self.size = (0, 0); self.ino = None
 
     def open(self):
