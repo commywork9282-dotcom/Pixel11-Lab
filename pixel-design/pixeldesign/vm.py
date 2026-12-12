@@ -103,7 +103,8 @@ def restore():
 
 def window():
     if active(WINDOW): print("the window is open already"); return 0
-    run(WINDOW, {}, "/usr/bin/python3", "-I", PROJECT + "/lean-boot/viewer.py", dev.FRAMES, LAB + "/work/touch.sock")
+    run(WINDOW, {}, "/usr/bin/python3", "-I", PROJECT + "/lean-boot/viewer.py", dev.FRAMES,
+        LAB + "/work/touch.sock", "--boot-log", LAB + "/work/agent.log", "--adb", dev.SERIAL)
     print("window opened; closing it leaves the guest running")
     return 0
 

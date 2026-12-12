@@ -134,7 +134,10 @@ def boot(args, firmware, session):
         with managed(command) as guest:
             if args.headless:
                 return guest.wait()
-            with managed(python(LEAN / "viewer.py", screen, touch)):
+            viewer = python(LEAN / "viewer.py", screen, touch, "--boot-log", boot_log)
+            if args.adb_port:
+                viewer.extend(("--adb", f"127.0.0.1:{args.adb_port}"))
+            with managed(viewer):
                 return guest.wait()
 
 

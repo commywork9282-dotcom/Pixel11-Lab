@@ -1,4 +1,4 @@
-param([switch]$Check, [switch]$Internet)
+param([switch]$Check, [switch]$Internet, [ValidateRange(1024, 65535)][int]$AdbPort)
 
 $ErrorActionPreference = 'Stop'
 $distro = if ($env:PIXEL11_DISTRO) { $env:PIXEL11_DISTRO } else { 'Ubuntu' }
@@ -17,6 +17,7 @@ try {
     $launchArgs = @()
     if ($Check) { $launchArgs += '--check' }
     if ($Internet) { $launchArgs += '--internet' }
+    if ($AdbPort) { $launchArgs += @('--adb-port', $AdbPort.ToString()) }
     & wsl.exe --distribution $distro --exec bash ./start-pixel11.sh @launchArgs
     exit $LASTEXITCODE
 } finally {

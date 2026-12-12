@@ -35,7 +35,7 @@ Apply the eight base patches in the [QEMU build notes](../README.md), then apply
 
 ```bash
 DATA=/dev/shm/cubs/data.qcow2 GRAPHICS=gpu ADB=5555 tools/up.sh run1 28800 --quiet --memory-mib 6144
-python3 -I viewer.py /dev/shm/cubs/screen touch.sock   # closing the window leaves the guest running
+python3 -I viewer.py /dev/shm/cubs/screen touch.sock --boot-log run1.log --adb 127.0.0.1:5555
 adb -s 127.0.0.1:5555 shell svc power reboot           # clean shutdown: QEMU exits on guest reset
 ```
 

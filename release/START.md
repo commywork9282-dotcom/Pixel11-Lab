@@ -105,6 +105,17 @@ through your PC's connection, including when the PC uses Wi-Fi.
 If Pixel Display Services shows a crash during first boot, close the dialog
 to return to the setup wizard.
 
+## Window and console
+
+Use **F11** or the fullscreen button to fill the monitor. **Esc** returns to
+the window. The phone image scales to the available area so the window has
+no side bars.
+
+**Консоль** opens the boot log. For an interactive Android terminal, install
+`adb` and `gir1.2-vte-2.91` in Ubuntu and start the VM with `--adb-port 5555`.
+On Windows, pass `-AdbPort 5555` to `Start Pixel 11.cmd` from PowerShell.
+The terminal connects to Android through the loopback ADB port.
+
 ## Guest data
 
 To stop the VM, press **Ctrl+C** in the launch terminal. Closing the phone
