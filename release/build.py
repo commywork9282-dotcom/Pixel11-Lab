@@ -73,7 +73,8 @@ def bundle(args, stage):
     for name in ("NOTICE", "README.md"):
         shutil.copyfile(ROOT / name, stage / name)
     shutil.copytree(RELEASE, stage / "release", ignore=ignore)
-    for name in ("START.md", "start-pixel11.sh", "Start Pixel 11.cmd", "start-pixel11.ps1"):
+    for name in ("START.md", "START.ru.md", "start-pixel11.sh",
+                 "Start Pixel 11.cmd", "start-pixel11.ps1"):
         shutil.copy2(RELEASE / name, stage / name)
     (stage / "start-pixel11.sh").chmod(0o755)
 

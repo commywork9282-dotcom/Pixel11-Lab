@@ -1,56 +1,115 @@
 # Start Pixel 11
 
-Unpack the archive first. The first launch downloads the pinned Pixel 11
-Android 17 firmware from Google. It downloads small boot images first and
-caches the system partitions as Android reads them. Keep around 16 GB free.
-The default guest gets 6 GiB of RAM. The virtual phone stays offline.
+[Русская версия](START.ru.md)
+
+Get the archive for your PC from [GitHub Releases](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases/tag/v0.1.0-preview.1).
+Use the `linux-x86_64.tar.gz` asset on Linux or the `windows-wsl2-x86_64.zip`
+asset on Windows. Both include QEMU and lz4. Keep about 16 GB free where the
+guest data will live. The VM uses 6 GiB of RAM by default. Keep the PC online
+while the launcher fetches the original Android 17 firmware from Google.
 
 ## Linux x86-64
 
-Open a terminal in the extracted folder and run:
-
-```sh
-bash start-pixel11.sh
-```
-
-The bundle carries its own QEMU and lz4. It needs Python 3.11 or newer,
-Python GObject, GTK 3, OpenGL and a Vulkan driver on the host. On supported
-Ubuntu releases the packages are `python3-gi gir1.2-gtk-3.0 libgl1 libegl1
-libvulkan1` and the vendor's Vulkan driver. Mesa users also need
-`mesa-vulkan-drivers`.
-
-## Windows x86-64
-
-This version runs in Ubuntu under WSL 2, with the window shown by WSLg.
-It needs Windows 11 or Windows 10 build 19044 or newer.
-[Microsoft's WSLg setup](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps)
-has the WSL and graphics driver steps.
-
-Use Ubuntu 24.04 or newer for Python 3.11 or newer. Inside Ubuntu, install
-the viewer packages:
+Use a graphical desktop with Python 3.11 or newer, GTK 3, OpenGL and a Vulkan
+driver. On Ubuntu 24.04, install the dependencies below.
 
 ```sh
 sudo apt update
-sudo apt install python3-gi gir1.2-gtk-3.0 libgl1 libegl1 libvulkan1 mesa-vulkan-drivers
+sudo apt install python3 python3-gi gir1.2-gtk-3.0 libgl1 libegl1 libvulkan1
 ```
 
-Extract the ZIP and double-click `Start Pixel 11.cmd`. The launcher expects
-a WSL distribution named `Ubuntu`. The `PIXEL11_DISTRO` environment variable
-selects a different name.
-
-## Guest data
-
-Guest writes go to a separate qcow2 disk under
-`${XDG_DATA_HOME:-$HOME/.local/share}/pixel11-lab`. On Windows that's inside
-Ubuntu's filesystem. Run the same launcher again to keep using the same data.
-Closing the viewer leaves Android running. Ctrl+C in the launch terminal
-stops the session.
+If your graphics driver uses Mesa, also install `mesa-vulkan-drivers`.
+Extract the archive, open a terminal in the resulting `Pixel11-Lab` folder,
+and run as your regular user.
 
 ```sh
 bash start-pixel11.sh --check
-bash start-pixel11.sh --board mp
-bash start-pixel11.sh --state /path/with/space/for/data
+bash start-pixel11.sh
 ```
 
-`--check` runs before any firmware download. The launch terminal prints
-the path to the boot log. The first boot can take a few minutes.
+## Windows x86-64
+
+Use Windows 11 or Windows 10 build 19044 or newer, with Ubuntu 24.04 or
+newer in WSL 2. WSLg displays the phone window on the Windows desktop.
+The Windows preview still needs end-to-end testing.
+[Microsoft's WSLg guide](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps)
+
+If you need to install Ubuntu, run this from an administrator PowerShell.
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Restart Windows if prompted. Open Ubuntu from the Start menu and create a
+Linux username and password when asked. If you already have Ubuntu, use
+`wsl --list --verbose` in PowerShell to find its name and check that the
+`VERSION` column shows `2`. To convert a WSL 1 distribution, run
+`wsl --set-version Ubuntu-24.04 2` with its actual name. [Ubuntu on WSL](https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/)
+
+In the Ubuntu terminal, install the viewer dependencies.
+
+```sh
+sudo apt update
+sudo apt install python3 python3-gi gir1.2-gtk-3.0 libgl1 libegl1 libvulkan1 mesa-vulkan-drivers
+```
+
+Extract the whole ZIP in File Explorer. If your distribution is named
+`Ubuntu`, double-click `Start Pixel 11.cmd`. For a different name, open the
+extracted `Pixel11-Lab` folder in File Explorer, type `powershell` in the
+address bar and press Enter. Run both lines below, using the exact name shown
+by `wsl --list --verbose`.
+
+```powershell
+$env:PIXEL11_DISTRO = 'Ubuntu-24.04'
+& '.\Start Pixel 11.cmd'
+```
+
+For a dependency check, run the following from the same folder. Use
+`Ubuntu` in place of `Ubuntu-24.04` if that is your distribution's name.
+
+```powershell
+wsl --distribution Ubuntu-24.04 --exec bash ./start-pixel11.sh --check
+```
+
+## First boot
+
+1. Leave the launch terminal open. Preparing the firmware and loading
+   Android can take several minutes. The launcher caches parts of the
+   firmware as Android reads them.
+2. Click and drag in the phone window as you would tap and swipe on a phone.
+   Choose a language and region. You can skip copying from another device.
+3. On the Wi-Fi screen choose **Set up offline**, then **Continue**. The
+   virtual phone runs without an internet connection or Google sign-in.
+4. Finish the remaining setup prompts. On the home screen, swipe up to see
+   the apps and open **Settings**.
+
+If Pixel Display Services shows a crash during first boot, close the dialog
+to return to the setup wizard.
+
+## Guest data
+
+To stop the VM, press **Ctrl+C** in the launch terminal. Closing the phone
+window leaves Android running. To reopen it, stop the VM and run the same
+launcher again.
+
+The firmware cache and `data.qcow2` are under `~/.local/share/pixel11-lab`
+by default, or `$XDG_DATA_HOME/pixel11-lab` if set. On Windows this is inside
+Ubuntu. The next launch reuses the same disk and Android settings.
+
+To choose a different device-tree variant or use a separate guest disk,
+run these commands from the extracted folder in Linux or Ubuntu under WSL.
+
+```sh
+bash start-pixel11.sh --board mp
+bash start-pixel11.sh --state "$HOME/pixel11-data"
+```
+
+## If it does not start
+
+- Run `--check` first. It checks basic host requirements without downloading
+  firmware. If Windows reports **No graphical display found**, check that
+  Ubuntu uses WSL 2 and that WSLg is available. [WSLg setup](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps)
+- If the launcher reports a Vulkan error, check your Vulkan driver. On
+  Ubuntu with Mesa, check that `mesa-vulkan-drivers` is installed.
+- If Android stops while starting, save the terminal output and `boot.log`,
+  `boot.qemu.txt` and `disk.log` if present. The terminal prints the log path.
