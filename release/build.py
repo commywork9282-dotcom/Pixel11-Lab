@@ -3,7 +3,10 @@ import argparse
 import hashlib
 import lzma
 import shutil
+import subprocess
+import sys
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -25,6 +28,10 @@ DOC_PACKAGES = (
 UNPACK_SHA256 = "06b54dd9a07c5281778e29e234e76f6e3faee8bf0c904a5ef88fdee30eeed12e"
 ROM_SHA256 = "26be36901db7f8181c306cc62bd74891d8646528965a78e40cceadba5dd7c8e7"
 LZ4_SHA256 = "4be960d6f6b0d7ef69e01a9e1a056591c17b8687e9851db128018b2ac5f01da0"
+DTB_SHA256 = {
+    "dvt": "9049355afd194f6dfc7f93a38b03de29a224cecf8d386e5f539c47aa5e63fd2b",
+    "mp": "dff3480adcf1feb4dda0e5d88a952efba693ddad748e4cce2bbe1c8f456bf74e",
+}
 
 
 def digest(path):
@@ -99,8 +106,17 @@ def bundle(args, stage):
     unpack_xz("2026-12-11-odm-layer-gpu.img.xz", runtime / "odm-gpu.img")
     archive_members("2026-12-10-host-gpu-libs.tar.xz", "",
                     ("librutabaga_gfx_ffi.so.0", "libgfxstream_backend.so.0"), runtime / "lib")
-    archive_members("2026-12-10-lean-boot.tar.xz", "2026-12-10-lean-boot/dt/",
-                    ("lean-dvt.dtb", "lean-mp.dtb"), runtime)
+    with tempfile.TemporaryDirectory() as directory:
+        stock = Path(directory)
+        archive_members("2026-12-10-lean-boot.tar.xz", "2026-12-10-lean-boot/dt/",
+                        ("cubs-dvt.dtb", "cubs-mp.dtb"), stock)
+        for board, expected in DTB_SHA256.items():
+            target = runtime / f"lean-{board}.dtb"
+            subprocess.run([sys.executable, str(ROOT / "pixel11-vhw/lean-boot/lean-tree.py"),
+                            "--dtb", str(stock / f"cubs-{board}.dtb"),
+                            "--output", str(target)], check=True)
+            if digest(target) != expected:
+                raise ValueError(f"Unexpected device tree checksum: {board}")
 
 
 def pack(stage, output, tag):

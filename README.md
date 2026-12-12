@@ -10,7 +10,7 @@ service. The guest stays offline.
 
 ## Downloads
 
-The [preview release](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases/tag/v0.1.0)
+The [preview release](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases)
 has a Linux bundle and a Windows launcher for WSL 2. Both download the
 factory firmware on the first run. The [startup notes](release/START.md)
 list the host requirements.
