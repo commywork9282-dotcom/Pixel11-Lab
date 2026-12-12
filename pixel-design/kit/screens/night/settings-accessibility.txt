@@ -1,0 +1,74 @@
+settings-accessibility, dark theme. Reached by: open settings:accessibility
+On screen: com.android.settings/com.android.settings.Settings$AccessibilitySettingsActivity. Sizes in dp.
+
+[Settings$AccessibilitySettingsActivity]  commonest colour #2A2C34 surfaceBright, 58% of the screen
+  FrameLayout#content  @0,0 411.4×923.4  pad 0,65.9,0,24
+    AppBarLayout#app_bar  @0,-57.1 411.4×179  elevation 4
+      Toolbar#action_bar  @8,65.9 403.4×56  pad 8,0,0,0  margin 8,0,0,0
+        ImageButton  (Navigate up)  @16,65.9 56×56  ink #A9AAB5 onSurfaceVariant  clickable
+    LinearLayout  @0,121.9 411.4×53  pad 16,16,16,0
+      RelativeLayout  @16,137.9 379.4×37  pad 8,8,0,8
+        TextView#title  "Screen reader"  @24,145.9 371.4×21  text 14sp #BAC5EE primary
+    DrawableStateLinearLayout  @0,176.8 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,176.8 379.4×90.3 radius 20.6  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,201.9 40×40  fill #683CB7 radius 18.3  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,201.9 40×40  ink #F5F5F5
+      RelativeLayout  @84.2,176.8 295.2×90.3  pad 0,16,16,16
+        TextView#title  "TalkBack"  @84.2,192.8 67×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Off / Use a screen reader to hear items spoken aloud"  @84.2,214.1 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,269 411.4×53  pad 16,16,16,0
+      RelativeLayout  @16,285 379.4×37  pad 8,8,0,8
+        TextView#title  "Display"  @24,293 371.4×21  text 14sp #BAC5EE primary
+    DrawableStateLinearLayout  @0,323.8 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,323.8 379.4×90.3 radius 20.6/20.6/4.2/4.2  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,349 40×40  fill #5F6368 radius 18.3  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,349 40×40  ink #FFFFFF
+      RelativeLayout  @84.2,323.8 295.2×90.3  pad 0,16,16,16
+        TextView#title  "Display size & text"  @84.2,339.8 137.1×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Font size, display size, bold text, outline text"  @84.2,361.1 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+    DrawableStateLinearLayout  @0,416 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,416 379.4×90.3 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,441.1 40×40  fill #5F6368 radius 18.3  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,441.1 40×40  ink #FFFFFF
+      RelativeLayout  @84.2,416 295.2×90.3  pad 0,16,16,16
+        TextView#title  "Color & motion"  @84.2,432 114.7×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Dark theme, color correction, remove animations"  @84.2,453.3 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+    DrawableStateLinearLayout  @0,508.2 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,508.2 379.4×90.3 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,533.3 40×40  fill #F50D60 radius 18.3  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,533.3 40×40  ink #FFFFFF
+      RelativeLayout  @84.2,508.2 295.2×90.3  pad 0,16,16,16
+        TextView#title  "Magnification"  @84.2,524.2 105.1×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Off / Zoom in to make content larger on your screen"  @84.2,545.5 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+    DrawableStateLinearLayout  @0,600.4 411.4×72.4  fill #2A2C34 surfaceBright drawn @16,600.4 379.4×72.4 radius 4.2/4.2/20.6/20.6  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,616.4 40×40  fill #5161BC radius 18.3  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,616.4 40×40  ink #FFFFFF
+      RelativeLayout  @84.2,600.4 295.2×72.4  pad 0,16,16,16
+        TextView#title  "Select to Speak"  @84.2,616.4 117.7×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Off / Hear selected text"  @84.2,637.7 157×19  text 14sp #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,674.7 411.4×53  pad 16,16,16,0
+      RelativeLayout  @16,690.7 379.4×37  pad 8,8,0,8
+        TextView#title  "Quick access"  @24,698.7 371.4×21  text 14sp #BAC5EE primary
+    DrawableStateLinearLayout  @0,729.5 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,729.5 379.4×90.3 radius 20.6  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,754.7 40×40  fill #5F6368 radius 18.3  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,754.7 40×40  ink #FFFFFF
+      RelativeLayout  @84.2,729.5 295.2×90.3  pad 0,16,16,16
+        TextView#title  "Simple View"  @84.2,745.5 93×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Off / Simplify screen layout and make text easier to read"  @84.2,766.9 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,821.7 411.4×53  pad 16,16,16,0
+      RelativeLayout  @16,837.7 379.4×37  pad 8,8,0,8
+        TextView#title  "Interaction controls"  @24,845.7 371.4×21  text 14sp #BAC5EE primary
+    DrawableStateLinearLayout  @0,876.6 411.4×90.3  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,901.7 40×40  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,901.7 40×40  ink #FFFFFF
+      RelativeLayout  @84.2,876.6 295.2×90.3  pad 0,16,16,16
+        TextView#title  @84.2,892.6 142.5×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  @84.2,913.9 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+
+[StatusBar]
+  compose:ImageView  (Pixel Setup notification: )  @60.2,1.1 22.1×64.8  ink #FFFFFF
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+      compose:TextView  "5:52"  @30.9,24.8 27.4×17.9  ink #FFFFFF
+      compose:ImageView#statusIcons  (Ethernet disconnected.)  @323,27 20.2×13  ink #FFFFFF
+      compose:View#battery  @349.3,25.9 31.2×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+      compose:View  (Battery charging, 100 percent.)  @349.3,25.9 25.9×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+
+[Taskbar]
+  StashedHandleView#stashed_handle  @0,875.4 411.4×48  fill #2A2C34 surfaceBright drawn @16,876.6 379.4×46.9 radius 20.6/20.6/0/0

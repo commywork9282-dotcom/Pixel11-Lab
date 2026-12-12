@@ -1,0 +1,4 @@
+ro.product.product.device=cubs
+ro.product.product.model=Pixel 11
+ro.product.build.fingerprint=google/cubs/cubs:17/CP4A.261205.008.B2/16937301:user/release-keys
+ro.product.build.version.release=17

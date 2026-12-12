@@ -1,0 +1,438 @@
+CUBS experimental AoC doorbell banks and mailbox MMIO tracepoints.
+
+--- a/hw/arm/cubs-mba.c
++++ b/hw/arm/cubs-mba.c
+@@ -18,12 +18,14 @@
+ #include "hw/qdev-properties.h"
+ #include "hw/sysbus.h"
+ #include "system/device_tree.h"
++#include "trace.h"
+ #include <libfdt.h>
+ 
+ #define TYPE_CUBS_MBA "cubs-aonss-mba"
+ OBJECT_DECLARE_SIMPLE_TYPE(CubsMba, CUBS_MBA)
+ 
+ enum {
++    CUBS_MBA_CLIENTS = 4,
+     MBA_WINDOW = 0x1000,
+     MBA_GLOBAL_VERSION = 0x04,
+     MBA_GLOBAL_WORDS = 0x10,
+@@ -38,8 +40,24 @@
+     MBA_REQUIRED_DOORBELLS = 16,
+ };
+ 
+-#define MBA_GLOBAL_ADDR 0x0b9d0000
+-#define MBA_CLIENT_ADDR 0x0b9e0000
++typedef struct MbaBank {
++    const char *name;
++    const char *node_prefix;
++    const char *compatible;
++    hwaddr global_addr;
++    hwaddr client_addr;
++    unsigned first_index;
++    unsigned first_spi;
++} MbaBank;
++
++static const MbaBank mba_banks[] = {
++    { "aonss-mba-controller", "mba_aonss_sc", "google,mba-aonss-sc-global",
++      0x0b9d0000, 0x0b9e0000, 0, 1 },
++    { "adsp-mba-controller", "mba_aonss_adsp", "google,mba-aonss-adsp-global",
++      0x0ba10000, 0x0ba20000, 0, 5 },
++    { "ambss-mba-controller", "mba_ambss_cpu", "google,mba-ambss-cpu-global",
++      0x0d010000, 0x0d020000, 2, 9 },
++};
+ 
+ typedef struct MbaClient {
+     MemoryRegion iomem;
+@@ -58,6 +76,7 @@
+     MemoryRegion global;
+     MbaClient clients[CUBS_MBA_CLIENTS];
+     qemu_irq tx[CUBS_MBA_CLIENTS * MBA_DOORBELLS];
++    const MbaBank *bank;
+     uint32_t revision;
+     bool has_profile;
+ };
+@@ -97,6 +116,7 @@
+ 
+ static MemTxResult mba_unknown(hwaddr addr)
+ {
++    trace_cubs_mba_unhandled(addr);
+     qemu_log_mask(LOG_UNIMP, "cubs-aonss-mba: unsupported MMIO at 0x%" HWADDR_PRIx
+                   "\n", addr);
+     return MEMTX_ERROR;
+@@ -106,28 +126,40 @@
+                                    unsigned size, MemTxAttrs attrs)
+ {
+     CubsMba *s = opaque;
++    hwaddr addr = s->bank->global_addr + offset;
++    hwaddr first_word = MBA_GLOBAL_WORDS + 4 * s->bank->first_index;
+ 
+     if (offset == MBA_GLOBAL_VERSION) {
+         if (!s->has_profile) {
+-            error_report("cubs-aonss-mba: no captured AONSS revision at 0x%08x",
+-                         MBA_GLOBAL_ADDR + MBA_GLOBAL_VERSION);
+-            return MEMTX_ERROR;
++            error_report("cubs-aonss-mba: no captured AONSS revision at 0x%08"
++                         HWADDR_PRIx, addr);
++            return mba_unknown(addr);
+         }
+         *value = s->revision;
+-        return MEMTX_OK;
+-    }
+-    if (s->has_profile && offset >= MBA_GLOBAL_WORDS &&
+-        offset < MBA_GLOBAL_WORDS + 4 * CUBS_MBA_CLIENTS) {
+-        *value = s->clients[(offset - MBA_GLOBAL_WORDS) / 4].words;
+-        return MEMTX_OK;
+-    }
+-    return mba_unknown(MBA_GLOBAL_ADDR + offset);
++    } else if (s->has_profile && offset >= first_word &&
++               offset < first_word + 4 * CUBS_MBA_CLIENTS) {
++        *value = s->clients[(offset - first_word) / 4].words;
++    } else {
++        return mba_unknown(addr);
++    }
++    trace_cubs_mba_read(addr, *value);
++    return MEMTX_OK;
+ }
+ 
+ static MemTxResult mba_global_write(void *opaque, hwaddr offset, uint64_t value,
+                                     unsigned size, MemTxAttrs attrs)
+ {
+-    return mba_unknown(MBA_GLOBAL_ADDR + offset);
++    CubsMba *s = opaque;
++    hwaddr addr = s->bank->global_addr + offset;
++
++    trace_cubs_mba_write(addr, value);
++    return mba_unknown(addr);
++}
++
++static hwaddr mba_client_addr(MbaClient *c)
++{
++    const MbaBank *bank = c->mba->bank;
++    return bank->client_addr + (bank->first_index + (c - c->mba->clients)) * MBA_WINDOW;
+ }
+ 
+ static MemTxResult mba_client_read(void *opaque, hwaddr offset, uint64_t *value,
+@@ -135,18 +167,19 @@
+ {
+     MbaClient *c = opaque;
+     CubsMba *s = c->mba;
++    hwaddr addr = mba_client_addr(c) + offset;
+ 
+     switch (offset) {
+     case MBA_CLIENT_MAIN_STATUS:
+         /* This doorbell-only model has no main-message or main-ack source. */
+         *value = 0;
+-        return MEMTX_OK;
++        break;
+     case MBA_CLIENT_ENABLE:
+         *value = c->rx_enable;
+-        return MEMTX_OK;
++        break;
+     case MBA_CLIENT_STATUS:
+         *value = c->rx_pending;
+-        return MEMTX_OK;
++        break;
+     case MBA_CLIENT_WORDS:
+     case MBA_CLIENT_DOORBELL_COUNT:
+     case MBA_HOST_DOORBELL_COUNT:
+@@ -158,11 +191,14 @@
+             } else {
+                 *value = c->host_bits;
+             }
+-            return MEMTX_OK;
+-        }
+-        break;
+-    }
+-    return mba_unknown(MBA_CLIENT_ADDR + (c - s->clients) * MBA_WINDOW + offset);
++            break;
++        }
++        return mba_unknown(addr);
++    default:
++        return mba_unknown(addr);
++    }
++    trace_cubs_mba_read(addr, *value);
++    return MEMTX_OK;
+ }
+ 
+ static MemTxResult mba_client_write(void *opaque, hwaddr offset, uint64_t value,
+@@ -171,8 +207,10 @@
+     MbaClient *c = opaque;
+     CubsMba *s = c->mba;
+     unsigned base_pin = (c - s->clients) * MBA_DOORBELLS;
++    hwaddr addr = mba_client_addr(c) + offset;
+     unsigned bit;
+ 
++    trace_cubs_mba_write(addr, value);
+     switch (offset) {
+     case MBA_CLIENT_MAIN_STATUS:
+         /* W1C with no main-message source connected. */
+@@ -197,7 +235,7 @@
+         mba_update_irq(c);
+         return MEMTX_OK;
+     }
+-    return mba_unknown(MBA_CLIENT_ADDR + (c - s->clients) * MBA_WINDOW + offset);
++    return mba_unknown(addr);
+ }
+ 
+ #define MBA_OPS(name) {                                     \
+@@ -331,71 +369,106 @@
+     return true;
+ }
+ 
+-static void mba_check_fdt(MachineState *machine)
+-{
+-    int size, global, node;
+-    g_autofree void *fdt = load_device_tree(machine->dtb, &size);
+-    uint32_t handle, gic_handle;
+-    unsigned i;
+-
+-    if (!fdt || fdt_node_check_compatible(fdt, 0, "google,malibu-cubs")) {
+-        error_report("cubs-aonss-mba needs a composed CUBS FDT");
++static void mba_check_fdt(const void *fdt, const MbaBank *bank)
++{
++    g_autofree char *path = g_strdup_printf("/%s_syscon@%" HWADDR_PRIx,
++                                           bank->node_prefix, bank->global_addr);
++    int global = fdt_path_offset(fdt, path);
++    uint32_t handle = fdt_get_phandle(fdt, global);
++    uint32_t gic_handle = fdt_get_phandle(fdt, fdt_path_offset(
++        fdt, "/interrupt-controller@9228000"));
++    unsigned i;
++
++    if (!handle || !gic_handle ||
++        fdt_node_check_compatible(fdt, global, bank->compatible) ||
++        !cells_match(fdt, global, "reg",
++                     (uint32_t[]){ 0, bank->global_addr, 0, MBA_WINDOW }, 4) ||
++        !cells_match(fdt, 0, "interrupt-parent", &gic_handle, 1)) {
++        error_report("cubs-aonss-mba: unexpected register or IRQ map for %s", path);
+         exit(EXIT_FAILURE);
+     }
+-    global = fdt_path_offset(fdt, "/mba_aonss_sc_syscon@b9d0000");
+-    handle = fdt_get_phandle(fdt, global);
+-    gic_handle = fdt_get_phandle(fdt, fdt_path_offset(fdt,
+-                                                   "/interrupt-controller@9228000"));
+-    if (!handle || !gic_handle ||
+-        fdt_node_check_compatible(fdt, global, "google,mba-aonss-sc-global") ||
+-        !cells_match(fdt, global, "reg",
+-                     (uint32_t[]){ 0, MBA_GLOBAL_ADDR, 0, MBA_WINDOW }, 4) ||
+-        !cells_match(fdt, 0, "interrupt-parent", &gic_handle, 1)) {
+-        error_report("cubs-aonss-mba: unexpected CUBS global register or IRQ map");
+-        exit(EXIT_FAILURE);
+-    }
+     for (i = 0; i < CUBS_MBA_CLIENTS; i++) {
+-        uint32_t base = MBA_CLIENT_ADDR + i * MBA_WINDOW;
+-        g_autofree char *path = g_strdup_printf("/mba_aonss_sc_mba_client_%u@%x",
+-                                               i, base);
+-
+-        node = fdt_path_offset(fdt, path);
++        unsigned index = bank->first_index + i;
++        uint32_t base = bank->client_addr + index * MBA_WINDOW;
++        g_autofree char *client = g_strdup_printf("/%s_mba_client_%u@%x",
++                                                 bank->node_prefix, index, base);
++        int node = fdt_path_offset(fdt, client);
++
+         if (fdt_node_check_compatible(fdt, node, "google,mba-ctrl") ||
+             !fdt_getprop(fdt, node, "doorbell-mode", NULL) ||
+             fdt_getprop(fdt, node, "interrupt-parent", NULL) ||
+             fdt_getprop(fdt, node, "interrupts-extended", NULL) ||
+             !cells_match(fdt, node, "reg", (uint32_t[]){ 0, base, 0, MBA_WINDOW }, 4) ||
+-            !cells_match(fdt, node, "google,syscon-phandle", (uint32_t[]){ handle, i }, 2) ||
+-            !cells_match(fdt, node, "interrupts", (uint32_t[]){ 0, i + 1, 4, 0 }, 4)) {
+-            error_report("cubs-aonss-mba: unsupported client %s", path);
++            !cells_match(fdt, node, "google,syscon-phandle",
++                         (uint32_t[]){ handle, index }, 2) ||
++            !cells_match(fdt, node, "interrupts",
++                         (uint32_t[]){ 0, bank->first_spi + i, 4, 0 }, 4)) {
++            error_report("cubs-aonss-mba: unsupported client %s", client);
+             exit(EXIT_FAILURE);
+         }
+     }
+ }
+ 
+-void cubs_mba_create(MachineState *machine, DeviceState *gic,
+-                     qemu_irq generic_irqs[CUBS_MBA_CLIENTS],
+-                     const char *profile)
+-{
+-    DeviceState *dev;
+-    unsigned i;
+-
+-    mba_check_fdt(machine);
+-    dev = qdev_new(TYPE_CUBS_MBA);
++static void mba_map_window(DeviceState *dev, unsigned window, hwaddr addr)
++{
++    if (addr >= 0x0c000000 && addr < 0x0e000000) {
++        /* The AMBSS banks occupy exact windows within the virt platform bus. */
++        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(dev), window, addr, 1);
++    } else {
++        sysbus_mmio_map(SYS_BUS_DEVICE(dev), window, addr);
++    }
++}
++
++static void mba_create_bank(MachineState *machine, DeviceState *gic,
++                            qemu_irq generic_irqs[CUBS_MBA_IRQS],
++                            const MbaBank *bank, const char *profile)
++{
++    DeviceState *dev = qdev_new(TYPE_CUBS_MBA);
++    CubsMba *s = CUBS_MBA(dev);
++    unsigned i;
++
++    s->bank = bank;
+     if (profile) {
+-        mba_read_profile(CUBS_MBA(dev), profile);
+-    }
+-    object_property_add_child(OBJECT(machine), "aonss-mba-controller", OBJECT(dev));
++        mba_read_profile(s, profile);
++    }
++    object_property_add_child(OBJECT(machine), bank->name, OBJECT(dev));
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
+-    sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, MBA_GLOBAL_ADDR);
++    mba_map_window(dev, 0, bank->global_addr);
+     for (i = 0; i < CUBS_MBA_CLIENTS; i++) {
+         DeviceState *join = qdev_new(TYPE_OR_IRQ);
++        unsigned spi = bank->first_spi + i;
+ 
+         qdev_prop_set_uint16(join, "num-lines", 2);
+         qdev_realize_and_unref(join, NULL, &error_fatal);
+-        qdev_connect_gpio_out(join, 0, qdev_get_gpio_in(gic, i + 1));
+-        generic_irqs[i] = qdev_get_gpio_in(join, 0);
++        qdev_connect_gpio_out(join, 0, qdev_get_gpio_in(gic, spi));
++        generic_irqs[spi - 1] = qdev_get_gpio_in(join, 0);
+         sysbus_connect_irq(SYS_BUS_DEVICE(dev), i, qdev_get_gpio_in(join, 1));
+-        sysbus_mmio_map(SYS_BUS_DEVICE(dev), i + 1, MBA_CLIENT_ADDR + i * MBA_WINDOW);
+-    }
+-}
++        mba_map_window(dev, i + 1, mba_client_addr(&s->clients[i]));
++    }
++}
++
++void cubs_mba_create(MachineState *machine, DeviceState *gic,
++                     qemu_irq generic_irqs[CUBS_MBA_IRQS],
++                     const char *profile, const char *extra)
++{
++    int size;
++    g_autofree void *fdt = load_device_tree(machine->dtb, &size);
++    unsigned count = 1;
++    unsigned i;
++
++    if (!fdt || fdt_node_check_compatible(fdt, 0, "google,malibu-cubs")) {
++        error_report("cubs-aonss-mba needs a composed CUBS FDT");
++        exit(EXIT_FAILURE);
++    }
++    if (extra) {
++        if (!profile || (strcmp(extra, "adsp") && strcmp(extra, "adsp-ambss"))) {
++            error_report("aoc-mba-extra requires a test profile and adsp or adsp-ambss");
++            exit(EXIT_FAILURE);
++        }
++        count = !strcmp(extra, "adsp") ? 2 : 3;
++    }
++    for (i = 0; i < count; i++) {
++        mba_check_fdt(fdt, &mba_banks[i]);
++        mba_create_bank(machine, gic, generic_irqs, &mba_banks[i], profile);
++    }
++}
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -79,3 +79,8 @@
+ 
+ # bcm2838.c
+ bcm2838_gic_set_irq(int irq, int level) "gic irq:%d lvl:%d"
++
++# cubs-mba.c
++cubs_mba_read(uint64_t addr, uint32_t value) "addr=0x%08"PRIx64" value=0x%08"PRIx32
++cubs_mba_write(uint64_t addr, uint32_t value) "addr=0x%08"PRIx64" value=0x%08"PRIx32
++cubs_mba_unhandled(uint64_t addr) "addr=0x%08"PRIx64
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -971,7 +971,7 @@
+ /* The DVT and MP AONSS doorbells share SPIs 1-4 with inherited virt devices. */
+ static qemu_irq virt_mba_aware_spi(const VirtMachineState *vms, int spi)
+ {
+-    if (vms->cubs_mba && spi >= 1 && spi <= CUBS_MBA_CLIENTS) {
++    if (spi >= 1 && spi <= CUBS_MBA_IRQS && vms->cubs_mba_generic_irqs[spi - 1]) {
+         return vms->cubs_mba_generic_irqs[spi - 1];
+     }
+     return qdev_get_gpio_in(vms->gic, spi);
+@@ -1154,7 +1154,7 @@
+     s = SYS_BUS_DEVICE(pl061_dev);
+     sysbus_realize_and_unref(s, &error_fatal);
+     memory_region_add_subregion(mem, base, sysbus_mmio_get_region(s, 0));
+-    sysbus_connect_irq(s, 0, qdev_get_gpio_in(vms->gic, irq));
++    sysbus_connect_irq(s, 0, virt_mba_aware_spi(vms, irq));
+ 
+     uint32_t phandle = qemu_fdt_alloc_phandle(ms->fdt);
+     nodename = g_strdup_printf("/pl061@%" PRIx64, base);
+@@ -2487,13 +2487,17 @@
+     virt_flash_fdt(vms, sysmem, secure_sysmem ?: sysmem);
+ 
+     create_gic(vms, sysmem);
++    if (vms->cubs_mba_extra && !vms->cubs_mba) {
++        error_report("aoc-mba-extra requires aonss-mba=on");
++        exit(EXIT_FAILURE);
++    }
+     if (vms->cubs_mba) {
+         if (!vms->cubs_sgia || !machine->dtb || firmware_loaded) {
+             error_report("cubs-aonss-mba requires direct CUBS SGIA boot and a DTB");
+             exit(EXIT_FAILURE);
+         }
+         cubs_mba_create(machine, vms->gic, vms->cubs_mba_generic_irqs,
+-                         vms->cubs_mba_profile);
++                         vms->cubs_mba_profile, vms->cubs_mba_extra);
+     }
+ 
+     virt_post_cpus_gic_realized(vms, sysmem);
+@@ -3633,6 +3637,19 @@
+     vms->cubs_mba_profile = g_strdup(value);
+ }
+ 
++static char *cubs_get_mba_extra(Object *obj, Error **errp)
++{
++    return g_strdup(VIRT_MACHINE(obj)->cubs_mba_extra);
++}
++
++static void cubs_set_mba_extra(Object *obj, const char *value, Error **errp)
++{
++    VirtMachineState *vms = VIRT_MACHINE(obj);
++
++    g_free(vms->cubs_mba_extra);
++    vms->cubs_mba_extra = g_strdup(value);
++}
++
+ static bool cubs_get_psci_topology(Object *obj, Error **errp)
+ {
+     return VIRT_MACHINE(obj)->cubs_psci_topology;
+@@ -3669,6 +3686,7 @@
+     object_class_property_add_bool(oc, "aonss-mba", cubs_get_mba, cubs_set_mba);
+     object_class_property_add_str(oc, "aonss-mba-profile", cubs_get_mba_profile,
+                                   cubs_set_mba_profile);
++    object_class_property_add_str(oc, "aoc-mba-extra", cubs_get_mba_extra, cubs_set_mba_extra);
+     object_class_property_add_bool(oc, "psci-topology", cubs_get_psci_topology,
+                                    cubs_set_psci_topology);
+     object_class_property_add_bool(oc, "ufs-hci-lab", cubs_get_ufs_hci,
+--- a/include/hw/arm/cubs-mba.h
++++ b/include/hw/arm/cubs-mba.h
+@@ -4,10 +4,10 @@
+ 
+ #include "hw/boards.h"
+ 
+-#define CUBS_MBA_CLIENTS 4
++#define CUBS_MBA_IRQS 12
+ 
+ void cubs_mba_create(MachineState *machine, DeviceState *gic,
+-                     qemu_irq generic_irqs[CUBS_MBA_CLIENTS],
+-                     const char *profile);
++                     qemu_irq generic_irqs[CUBS_MBA_IRQS],
++                     const char *profile, const char *extra);
+ 
+ #endif
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -147,7 +147,8 @@
+     bool cubs_psci_topology;
+     bool cubs_ufs_hci;
+     char *cubs_mba_profile;
+-    qemu_irq cubs_mba_generic_irqs[4];
++    char *cubs_mba_extra;
++    qemu_irq cubs_mba_generic_irqs[12];
+     bool highmem_compact;
+     bool highmem_cxl;
+     bool highmem_ecam;

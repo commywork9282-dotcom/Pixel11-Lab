@@ -1,0 +1,738 @@
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000][    T0] Linux version 6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Tue Oct 13 03:15:38 UTC 2026
+[    0.000000][    T0] KASLR enabled
+[    0.000000][    T0] random: crng init done
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.000000][    T0] KVM is not available. Ignoring kvm-arm.mode
+[    0.000000][    T0] earlycon: pl11 at MMIO32 0x0000000009000000 (options '')
+[    0.000000][    T0] printk: legacy bootconsole [pl11] enabled
+[    0.000000][    T0] printk: debug: ignoring loglevel setting.
+[    0.000000][    T0] efi: UEFI not found.
+[    0.000000][    T0] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000][    T0] Zone ranges:
+[    0.000000][    T0]   DMA32    empty
+[    0.000000][    T0]   Normal   [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000][    T0] Movable zone start for each node
+[    0.000000][    T0] Early memory node ranges
+[    0.000000][    T0]   node   0: [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000040000000-0x000000009fffffff]
+[    0.000000][    T0] cma: Reserved 16 MiB at 0x000000009d600000 on node -1
+[    0.000000][    T0] psci: probing for conduit method from DT.
+[    0.000000][    T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000][    T0] psci: Trusted OS migration not required
+[    0.000000][    T0] psci: SMC Calling Convention v1.0
+[    0.000000][    T0] 'bootconfig' found on command line, but no bootconfig found
+[    0.000000][    T0] percpu: Embedded 81 pages/cpu s169496 r131072 d31208 u331776
+[    0.000000][    T0] pcpu-alloc: s169496 r131072 d31208 u331776 alloc=81*4096
+[    0.000000][    T0] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000][    T0] Detected PIPT I-cache on CPU0
+[    0.000000][    T0] CPU features: SYS_ID_AA64ISAR2_EL1[19:16]: forced to 0
+[    0.000000][    T0] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000][    T0] CPU features: detected: GIC system register CPU interface
+[    0.000000][    T0] CPU features: detected: HCRX_EL2 register
+[    0.000000][    T0] CPU features: detected: Stage-1 Permission Indirection Extension (S1PIE)
+[    0.000000][    T0] CPU features: detected: Spectre-v4
+[    0.000000][    T0] alternatives: applying boot alternatives
+[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig workqueue.power_efficient=1 f2fs.num_compress_pages=128 spmi_smartdv.load_sequential=1 regmap-goog-spmi.load_sequential=1 max77779_pmic.load_sequential=1 max77779_pmic_spmi.load_sequential=1 max77779_pmic_pinctrl.load_sequential=1 samsung_dma_heap.gcma_skip_heaps=gcma_camera_internal dyndbg="func alloc_contig_dump_pages +p" cma_sysfs.experimental=Y init_on_alloc=0 init_on_free=1 rcupdate.rcu_expedited=1 rcu_nocbs=all rcutree.enable_rcu_lazy swiotlb=noforce disable_dma32=on rodata=on sysctl.kernel.sched_pelt_multiplier=4 arm64.nomops aoc_core.aoc_panic_on_ssr_failure=1 aoc_core.aoc_enable_gsa_boot=1 ufs.async_probe=1 vs_drm.async_probe=1 gs_governor_dsulat.async_probe=1 kasan=off at24.write_timeout=100 log_buf_len=1024K android_arch_task_struct_size=784 bootconfig androidboot.load_modules_parallel=performance androidboot.boot_devices=3c2d0000.ufs \
+[    0.000000][    T0] Kernel command line: earlycon=pl011,mmio32,0x09000000 console=ttyAMA0,115200 loglevel=8 ignore_loglevel panic=-1 printk.devkmsg=on androidboot.hardware=malibu androidboot.hardware.platform=malibu androidboot.slot_suffix=_a androidboot.force_normal_boot=1
+[    0.000000][    T0] cgroup: Disabling pressure control group feature
+[    0.000000][    T0] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000][    T0] printk: early log buf free: 127536(97%)
+[    0.000000][    T0] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000][    T0] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 393216
+[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:off, heap free:on
+[    0.000000][    T0] mem auto-init: clearing system memory may take some time...
+[    0.000000][    T0] stackdepot: disabled
+[    0.000000][    T0] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=2.
+[    0.000000][    T0] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000][    T0] 	All grace periods are expedited (rcu_expedited).
+[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000][    T0] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000][    T0] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000][    T0] GICv3: 256 SPIs implemented
+[    0.000000][    T0] GICv3: 0 Extended SPIs implemented
+[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+[    0.000000][    T0] GICv3: GICv3 features: 16 PPIs
+[    0.000000][    T0] GICv3: GICD_CTRL.DS=1, SCR_EL3.FIQ=0
+[    0.000000][    T0] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[    0.000000][    T0] ITS [mem 0x08080000-0x0809ffff]
+[    0.000000][    T0] ITS@0x0000000008080000: allocated 8192 Devices @42ce0000 (indirect, esz 8, psz 64K, shr 1)
+[    0.000000][    T0] ITS@0x0000000008080000: allocated 8192 Interrupt Collections @42cf0000 (flat, esz 8, psz 64K, shr 1)
+[    0.000000][    T0] GICv3: using LPI property table @0x0000000042d00000
+[    0.000000][    T0] GICv3: CPU0: using allocated LPI pending table @0x0000000042d10000
+[    0.000000][    T0] rcu: 	Offload RCU callbacks from CPUs: 0-1.
+[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000][    T0] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000075][    T0] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.003579][    T0] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.021976][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=4000000)
+[    0.027533][    T0] pid_max: default: 32768 minimum: 301
+[    0.031941][    T0] LSM: initializing lsm=capability,landlock,safesetid,selinux,bpf
+[    0.035097][    T0] landlock: Up and running.
+[    0.035502][    T0] SELinux:  Initializing.
+[    0.040135][    T0] LSM support for eBPF active
+[    0.044304][    T0] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.044797][    T0] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.094592][    T1] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.118389][    T1] rcu: Hierarchical SRCU implementation.
+[    0.119147][    T1] rcu: 	Max phase no-delay instances is 1000.
+[    0.131560][    T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.137143][    T1] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+[    0.139657][    T1] EFI services will not be available.
+[    0.143201][    T1] smp: Bringing up secondary CPUs ...
+[    0.151497][    T0] Detected PIPT I-cache on CPU1
+[    0.154408][    T0] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+[    0.155784][    T0] GICv3: CPU1: using allocated LPI pending table @0x0000000042d20000
+[    0.158407][    T0] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.164025][    T1] smp: Brought up 1 node, 2 CPUs
+[    0.165282][    T1] SMP: Total of 2 processors activated.
+[    0.165592][    T1] CPU: All CPU(s) started at EL1
+[    0.166581][    T1] CPU features: detected: Branch Target Identification
+[    0.167159][    T1] CPU features: detected: 32-bit EL0 Support
+[    0.167405][    T1] CPU features: detected: 32-bit EL1 Support
+[    0.167629][    T1] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.167906][    T1] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.168358][    T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.168719][    T1] CPU features: detected: Common not Private translations
+[    0.169064][    T1] CPU features: detected: CRC32 instructions
+[    0.169287][    T1] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.169598][    T1] CPU features: detected: Data cache clean to Point of Persistence
+[    0.169888][    T1] CPU features: detected: Data independent timing control (DIT)
+[    0.170164][    T1] CPU features: detected: E0PD
+[    0.170340][    T1] CPU features: detected: Enhanced Counter Virtualization
+[    0.170594][    T1] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.170874][    T1] CPU features: detected: Enhanced Privileged Access Never
+[    0.171133][    T1] CPU features: detected: Enhanced Virtualization Traps
+[    0.171379][    T1] CPU features: detected: Fine Grained Traps
+[    0.171691][    T1] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.172099][    T1] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.172392][    T1] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.172676][    T1] CPU features: detected: LSE atomic instructions
+[    0.172955][    T1] CPU features: detected: Privileged Access Never
+[    0.173452][    T1] CPU features: detected: RAS Extension Support
+[    0.173726][    T1] CPU features: detected: Random Number Generator
+[    0.173977][    T1] CPU features: detected: Speculation barrier (SB)
+[    0.174216][    T1] CPU features: detected: Stage-2 Force Write-Back
+[    0.174453][    T1] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.174748][    T1] CPU features: detected: TLB range maintenance instructions
+[    0.175016][    T1] CPU features: detected: WFx with timeout
+[    0.175317][    T1] CPU features: detected: Scalable Matrix Extension
+[    0.175582][    T1] CPU features: detected: FA64
+[    0.175763][    T1] CPU features: detected: SME2
+[    0.175940][    T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.176220][    T1] CPU features: detected: Scalable Vector Extension
+[    0.190208][    T1] alternatives: applying system-wide alternatives
+[    0.212986][    T1] CPU features: detected: Hardware dirty bit management on CPU0-1
+[    0.214432][    T1] SVE: maximum available vector length 256 bytes per vector
+[    0.214781][    T1] SVE: default vector length 64 bytes per vector
+[    0.217050][    T1] SME: minimum available vector length 16 bytes per vector
+[    0.217339][    T1] SME: maximum available vector length 256 bytes per vector
+[    0.217615][    T1] SME: default vector length 32 bytes per vector
+[    0.239072][    T1] Memory: 1400408K/1572864K available (19520K kernel code, 2406K rwdata, 14656K rodata, 4736K init, 658K bss, 151180K reserved, 16384K cma-reserved)
+[    0.306277][    T1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.308177][    T1] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.325451][    T1] 22224 pages in range for non-PLT usage
+[    0.325572][    T1] 513744 pages in range for PLT usage
+[    0.334757][    T1] pinctrl core: initialized pinctrl subsystem
+[    0.369116][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.389933][    T1] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.391602][    T1] audit: initializing netlink subsys (disabled)
+[    0.394425][   T35] audit: type=2000 audit(0.348:1): state=initialized audit_enabled=0 res=1
+[    0.561263][    T1] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.561405][    T1] thermal_sys: Registered thermal governor 'step_wise'
+[    0.561816][    T1] thermal_sys: Registered thermal governor 'user_space'
+[    0.562324][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.564080][    T1] cpuidle: using governor menu
+[    0.573216][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.574557][    T1] ASID allocator initialised with 65536 entries
+[    0.577494][    T1] Serial: AMBA PL011 UART driver
+[    0.628113][    T1] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.630986][    T1] printk: legacy console [ttyAMA0] enabled
+[    0.630986][    T1] printk: legacy console [ttyAMA0] enabled
+[    0.631855][    T1] printk: legacy bootconsole [pl11] disabled
+[    0.631855][    T1] printk: legacy bootconsole [pl11] disabled
+[    0.697836][    T1] iommu: Default domain type: Translated
+[    0.701716][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.717766][    T1] SCSI subsystem initialized
+[    0.719711][    T1] usbcore: registered new interface driver usbfs
+[    0.720612][    T1] usbcore: registered new interface driver hub
+[    0.721518][    T1] usbcore: registered new device driver usb
+[    0.723104][    T1] mc: Linux media interface: v0.10
+[    0.723709][    T1] videodev: Linux video capture interface: v2.00
+[    0.725069][    T1] EDAC MC: Ver: 3.0.0
+[    0.740339][    T1] scmi_core: SCMI protocol bus registered
+[    0.744614][    T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.771940][    T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.780959][    T1] VFS: Disk quotas dquot_6.6.0
+[    0.781678][    T1] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.791991][    T1] NET: Registered PF_INET protocol family
+[    0.794207][    T1] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.815276][    T1] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.816089][    T1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.816528][    T1] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.817120][    T1] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.817760][    T1] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.819229][    T1] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.819925][    T1] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.821641][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.822427][    T1] NET: Registered PF_XDP protocol family
+[    0.822853][    T1] PCI: CLS 0 bytes, default 64
+[    0.828496][    T1] kvm [1]: HYP mode not available
+[    0.836821][   T15] Trying to unpack rootfs image as initramfs...
+[    0.955226][    T1] Initialise system trusted keyrings
+[    0.957734][    T1] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.967321][    T1] fuse: init (API version 7.41)
+[    1.037661][    T1] Key type asymmetric registered
+[    1.038082][    T1] Asymmetric key parser 'x509' registered
+[    1.038818][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    1.040826][    T1] io scheduler mq-deadline registered
+[    1.041117][    T1] io scheduler kyber registered
+[    1.041644][    T1] io scheduler bfq registered
+[    1.078271][    T1] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    1.082911][    T1] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    1.084789][    T1] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    1.085747][    T1] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    1.086119][    T1] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    1.087251][    T1] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    1.088800][    T1] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    1.090953][    T1] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    1.091684][    T1] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.091998][    T1] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    1.092256][    T1] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    1.092507][    T1] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    1.094878][    T1] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    1.102467][    T1] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    1.102738][    T1] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    1.102984][    T1] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    1.120156][    T1] printk: legacy console [ttynull0] enabled
+[    1.158884][    T1] brd: module loaded
+[    1.192776][    T1] loop: module loaded
+[    1.200855][    T1] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    1.201186][    T1] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    1.209312][    T1] tun: Universal TUN/TAP device driver, 1.6
+[    1.211320][    T1] VFIO - User Level meta-driver version: 0.3
+[    1.215646][    T1] usbcore: registered new interface driver uas
+[    1.216174][    T1] usbcore: registered new interface driver usb-storage
+[    1.220040][    T1] usbcore: registered new interface driver xpad
+[    1.228608][    T1] rtc-pl031 9010000.pl031: registered as rtc0
+[    1.229612][    T1] rtc-pl031 9010000.pl031: setting system clock to 2026-12-10T02:36:08 UTC (1796870168)
+[    1.231927][    T1] gspca_main: v2.14.0 registered
+[    1.232536][    T1] usbcore: registered new interface driver uvcvideo
+[    1.233661][    T1] device-mapper: uevent: version 1.0.3
+[    1.234647][    T1] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    1.238715][    T1] sdhci: Secure Digital Host Controller Interface driver
+[    1.238986][    T1] sdhci: Copyright(c) Pierre Ossman
+[    1.239181][    T1] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.242660][    T1] hid: raw HID events driver (C) Jiri Kosina
+[    1.253547][    T1] usbcore: registered new interface driver usbhid
+[    1.253807][    T1] usbhid: USB HID core driver
+[    1.254574][    T1] ashmem: Using Rust implementation.
+[    1.267019][    T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    1.273623][    T1] usbcore: registered new interface driver snd-usb-audio
+[    1.276788][    T1] GACT probability on
+[    1.277269][    T1] Mirror/redirect action on
+[    1.277903][    T1] netem: version 1.3
+[    1.278225][    T1] u32 classifier
+[    1.278364][    T1]     input device check on
+[    1.278519][    T1]     Actions configured
+[    1.288801][    T1] xt_time: kernel timezone is -0000
+[    1.289419][    T1] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    1.292203][    T1] gre: GRE over IPv4 demultiplexor driver
+[    1.292505][    T1] ip_gre: GRE over IPv4 tunneling driver
+[    1.299822][    T1] IPv4 over IPsec tunneling driver
+[    1.307934][    T1] Initializing XFRM netlink socket
+[    1.308846][    T1] IPsec XFRM device driver
+[    1.311053][    T1] NET: Registered PF_INET6 protocol family
+[    1.328245][    T1] Segment Routing with IPv6
+[    1.328782][    T1] In-situ OAM (IOAM) with IPv6
+[    1.330121][    T1] mip6: Mobile IPv6
+[    1.334644][    T1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.340483][    T1] ip6_gre: GRE over IPv6 tunneling driver
+[    1.345241][    T1] NET: Registered PF_PACKET protocol family
+[    1.345800][    T1] NET: Registered PF_KEY protocol family
+[    1.347035][    T1] NET: Registered PF_VSOCK protocol family
+[    1.403754][    T1] registered taskstats version 1
+[    1.407127][    T1] Loading compiled-in X.509 certificates
+[    1.436778][    T1] Loaded X.509 cert 'Build time autogenerated kernel key: 57001d7cf96b380d91f2eb7dd8a8fc860f0b9752'
+[    1.501940][    T1] page_owner is disabled
+[    1.503020][    T1] Key type .fscrypt registered
+[    1.503272][    T1] Key type fscrypt-provisioning registered
+[    1.518368][    T1] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    1.575675][   T15] Freeing initrd memory: 74268K
+[    1.580319][    T1] clk: Disabling unused clocks
+[    1.580991][    T1] PM: genpd: Disabling unused power domains
+[    1.581499][    T1] ALSA device list:
+[    1.581809][    T1]   No soundcards found.
+[    1.656810][    T1] Freeing unused kernel memory: 4736K
+[    1.665289][    T1] Run /init as init process
+[    1.665506][    T1]   with arguments:
+[    1.665655][    T1]     /init
+[    1.665785][    T1]   with environment:
+[    1.665933][    T1]     HOME=/
+[    1.666067][    T1]     TERM=linux
+[    1.876729][    T1] init: init first stage started!
+[    1.939263][    T1] init: Loading module /lib/modules/zsmalloc.ko with args ''
+[    2.000362][    T1] init: Loaded kernel module /lib/modules/zsmalloc.ko
+[    2.003641][    T1] init: Loading module /lib/modules/drm_display_helper.ko with args ''
+[    2.018070][    T1] init: Loaded kernel module /lib/modules/drm_display_helper.ko
+[    2.019119][    T1] init: Loading module /lib/modules/at24.ko with args 'write_timeout=100'
+[    2.027175][    T1] init: Loaded kernel module /lib/modules/at24.ko
+[    2.028683][    T1] init: Loading module /lib/modules/sg.ko with args ''
+[    2.036021][    T1] init: Loaded kernel module /lib/modules/sg.ko
+[    2.036835][    T1] init: Loading module /lib/modules/spi-dw.ko with args ''
+[    2.041644][    T1] init: Loaded kernel module /lib/modules/spi-dw.ko
+[    2.042943][    T1] init: Loading module /lib/modules/i2c-dev.ko with args ''
+[    2.046918][    T1] i2c_dev: i2c /dev entries driver
+[    2.048658][    T1] init: Loaded kernel module /lib/modules/i2c-dev.ko
+[    2.050002][    T1] init: Loading module /lib/modules/arm_dsu_pmu.ko with args ''
+[    2.054371][    T1] init: Loaded kernel module /lib/modules/arm_dsu_pmu.ko
+[    2.055835][    T1] init: Loading module /lib/modules/arm-ni.ko with args ''
+[    2.059927][    T1] init: Loaded kernel module /lib/modules/arm-ni.ko
+[    2.061114][    T1] init: Loading module /lib/modules/nvmem-rmem.ko with args ''
+[    2.064425][    T1] init: Loaded kernel module /lib/modules/nvmem-rmem.ko
+[    2.065562][    T1] init: Loading module /lib/modules/fips140.ko with args ''
+[    2.073651][    T1] Kernel module BTF mismatch detected, BTF debug info may be unavailable for some modules
+[    2.075234][    T1] fips140: loading Android Kernel Cryptographic Module 6.12.58-android16-6-g67fe3c9df146-ab14526547-4k
+[    2.174339][    T1] fips140: running self-tests
+[    2.238262][    T1] fips140: all self-tests passed
+[    2.239085][    T1] fips140: text size  : 0x20a28
+[    2.239713][    T1] fips140: rodata size: 0x6480
+[    2.241189][    T1] fips140: using 'hmac(sha256-ce)' for integrity check
+[    2.247218][    T1] fips140: integrity check passed
+[    2.249021][    T1] fips140: module successfully loaded
+[    2.250612][    T1] init: Loaded kernel module /lib/modules/fips140.ko
+[    2.253357][    T1] init: Loading module /lib/modules/audiometrics.ko with args ''
+[    2.255301][    T1] audiometrics: loading out-of-tree module taints kernel.
+[    2.266834][    T1] init: Loaded kernel module /lib/modules/audiometrics.ko
+[    2.268306][    T1] init: Loading module /lib/modules/trusty-core.ko with args ''
+[    2.280762][    T1] init: Loaded kernel module /lib/modules/trusty-core.ko
+[    2.281661][    T1] init: Loading module /lib/modules/sched_tp.ko with args ''
+[    2.293181][    T1] init: Loaded kernel module /lib/modules/sched_tp.ko
+[    2.294415][    T1] init: Loading module /lib/modules/pixel_em.ko with args ''
+[    2.300202][    T1] pixel-em: Registered! :D
+[    2.301553][    T1] init: Loaded kernel module /lib/modules/pixel_em.ko
+[    2.302403][    T1] init: Loading module /lib/modules/gs_governor_utils.ko with args ''
+[    2.306720][    T1] init: Loaded kernel module /lib/modules/gs_governor_utils.ko
+[    2.307717][    T1] init: Loading module /lib/modules/google_gtc.ko with args ''
+[    2.312731][    T1] init: Loaded kernel module /lib/modules/google_gtc.ko
+[    2.313680][    T1] init: Loading module /lib/modules/goog-mba-cpm-iface.ko with args ''
+[    2.319287][    T1] init: Loaded kernel module /lib/modules/goog-mba-cpm-iface.ko
+[    2.320242][    T1] init: Loading module /lib/modules/mbfs.ko with args ''
+[    2.324424][    T1] init: Loaded kernel module /lib/modules/mbfs.ko
+[    2.325255][    T1] init: Loading module /lib/modules/power_controller.ko with args ''
+[    2.331688][    T1] init: Loaded kernel module /lib/modules/power_controller.ko
+[    2.332513][    T1] init: Loading module /lib/modules/dvfs_helper.ko with args ''
+[    2.336738][    T1] init: Loaded kernel module /lib/modules/dvfs_helper.ko
+[    2.337567][    T1] init: Loading module /lib/modules/dvfs_target_frontend.ko with args ''
+[    2.341541][    T1] init: Loaded kernel module /lib/modules/dvfs_target_frontend.ko
+[    2.342362][    T1] init: Loading module /lib/modules/google_irm.ko with args ''
+[    2.347629][    T1] init: Loaded kernel module /lib/modules/google_irm.ko
+[    2.348444][    T1] init: Loading module /lib/modules/apc_irm.ko with args ''
+[    2.353212][    T1] init: Loaded kernel module /lib/modules/apc_irm.ko
+[    2.354135][    T1] init: Loading module /lib/modules/google_timestamp_sync.ko with args ''
+[    2.357428][    T1] timestamp_sync_init: kernel initialized timestamp: 2026-12-10 02:36:09.627973973 UTC, GTC: 3.379630416
+[    2.358960][    T1] init: Loaded kernel module /lib/modules/google_timestamp_sync.ko
+[    2.359902][    T1] init: Loading module /lib/modules/google_wdt.ko with args ''
+[    2.363852][    T1] init: Loaded kernel module /lib/modules/google_wdt.ko
+[    2.364603][    T1] init: Loading module /lib/modules/gcdd.ko with args ''
+[    2.372247][    T1] init: Loaded kernel module /lib/modules/gcdd.ko
+[    2.373106][    T1] init: Loading module /lib/modules/google_pm_qos.ko with args ''
+[    2.376597][    T1] init: Loaded kernel module /lib/modules/google_pm_qos.ko
+[    2.377392][    T1] init: Loading module /lib/modules/google_vote_manager.ko with args ''
+[    2.382339][    T1] init: Loaded kernel module /lib/modules/google_vote_manager.ko
+[    2.383291][    T1] init: Loading module /lib/modules/perf_domain.ko with args ''
+[    2.389591][    T1] init: Loaded kernel module /lib/modules/perf_domain.ko
+[    2.390840][    T1] init: Loading module /lib/modules/gs_perf_mon.ko with args ''
+[    2.395449][    T1] init: Loaded kernel module /lib/modules/gs_perf_mon.ko
+[    2.396719][    T1] init: Loading module /lib/modules/gs_governor_dsulat.ko with args 'async_probe=1'
+[    2.400688][    T1] init: Loaded kernel module /lib/modules/gs_governor_dsulat.ko
+[    2.401912][    T1] init: Loading module /lib/modules/gs_governor_memlat.ko with args ''
+[    2.406125][    T1] init: Loaded kernel module /lib/modules/gs_governor_memlat.ko
+[    2.407628][    T1] init: Loading module /lib/modules/gs_domain_idle.ko with args ''
+[    2.412412][    T1] init: Loaded kernel module /lib/modules/gs_domain_idle.ko
+[    2.414021][    T1] init: Loading module /lib/modules/vh_sched.ko with args ''
+[    2.464571][    T1] vh_sched driver initialized! :D
+[    2.470381][    T1] init: Loaded kernel module /lib/modules/vh_sched.ko
+[    2.471283][    T1] init: Loading module /lib/modules/pixel_stat_sysfs.ko with args ''
+[    2.474533][    T1] init: Loaded kernel module /lib/modules/pixel_stat_sysfs.ko
+[    2.475572][    T1] init: Loading module /lib/modules/pixel_stat_mm.ko with args ''
+[    2.483690][    T1] init: Loaded kernel module /lib/modules/pixel_stat_mm.ko
+[    2.484525][    T1] init: Loading module /lib/modules/deferred-free-helper.ko with args ''
+[    2.490443][    T1] init: Loaded kernel module /lib/modules/deferred-free-helper.ko
+[    2.491252][    T1] init: Loading module /lib/modules/vh_mm.ko with args ''
+[    2.500060][    T1] init: Loaded kernel module /lib/modules/vh_mm.ko
+[    2.500855][    T1] init: Loading module /lib/modules/aoc_ipc.ko with args ''
+[    2.505999][    T1] init: Loaded kernel module /lib/modules/aoc_ipc.ko
+[    2.506830][    T1] init: Loading module /lib/modules/trusty-ipc.ko with args ''
+[    2.514451][    T1] init: Loaded kernel module /lib/modules/trusty-ipc.ko
+[    2.515305][    T1] init: Loading module /lib/modules/gsa.ko with args ''
+[    2.523756][    T1] init: Loaded kernel module /lib/modules/gsa.ko
+[    2.524586][    T1] init: Loading module /lib/modules/aoss_ssr_notifier.ko with args ''
+[    2.527864][    T1] init: Loaded kernel module /lib/modules/aoss_ssr_notifier.ko
+[    2.528726][    T1] init: Loading module /lib/modules/gcma.ko with args ''
+[    2.536837][    T1] init: Loaded kernel module /lib/modules/gcma.ko
+[    2.537633][    T1] init: Loading module /lib/modules/page_pool.ko with args ''
+[    2.543281][    T1] init: Loaded kernel module /lib/modules/page_pool.ko
+[    2.545050][    T1] init: Loading module /lib/modules/samsung-secure-iova.ko with args ''
+[    2.549666][    T1] init: Loaded kernel module /lib/modules/samsung-secure-iova.ko
+[    2.551111][    T1] init: Loading module /lib/modules/samsung_dma_heap.ko with args 'gcma_skip_heaps=gcma_camera_internal'
+[    2.564033][    T1] init: Loaded kernel module /lib/modules/samsung_dma_heap.ko
+[    2.564945][    T1] init: Loading module /lib/modules/goog-mba-aggr.ko with args ''
+[    2.571026][    T1] init: Loaded kernel module /lib/modules/goog-mba-aggr.ko
+[    2.572171][    T1] init: Loading module /lib/modules/goog-mba-gdmc-iface.ko with args ''
+[    2.577103][    T1] init: Loaded kernel module /lib/modules/goog-mba-gdmc-iface.ko
+[    2.578165][    T1] init: Loading module /lib/modules/aoc_core.ko with args 'aoc_panic_on_ssr_failure=1 aoc_enable_gsa_boot=1'
+[    2.592443][    T1] init: Loaded kernel module /lib/modules/aoc_core.ko
+[    2.592942][    T1] init: Loading module /lib/modules/aoc_channel_dev.ko with args ''
+[    2.597337][    T1] init: Loaded kernel module /lib/modules/aoc_channel_dev.ko
+[    2.598757][    T1] init: Loading module /lib/modules/aoc_char_dev.ko with args ''
+[    2.602588][    T1] init: Loaded kernel module /lib/modules/aoc_char_dev.ko
+[    2.603763][    T1] init: Loading module /lib/modules/aoc_control_dev.ko with args ''
+[    2.607823][    T1] init: Loaded kernel module /lib/modules/aoc_control_dev.ko
+[    2.609424][    T1] init: Loading module /lib/modules/aoc_alsa_dev_util.ko with args ''
+[    2.621689][    T1] alsa: aoc_path_init
+[    2.624752][    T1] init: Loaded kernel module /lib/modules/aoc_alsa_dev_util.ko
+[    2.625941][    T1] init: Loading module /lib/modules/radio-bridge.ko with args ''
+[    2.631128][    T1] init: Loaded kernel module /lib/modules/radio-bridge.ko
+[    2.631875][    T1] init: Loading module /lib/modules/aoc_alsa_dev.ko with args ''
+[    2.635235][    T1] alsa: aoc_card_init
+[    2.637239][    T1] init: Loaded kernel module /lib/modules/aoc_alsa_dev.ko
+[    2.638510][    T1] init: Loading module /lib/modules/logbuffer.ko with args ''
+[    2.642746][    T1] init: Loaded kernel module /lib/modules/logbuffer.ko
+[    2.643690][    T1] init: Loading module /lib/modules/gvotable.ko with args ''
+[    2.650224][    T1] init: Loaded kernel module /lib/modules/gvotable.ko
+[    2.651049][    T1] init: Loading module /lib/modules/max77759_helper.ko with args ''
+[    2.654413][    T1] init: Loaded kernel module /lib/modules/max77759_helper.ko
+[    2.655202][    T1] init: Loading module /lib/modules/usb_psy.ko with args ''
+[    2.660212][    T1] init: Loaded kernel module /lib/modules/usb_psy.ko
+[    2.661045][    T1] init: Loading module /lib/modules/bc_max77759.ko with args ''
+[    2.665462][    T1] init: Loaded kernel module /lib/modules/bc_max77759.ko
+[    2.666306][    T1] init: Loading module /lib/modules/max77779_contaminant.ko with args ''
+[    2.670063][    T1] init: Loaded kernel module /lib/modules/max77779_contaminant.ko
+[    2.670893][    T1] init: Loading module /lib/modules/max77759_contaminant.ko with args ''
+[    2.674385][    T1] init: Loaded kernel module /lib/modules/max77759_contaminant.ko
+[    2.675193][    T1] init: Loading module /lib/modules/max777x9_contaminant.ko with args ''
+[    2.678560][    T1] init: Loaded kernel module /lib/modules/max777x9_contaminant.ko
+[    2.679362][    T1] init: Loading module /lib/modules/google_tcpci_shim.ko with args ''
+[    2.683841][    T1] init: Loaded kernel module /lib/modules/google_tcpci_shim.ko
+[    2.684705][    T1] init: Loading module /lib/modules/tcpci_max77759.ko with args ''
+[    2.693610][    T1] init: Loaded kernel module /lib/modules/tcpci_max77759.ko
+[    2.694526][    T1] init: Loading module /lib/modules/google-bms.ko with args ''
+[    2.710358][    T1] google_bms: initialize gbms_storage
+[    2.710920][    T1] google_bms: gbms_storage init done
+[    2.713548][    T1] init: Loaded kernel module /lib/modules/google-bms.ko
+[    2.714173][    T1] init: Loading module /lib/modules/google-battery.ko with args ''
+[    2.727900][    T1] init: Loaded kernel module /lib/modules/google-battery.ko
+[    2.728839][    T1] init: Loading module /lib/modules/google-charger.ko with args ''
+[    2.738443][    T1] init: Loaded kernel module /lib/modules/google-charger.ko
+[    2.739509][    T1] init: Loading module /lib/modules/google-cpm.ko with args ''
+[    2.748489][    T1] init: Loaded kernel module /lib/modules/google-cpm.ko
+[    2.749350][    T1] init: Loading module /lib/modules/google-wlc.ko with args ''
+[    2.762065][    T1] init: Loaded kernel module /lib/modules/google-wlc.ko
+[    2.762933][    T1] init: Loading module /lib/modules/ln8411.ko with args ''
+[    2.770559][    T1] init: Loaded kernel module /lib/modules/ln8411.ko
+[    2.771882][    T1] init: Loading module /lib/modules/max77779_pmic.ko with args ''
+[    2.775874][    T1] init: Loaded kernel module /lib/modules/max77779_pmic.ko
+[    2.776334][    T1] init: Loading module /lib/modules/max77779-charger.ko with args ''
+[    2.783955][    T1] init: Loaded kernel module /lib/modules/max77779-charger.ko
+[    2.785272][    T1] init: Loading module /lib/modules/regmap-goog-spmi.ko with args ''
+[    2.788458][    T1] init: Loaded kernel module /lib/modules/regmap-goog-spmi.ko
+[    2.788904][    T1] init: Loading module /lib/modules/max77779-charger-spmi.ko with args ''
+[    2.792258][    T1] init: Loaded kernel module /lib/modules/max77779-charger-spmi.ko
+[    2.793110][    T1] init: Loading module /lib/modules/max77779-fg.ko with args ''
+[    2.801751][    T1] init: Loaded kernel module /lib/modules/max77779-fg.ko
+[    2.804043][    T1] init: Loading module /lib/modules/max77779-fg-spmi.ko with args ''
+[    2.808158][    T1] init: Loaded kernel module /lib/modules/max77779-fg-spmi.ko
+[    2.809094][    T1] init: Loading module /lib/modules/max77779-sp.ko with args ''
+[    2.813608][    T1] init: Loaded kernel module /lib/modules/max77779-sp.ko
+[    2.814558][    T1] init: Loading module /lib/modules/max77779-sp-spmi.ko with args ''
+[    2.817895][    T1] init: Loaded kernel module /lib/modules/max77779-sp-spmi.ko
+[    2.818808][    T1] init: Loading module /lib/modules/max77779-usecase.ko with args ''
+[    2.825266][    T1] init: Loaded kernel module /lib/modules/max77779-usecase.ko
+[    2.826152][    T1] init: Loading module /lib/modules/max77779-vimon.ko with args ''
+[    2.831662][    T1] init: Loaded kernel module /lib/modules/max77779-vimon.ko
+[    2.832624][    T1] init: Loading module /lib/modules/max77779-vimon-spmi.ko with args ''
+[    2.835938][    T1] init: Loaded kernel module /lib/modules/max77779-vimon-spmi.ko
+[    2.836754][    T1] init: Loading module /lib/modules/max77779_i2cm.ko with args ''
+[    2.840747][    T1] init: Loaded kernel module /lib/modules/max77779_i2cm.ko
+[    2.842045][    T1] init: Loading module /lib/modules/max77779_i2cm_spmi.ko with args ''
+[    2.845810][    T1] init: Loaded kernel module /lib/modules/max77779_i2cm_spmi.ko
+[    2.846762][    T1] init: Loading module /lib/modules/max77779_pmic_irq.ko with args ''
+[    2.850849][    T1] init: Loaded kernel module /lib/modules/max77779_pmic_irq.ko
+[    2.851856][    T1] init: Loading module /lib/modules/max77779_pmic_pinctrl.ko with args ''
+[    2.855081][    T1] init: Loaded kernel module /lib/modules/max77779_pmic_pinctrl.ko
+[    2.856394][    T1] init: Loading module /lib/modules/max77779_pmic_sgpio.ko with args ''
+[    2.860263][    T1] init: Loaded kernel module /lib/modules/max77779_pmic_sgpio.ko
+[    2.861047][    T1] init: Loading module /lib/modules/max77779_pmic_spmi.ko with args ''
+[    2.864447][    T1] init: Loaded kernel module /lib/modules/max77779_pmic_spmi.ko
+[    2.865292][    T1] init: Loading module /lib/modules/max77779_vdroop.ko with args ''
+[    2.869080][    T1] init: Loaded kernel module /lib/modules/max77779_vdroop.ko
+[    2.870282][    T1] init: Loading module /lib/modules/pe26100.ko with args ''
+[    2.875745][    T1] init: Loaded kernel module /lib/modules/pe26100.ko
+[    2.876207][    T1] init: Loading module /lib/modules/pe26100-buck-charger.ko with args ''
+[    2.882876][    T1] init: Loaded kernel module /lib/modules/pe26100-buck-charger.ko
+[    2.884361][    T1] init: Loading module /lib/modules/pe26100-cp-charger.ko with args ''
+[    2.892167][    T1] init: Loaded kernel module /lib/modules/pe26100-cp-charger.ko
+[    2.893116][    T1] init: Loading module /lib/modules/pe26100-usecase.ko with args ''
+[    2.897751][    T1] init: Loaded kernel module /lib/modules/pe26100-usecase.ko
+[    2.898531][    T1] init: Loading module /lib/modules/gs-drm-connector.ko with args ''
+[    2.910435][    T1] init: Loaded kernel module /lib/modules/gs-drm-connector.ko
+[    2.911308][    T1] init: Loading module /lib/modules/gs-panel.ko with args ''
+[    2.933127][    T1] init: Loaded kernel module /lib/modules/gs-panel.ko
+[    2.934026][    T1] init: Loading module /lib/modules/panel-gs-simple.ko with args ''
+[    2.937887][    T1] init: Loaded kernel module /lib/modules/panel-gs-simple.ko
+[    2.939020][    T1] init: Loading module /lib/modules/google-usb-phy.ko with args ''
+[    2.947354][    T1] init: Loaded kernel module /lib/modules/google-usb-phy.ko
+[    2.947944][    T1] init: Loading module /lib/modules/dwc_dptx.ko with args ''
+[    2.963696][    T1] init: Loaded kernel module /lib/modules/dwc_dptx.ko
+[    2.964847][    T1] init: Loading module /lib/modules/mipi-cdphy.ko with args ''
+[    2.972412][    T1] init: Loaded kernel module /lib/modules/mipi-cdphy.ko
+[    2.972857][    T1] init: Loading module /lib/modules/mipi-dsi2h.ko with args ''
+[    2.982873][    T1] init: Loaded kernel module /lib/modules/mipi-dsi2h.ko
+[    2.984252][    T1] init: Loading module /lib/modules/google_icc.ko with args ''
+[    2.989947][    T1] init: Loaded kernel module /lib/modules/google_icc.ko
+[    2.991187][    T1] init: Loading module /lib/modules/tzprot.ko with args ''
+[    2.994888][    T1] init: Loaded kernel module /lib/modules/tzprot.ko
+[    2.996030][    T1] init: Loading module /lib/modules/vs_drm.ko with args 'async_probe=1'
+[    3.031763][    T1] init: Loaded kernel module /lib/modules/vs_drm.ko
+[    3.032533][    T1] init: Loading module /lib/modules/acfw-debug.ko with args ''
+[    3.036183][    T1] init: Loaded kernel module /lib/modules/acfw-debug.ko
+[    3.037404][    T1] init: Loading module /lib/modules/io-pgtable-pixel.ko with args ''
+[    3.041233][    T1] init: Loaded kernel module /lib/modules/io-pgtable-pixel.ko
+[    3.041860][    T1] init: Loading module /lib/modules/arm_smmu_v3.ko with args ''
+[    3.051304][    T1] init: Loaded kernel module /lib/modules/arm_smmu_v3.ko
+[    3.052960][    T1] init: Loading module /lib/modules/arm_smmu_v3_kvm.ko with args ''
+[    3.063170][    T1] init: Loaded kernel module /lib/modules/arm_smmu_v3_kvm.ko
+[    3.064343][    T1] init: Loading module /lib/modules/google_irm_devfreq.ko with args ''
+[    3.070300][    T1] init: Loaded kernel module /lib/modules/google_irm_devfreq.ko
+[    3.071210][    T1] init: Loading module /lib/modules/mbfs_cpm_backend.ko with args ''
+[    3.075113][    T1] init: Loaded kernel module /lib/modules/mbfs_cpm_backend.ko
+[    3.076510][    T1] init: Loading module /lib/modules/google_thermal_cpm_mbox.ko with args ''
+[    3.081961][    T1] init: Loaded kernel module /lib/modules/google_thermal_cpm_mbox.ko
+[    3.083274][    T1] init: Loading module /lib/modules/da9188-core.ko with args ''
+[    3.087552][    T1] init: Loaded kernel module /lib/modules/da9188-core.ko
+[    3.088373][    T1] init: Loading module /lib/modules/google_odpm.ko with args ''
+[    3.093393][    T1] init: Loaded kernel module /lib/modules/google_odpm.ko
+[    3.094105][    T1] init: Loading module /lib/modules/google_bcl.ko with args ''
+[    3.113798][    T1] init: Loaded kernel module /lib/modules/google_bcl.ko
+[    3.115787][    T1] init: Loading module /lib/modules/max77779-bcl-irq.ko with args ''
+[    3.128593][    T1] init: Loaded kernel module /lib/modules/max77779-bcl-irq.ko
+[    3.130122][    T1] init: Loading module /lib/modules/pixel-reboot.ko with args ''
+[    3.136933][    T1] init: Loaded kernel module /lib/modules/pixel-reboot.ko
+[    3.138279][    T1] init: Loading module /lib/modules/metrics_collection.ko with args ''
+[    3.147106][    T1] mcf: metrics_collection_init: Starting metrics collection framework
+[    3.148055][    T1] mcf: init_kobject_pair: Create kobject pair for modem success
+[    3.148765][    T1] mcf: init_pcie_link_state_manager: Init metric manager for pcie link state return 0
+[    3.149467][    T1] mcf: init_pcie_link_updown_manager: Init metric manager for pcie link updown return 0
+[    3.150413][    T1] mcf: init_modem_boot_duration_manager: Init metric manager for modem boot duration return 0
+[    3.151085][    T1] mcf: init_pcie_link_duration_manager: Init metric manager for pcie link duration return 0
+[    3.151872][    T1] mcf: init_pcie_link_stats_manager: Init metric manager for pcie link stats return 0
+[    3.152498][    T1] mcf: init_modem_wakeup_ap_manager: Init metric manager for modem wakeup ap return 0
+[    3.155179][    T1] init: Loaded kernel module /lib/modules/metrics_collection.ko
+[    3.158009][    T1] init: Loading module /lib/modules/zram_gs.ko with args ''
+[    3.175629][    T1] zram: Added device: zram0
+[    3.177350][    T1] init: Loaded kernel module /lib/modules/zram_gs.ko
+[    3.177809][    T1] init: Loading module /lib/modules/zcomp_gs_cpu.ko with args ''
+[    3.182760][    T1] init: Loaded kernel module /lib/modules/zcomp_gs_cpu.ko
+[    3.183760][    T1] init: Loading module /lib/modules/keycombo.ko with args ''
+[    3.187098][    T1] init: Loaded kernel module /lib/modules/keycombo.ko
+[    3.188654][    T1] init: Loading module /lib/modules/kernel-top.ko with args ''
+[    3.191843][    T1] init: Loaded kernel module /lib/modules/kernel-top.ko
+[    3.192237][    T1] init: Loading module /lib/modules/keydebug.ko with args ''
+[    3.196109][    T1] init: Loaded kernel module /lib/modules/keydebug.ko
+[    3.196848][    T1] init: Loading module /lib/modules/power_keydebug.ko with args ''
+[    3.201078][    T1] init: Loaded kernel module /lib/modules/power_keydebug.ko
+[    3.202255][    T1] init: Loading module /lib/modules/dma-iommu-vendor-hooks.ko with args ''
+[    3.205744][    T1] init: Loaded kernel module /lib/modules/dma-iommu-vendor-hooks.ko
+[    3.207645][    T1] init: Loading module /lib/modules/systrace.ko with args ''
+[    3.211851][    T1] init: Loaded kernel module /lib/modules/systrace.ko
+[    3.212349][    T1] init: Loading module /lib/modules/sbb-mux.ko with args ''
+[    3.216035][    T1] sbb-mux: Initializing signal [0, '0']...
+[    3.216309][    T1] sbb-mux: Initializing signal [1, '1']...
+[    3.216610][    T1] sbb-mux: Initializing signal [2, 'kernel_test']...
+[    3.216855][    T1] sbb-mux: Initializing signal [3, 'userland_test']...
+[    3.217135][    T1] sbb-mux: Initializing signal [4, 'gp_region_0']...
+[    3.217405][    T1] sbb-mux: Initializing signal [5, 'gp_region_1']...
+[    3.217668][    T1] sbb-mux: Initializing signal [6, 'gp_region_2']...
+[    3.217931][    T1] sbb-mux: Initializing signal [7, 'gp_region_3']...
+[    3.218199][    T1] sbb-mux: Initializing signal [8, 'k_gp_region_0']...
+[    3.218472][    T1] sbb-mux: Initializing signal [9, 'k_gp_region_1']...
+[    3.218759][    T1] sbb-mux: Initializing signal [10, 'k_gp_region_2']...
+[    3.219045][    T1] sbb-mux: Initializing signal [11, 'k_gp_region_3']...
+[    3.219317][    T1] sbb-mux: Initializing signal [12, 'app_misc0']...
+[    3.219703][    T1] sbb-mux: Initializing signal [13, 'app_misc1']...
+[    3.219992][    T1] sbb-mux: Initializing signal [14, 'app_misc2']...
+[    3.220258][    T1] sbb-mux: Initializing signal [15, 'app_misc3']...
+[    3.220520][    T1] sbb-mux: Initializing signal [16, 'app_misc4']...
+[    3.220780][    T1] sbb-mux: Initializing signal [17, 'app_misc5']...
+[    3.221055][    T1] sbb-mux: Initializing signal [18, 'app_misc6']...
+[    3.221318][    T1] sbb-mux: Initializing signal [19, 'app_misc7']...
+[    3.221578][    T1] sbb-mux: Initializing signal [20, 'app_misc8']...
+[    3.221859][    T1] sbb-mux: Initializing signal [21, 'app_misc9']...
+[    3.222128][    T1] sbb-mux: Initializing signal [22, 'cam_misc0']...
+[    3.222400][    T1] sbb-mux: Initializing signal [23, 'cam_misc1']...
+[    3.222683][    T1] sbb-mux: Initializing signal [24, 'cam_misc2']...
+[    3.222944][    T1] sbb-mux: Initializing signal [25, 'cam_misc3']...
+[    3.223222][    T1] sbb-mux: Initializing signal [26, 'cam_misc4']...
+[    3.223637][    T1] sbb-mux: Initializing signal [27, 'cam_misc5']...
+[    3.223999][    T1] sbb-mux: Initializing signal [28, 'cam_misc6']...
+[    3.224268][    T1] sbb-mux: Initializing signal [29, 'cam_misc7']...
+[    3.224542][    T1] sbb-mux: Initializing signal [30, 'cam_misc8']...
+[    3.224804][    T1] sbb-mux: Initializing signal [31, 'cam_misc9']...
+[    3.225084][    T1] sbb-mux: Initializing signal [32, 'ufs_active_idle']...
+[    3.225349][    T1] sbb-mux: Initializing signal [33, 'ufs_power_on']...
+[    3.225625][    T1] sbb-mux: Initializing signal [34, 'ufs_io_outstanding']...
+[    3.225894][    T1] sbb-mux: Initializing signal [35, 'cp2ap_wake_isr']...
+[    3.226182][    T1] sbb-mux: Initializing signal [36, 'pcie_link_state']...
+[    3.226469][    T1] sbb-mux: Initializing signal [37, 'gpu_power_on']...
+[    3.226766][    T1] sbb-mux: Initializing signal [38, 'gpu_power_off']...
+[    3.227056][    T1] sbb-mux: Initializing signal [39, 'gpu_set_clk']...
+[    3.227852][    T1] sbb-mux: Registered! :D
+[    3.229580][    T1] init: Loaded kernel module /lib/modules/sbb-mux.ko
+[    3.230353][    T1] init: Loading module /lib/modules/sscoredump.ko with args ''
+[    3.236952][    T1] init: Loaded kernel module /lib/modules/sscoredump.ko
+[    3.237724][    T1] init: Loading module /lib/modules/debug-reboot.ko with args ''
+[    3.241167][    T1] init: Loaded kernel module /lib/modules/debug-reboot.ko
+[    3.241957][    T1] init: Loading module /lib/modules/s2dos07x02-regulator.ko with args ''
+[    3.244885][    T1] init: Loaded kernel module /lib/modules/s2dos07x02-regulator.ko
+[    3.245603][    T1] init: Loading module /lib/modules/tps628600-regulator.ko with args ''
+[    3.249900][    T1] init: Loaded kernel module /lib/modules/tps628600-regulator.ko
+[    3.250707][    T1] init: Loading module /lib/modules/hardlockup-watchdog.ko with args ''
+[    3.255278][    T1] init: Loaded kernel module /lib/modules/hardlockup-watchdog.ko
+[    3.256272][    T1] init: Loading module /lib/modules/perf_trace_counters.ko with args ''
+[    3.260468][    T1] init: Loaded kernel module /lib/modules/perf_trace_counters.ko
+[    3.261295][    T1] init: Loading module /lib/modules/pixel-debug-test.ko with args ''
+[    3.265025][    T1] PIXEL DEBUG TEST: pixel_debug_test_init() initialized!
+[    3.266317][    T1] init: Loaded kernel module /lib/modules/pixel-debug-test.ko
+[    3.267350][    T1] init: Loading module /lib/modules/gsa_gsc.ko with args ''
+[    3.272001][    T1] init: Loaded kernel module /lib/modules/gsa_gsc.ko
+[    3.272755][    T1] init: Loading module /lib/modules/pa_kill.ko with args ''
+[    3.277966][    T1] init: Loaded kernel module /lib/modules/pa_kill.ko
+[    3.278847][    T1] init: Loading module /lib/modules/pixel_trim.ko with args ''
+[    3.284852][    T1] init: Loaded kernel module /lib/modules/pixel_trim.ko
+[    3.285883][    T1] init: Loading module /lib/modules/smra.ko with args ''
+[    3.292145][    T1] init: Loaded kernel module /lib/modules/smra.ko
+[    3.292885][    T1] init: Loading module /lib/modules/vh_fs.ko with args ''
+[    3.296285][    T1] init: Loaded kernel module /lib/modules/vh_fs.ko
+[    3.297521][    T1] init: Loading module /lib/modules/vh_preemptirq_long.ko with args ''
+[    3.308119][    T1] init: Loaded kernel module /lib/modules/vh_preemptirq_long.ko
+[    3.309582][    T1] init: Loading module /lib/modules/google-role-sw.ko with args ''
+[    3.319333][    T1] init: Loaded kernel module /lib/modules/google-role-sw.ko
+[    3.321135][    T1] init: Loading module /lib/modules/tcpci_max777x9_spmi.ko with args ''
+[    3.326356][    T1] init: Loaded kernel module /lib/modules/tcpci_max777x9_spmi.ko
+[    3.327211][    T1] init: Loading module /lib/modules/usbc_cooling_dev.ko with args ''
+[    3.332103][    T1] init: Loaded kernel module /lib/modules/usbc_cooling_dev.ko
+[    3.332931][    T1] init: Loading module /lib/modules/da9188-gpio.ko with args ''
+[    3.337259][    T1] init: Loaded kernel module /lib/modules/da9188-gpio.ko
+[    3.338092][    T1] init: Loading module /lib/modules/da9188-regulator.ko with args ''
+[    3.342800][    T1] init: Loaded kernel module /lib/modules/da9188-regulator.ko
+[    3.343625][    T1] init: Loading module /lib/modules/da9188-rtc.ko with args ''
+[    3.348233][    T1] init: Loaded kernel module /lib/modules/da9188-rtc.ko
+[    3.349030][    T1] init: Loading module /lib/modules/da9188-vgpio.ko with args ''
+[    3.352291][    T1] init: Loaded kernel module /lib/modules/da9188-vgpio.ko
+[    3.353415][    T1] init: Loading module /lib/modules/google_cap_sysfs.ko with args ''
+[    3.358354][    T1] init: Loaded kernel module /lib/modules/google_cap_sysfs.ko
+[    3.359172][    T1] init: Loading module /lib/modules/google_sst.ko with args ''
+[    3.364017][    T1] init: Loaded kernel module /lib/modules/google_sst.ko
+[    3.364826][    T1] init: Loading module /lib/modules/clk-cpm.ko with args ''
+[    3.370623][    T1] init: Loaded kernel module /lib/modules/clk-cpm.ko
+[    3.371613][    T1] init: Loading module /lib/modules/google-gpdma.ko with args ''
+[    3.375953][    T1] init: Loaded kernel module /lib/modules/google-gpdma.ko
+[    3.376721][    T1] init: Loading module /lib/modules/pl330.ko with args ''
+[    3.381191][    T1] init: Loaded kernel module /lib/modules/pl330.ko
+[    3.381963][    T1] init: Loading module /lib/modules/i2c-designware-core.ko with args ''
+[    3.390511][    T1] init: Loaded kernel module /lib/modules/i2c-designware-core.ko
+[    3.391586][    T1] init: Loading module /lib/modules/i2c-designware-platform.ko with args ''
+[    3.397589][    T1] init: Loaded kernel module /lib/modules/i2c-designware-platform.ko
+[    3.398407][    T1] init: Loading module /lib/modules/dw-i3c-master.ko with args ''
+[    3.407229][    T1] init: Loaded kernel module /lib/modules/dw-i3c-master.ko
+[    3.408717][    T1] init: Loading module /lib/modules/dw-i3c-xfer-host-ap.ko with args ''
+[    3.415109][    T1] init: Loaded kernel module /lib/modules/dw-i3c-xfer-host-ap.ko
+[    3.415918][    T1] init: Loading module /lib/modules/dw-i3c-master-thi.ko with args ''
+[    3.420771][    T1] init: Loaded kernel module /lib/modules/dw-i3c-master-thi.ko
+[    3.421807][    T1] init: Loading module /lib/modules/irq-gia-lib.ko with args ''
+[    3.446105][    T1] init: Loaded kernel module /lib/modules/irq-gia-lib.ko
+[    3.446571][    T1] init: Loading module /lib/modules/irq-gia-google.ko with args ''
+[    3.452035][    T1] init: Loaded kernel module /lib/modules/irq-gia-google.ko
+[    3.452839][    T1] init: Loading module /lib/modules/irq-google-cpm.ko with args ''
+[    3.457872][    T1] init: Loaded kernel module /lib/modules/irq-google-cpm.ko
+[    3.458668][    T1] init: Loading module /lib/modules/goog-mba-ctrl.ko with args ''
+[    3.465591][    T1] init: Loaded kernel module /lib/modules/goog-mba-ctrl.ko
+[    3.466381][    T1] init: Loading module /lib/modules/pinctrl.ko with args ''
+[    3.476412][    T1] init: Loaded kernel module /lib/modules/pinctrl.ko
+[    3.477170][    T1] init: Loading module /lib/modules/rst-cpm.ko with args ''
+[    3.484003][    T1] init: Loaded kernel module /lib/modules/rst-cpm.ko
+[    3.484854][    T1] init: Loading module /lib/modules/goog-aoss-wdt-handler.ko with args ''
+[    3.489262][    T1] init: Loaded kernel module /lib/modules/goog-aoss-wdt-handler.ko
+[    3.490097][    T1] init: Loading module /lib/modules/goog-chip-info.ko with args ''
+[    3.513207][    T1] init: Failed to insmod '/lib/modules/goog-chip-info.ko' with args '': No such device
+[    3.514240][    T1] init: LoadWithAliases was unable to load goog_chip_info, tried: goog_chip_info
+[    3.517026][    T1] init: Loaded 162 modules from /lib/modules
+[    3.524697][    T1] init: Failed to load kernel modules
+[    3.527390][    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+[    3.528299][    T1] CPU: 0 UID: 0 PID: 1 Comm: init Tainted: G           O       6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k #1 70c52842f6970d63ef63766b9e52c4c8335f2031
+[    3.529331][    T1] Tainted: [O]=OOT_MODULE
+[    3.529504][    T1] Hardware name: linux,dummy-virt (DT)
+[    3.529951][    T1] Call trace:
+[    3.530105][    T1]  dump_backtrace+0xec/0x128
+[    3.530825][    T1]  show_stack+0x18/0x28
+[    3.530993][    T1]  dump_stack_lvl+0x40/0xb8
+[    3.531158][    T1]  dump_stack+0x18/0x28
+[    3.531314][    T1]  panic+0x190/0x368
+[    3.531459][    T1]  do_exit+0x640/0x9ec
+[    3.531609][    T1]  do_group_exit+0x38/0x98
+[    3.531768][    T1]  __arm64_sys_exit_group+0x18/0x1c
+[    3.531950][    T1]  invoke_syscall+0x58/0xe4
+[    3.532118][    T1]  do_el0_svc+0x8c/0xb0
+[    3.532270][    T1]  el0_svc+0x4c/0xd8
+[    3.532419][    T1]  el0t_64_sync_handler+0x6c/0xf4
+[    3.532595][    T1]  el0t_64_sync+0x1bc/0x1c0
+[    3.532912][    T1] SMP: stopping secondary CPUs
+[    3.534430][    T1] Internal error: Oops - Undefined instruction: 0000000002000000 [#1] PREEMPT SMP
+[    3.534900][    T1] Modules linked in: goog_aoss_wdt_handler(O) rst_cpm(O) pinctrl(O) goog_mba_ctrl(O) irq_google_cpm(O) irq_gia_google(O) irq_gia_lib(O) dw_i3c_master_thi(O) dw_i3c_xfer_host_ap(O) dw_i3c_master(O) i2c_designware_platform(O) i2c_designware_core(O) pl330(O) google_gpdma(O) clk_cpm(O) google_sst(O) google_cap_sysfs(O) da9188_vgpio(O) da9188_rtc(O) da9188_regulator(O) da9188_gpio(O) usbc_cooling_dev(O) tcpci_max777x9_spmi(O) google_role_sw(O) vh_preemptirq_long(O) vh_fs(O) smra(O) pixel_trim(O) pa_kill(O) gsa_gsc(O) pixel_debug_test(O) perf_trace_counters(O) hardlockup_watchdog(O) tps628600_regulator(O) s2dos07x02_regulator(O) debug_reboot(O) sscoredump(O) sbb_mux(O) systrace(O) dma_iommu_vendor_hooks(O) power_keydebug(O) keydebug(O) kernel_top(O) keycombo(O) zcomp_gs_cpu(O) zram_gs(O) metrics_collection(O) pixel_reboot(O) max77779_bcl_irq(O) google_bcl(O) google_odpm(O) da9188_core(O) google_thermal_cpm_mbox(O) mbfs_cpm_backend(O) google_irm_devfreq(O) arm_smmu_v3_kvm(O) arm_smmu_v3(O) io_pgtable_pixel(O)
+[    3.536508][    T1]  acfw_debug(O) vs_drm(O) tzprot(O) google_icc(O) mipi_dsi2h(O) mipi_cdphy(O) dwc_dptx(O) google_usb_phy(O) panel_gs_simple(O) gs_panel(O) gs_drm_connector(O) pe26100_usecase(O) pe26100_cp_charger(O) pe26100_buck_charger(O) pe26100(O) max77779_vdroop(O) max77779_pmic_spmi(O) max77779_pmic_sgpio(O) max77779_pmic_pinctrl(O) max77779_pmic_irq(O) max77779_i2cm_spmi(O) max77779_i2cm(O) max77779_vimon_spmi(O) max77779_vimon(O) max77779_usecase(O) max77779_sp_spmi(O) max77779_sp(O) max77779_fg_spmi(O) max77779_fg(O) max77779_charger_spmi(O) regmap_goog_spmi(O) max77779_charger(O) max77779_pmic(O) ln8411(O) google_wlc(O) google_cpm(O) google_charger(O) google_battery(O) google_bms(O) tcpci_max77759(O) google_tcpci_shim(O) max777x9_contaminant(O) max77759_contaminant(O) max77779_contaminant(O) bc_max77759(O) usb_psy(O) max77759_helper(O) gvotable(O) logbuffer(O) aoc_alsa_dev(O) radio_bridge(O) aoc_alsa_dev_util(O) aoc_control_dev(O) aoc_char_dev(O) aoc_channel_dev(O) aoc_core(O) goog_mba_gdmc_iface(O)
+[    3.539816][    T1]  goog_mba_aggr(O) samsung_dma_heap(O) samsung_secure_iova(O) page_pool(O) gcma(O) aoss_ssr_notifier(O) gsa(O) trusty_ipc(O) aoc_ipc(O) vh_mm(O) deferred_free_helper(O) pixel_stat_mm(O) pixel_stat_sysfs(O) vh_sched(O) gs_domain_idle(O) gs_governor_memlat(O) gs_governor_dsulat(O) gs_perf_mon(O) perf_domain(O) google_vote_manager(O) google_pm_qos(O) gcdd(O) google_wdt(O) google_timestamp_sync(O) apc_irm(O) google_irm(O) dvfs_target_frontend(O) dvfs_helper(O) power_controller(O) mbfs(O) goog_mba_cpm_iface(O) google_gtc(O) gs_governor_utils(O) pixel_em(O) sched_tp(O) trusty_core(O) audiometrics(O) fips140 nvmem_rmem arm_ni arm_dsu_pmu i2c_dev spi_dw sg at24 drm_display_helper zsmalloc
+[    3.544868][    T1] CPU: 0 UID: 0 PID: 1 Comm: init Tainted: G           O       6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k #1 70c52842f6970d63ef63766b9e52c4c8335f2031
+[    3.545371][    T1] Tainted: [O]=OOT_MODULE
+[    3.545517][    T1] Hardware name: linux,dummy-virt (DT)
+[    3.545764][    T1] pstate: 814020c5 (Nzcv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    3.546177][    T1] pc : __arm_smccc_smc+0x4/0x30
+[    3.546418][    T1] lr : acfw_debug_panic_notify+0x68/0x98 [acfw_debug]
+[    3.547356][    T1] sp : ffffffc08002bc20
+[    3.547660][    T1] x29: ffffffc08002bc60 x28: ffffff8002d98000 x27: 0000000000000000
+[    3.548350][    T1] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    3.548903][    T1] x23: ffffffd12e6d13e0 x22: 00000000fffffffe x21: ffffffd12bffd004
+[    3.549465][    T1] x20: 0000000000000000 x19: ffffffd12e889840 x18: ffffffd12e63c980
+[    3.549874][    T1] x17: 00000000d5127a3b x16: 00000000d5127a3b x15: 00000000000002ba
+[    3.550433][    T1] x14: 80000000ffff82ba x13: 00000000ffff82ba x12: 00000000000002ba
+[    3.550995][    T1] x11: 0000000000000058 x10: 0000000000000018 x9 : 00000000bc000000
+[    3.551606][    T1] x8 : ffffffc08002bc38 x7 : 0000000000000000 x6 : 0000000000000000
+[    3.552166][    T1] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[    3.552717][    T1] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 000000008300000d
+[    3.553240][    T1] Call trace:
+[    3.553476][    T1]  __arm_smccc_smc+0x4/0x30
+[    3.553803][    T1]  atomic_notifier_call_chain+0x6c/0x110
+[    3.554189][    T1]  panic+0x1b8/0x368
+[    3.554467][    T1]  do_exit+0x640/0x9ec
+[    3.554755][    T1]  do_group_exit+0x38/0x98
+[    3.555069][    T1]  __arm64_sys_exit_group+0x18/0x1c
+[    3.555417][    T1]  invoke_syscall+0x58/0xe4
+[    3.555725][    T1]  do_el0_svc+0x8c/0xb0
+[    3.556021][    T1]  el0_svc+0x4c/0xd8
+[    3.556300][    T1]  el0t_64_sync_handler+0x6c/0xf4
+[    3.556593][    T1]  el0t_64_sync+0x1bc/0x1c0
+[    3.557053][    T1] Code: 97f3c430 17ffffd7 d42aa240 d503245f (d4000003) 
+[    3.557749][    T1] ---[ end trace 0000000000000000 ]---
+[    3.558446][    T1] Kernel panic - not syncing: Oops - Undefined instruction: Fatal exception
+qemu-system-aarch64: terminating on signal 15 from pid 1198715 (timeout)

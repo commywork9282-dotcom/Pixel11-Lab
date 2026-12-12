@@ -1,0 +1,7 @@
+Each change sets status=disabled in a separate FDT derived from base 0 plus overlay 6.
+1. /bus@9000000/funnel@1e0000 (CoreSight)
+2. /dsu-pmu (Arm DSU performance monitoring)
+3. /gcdd (Google crash-debug-dump)
+4. /gs_perf_mon (Google performance monitoring)
+Step 3 and step 4 used exception levels EL2 and EL3 together.
+The original boot images, base DTB and DTBO were not changed.

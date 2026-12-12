@@ -1,0 +1,4 @@
+ro.hardware.vulkan=ranchu
+ro.hardware.egl=angle
+ro.hardware.gralloc=minigbm
+ro.hwui.use_vulkan=false

@@ -1,0 +1,14 @@
+settings-page-back, from: open settings; tap Display
+key back: 388 ms at normal speed, looks finished by 388 ms (filmed 5 times slower, 103 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  24,85 357x838
+    41 ms  0,75 405x849
+    85 ms  0,75 411x849
+   127 ms  0,75 411x849
+   171 ms  0,75 387x849
+   215 ms  8,75 384x849
+   261 ms  12,75 381x849
+   299 ms  14,75 381x849
+   346 ms  15,75 381x849
+   388 ms  15,75 381x849
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

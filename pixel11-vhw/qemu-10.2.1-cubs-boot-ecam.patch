@@ -1,0 +1,70 @@
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -1623,6 +1623,20 @@
+                              ecam_reg, 0, size_ecam);
+     memory_region_add_subregion(get_system_memory(), base_ecam, ecam_alias);
+ 
++    if (vms->cubs_boot_ecam) {
++        /*
++         * Second view of ECAM bus 0. The stock first-stage fstab names the
++         * boot disk by the platform device 3c2d0000.ufs, so a DT can place a
++         * generic PCI host there and keep the factory fstab unmodified.
++         */
++        MemoryRegion *cubs_ecam = g_new0(MemoryRegion, 1);
++
++        memory_region_init_alias(cubs_ecam, OBJECT(dev), "cubs-boot-ecam",
++                                 ecam_reg, 0, PCIE_MMCFG_SIZE_MIN);
++        memory_region_add_subregion_overlap(get_system_memory(), 0x3c2d0000,
++                                            cubs_ecam, 1);
++    }
++
+     /* Map the MMIO window into system address space so as to expose
+      * the section of PCI MMIO space which starts at the same base address
+      * (ie 1:1 mapping for that part of PCI MMIO space visible through
+@@ -2608,6 +2622,10 @@
+         }
+         cubs_sgia_create(machine, vms->gic, sysmem, secure_sysmem);
+     }
++    if (vms->cubs_ufs_hci && vms->cubs_boot_ecam) {
++        error_report("boot-ecam and ufs-hci both use 0x3c2d0000");
++        exit(EXIT_FAILURE);
++    }
+     if (vms->cubs_ufs_hci) {
+         if (!vms->cubs_sgia || !qtest_enabled() || machine->kernel_filename ||
+             firmware_loaded) {
+@@ -3660,6 +3678,16 @@
+     VIRT_MACHINE(obj)->cubs_psci_topology = value;
+ }
+ 
++static bool cubs_get_boot_ecam(Object *obj, Error **errp)
++{
++    return VIRT_MACHINE(obj)->cubs_boot_ecam;
++}
++
++static void cubs_set_boot_ecam(Object *obj, bool value, Error **errp)
++{
++    VIRT_MACHINE(obj)->cubs_boot_ecam = value;
++}
++
+ static bool cubs_get_ufs_hci(Object *obj, Error **errp)
+ {
+     return VIRT_MACHINE(obj)->cubs_ufs_hci;
+@@ -3681,6 +3709,8 @@
+     mc->max_cpus = 7;
+     VIRT_MACHINE_CLASS(oc)->cubs_gic_lab = true;
+     object_class_property_add_bool(oc, "sgia", cubs_get_sgia, cubs_set_sgia);
++    object_class_property_add_bool(oc, "boot-ecam", cubs_get_boot_ecam,
++                                   cubs_set_boot_ecam);
+     object_class_property_set_description(oc, "sgia",
+                                           "Enable the experimental CUBS SGIA model");
+     object_class_property_add_bool(oc, "aonss-mba", cubs_get_mba, cubs_set_mba);
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -146,6 +146,7 @@
+     bool cubs_mba;
+     bool cubs_psci_topology;
+     bool cubs_ufs_hci;
++    bool cubs_boot_ecam;
+     char *cubs_mba_profile;
+     char *cubs_mba_extra;
+     qemu_irq cubs_mba_generic_irqs[12];

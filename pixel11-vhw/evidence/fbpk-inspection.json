@@ -1,0 +1,1550 @@
+{
+  "platform": "mbu",
+  "build": "spacecraft-17.4-16778810",
+  "matches_standalone_factory_images": [
+    "abl",
+    "bl31",
+    "gsa_bl1",
+    "gsa_fw",
+    "tzsw"
+  ],
+  "entries": [
+    {
+      "name": "ufs",
+      "offset": 4096,
+      "size": 197,
+      "sha256": "d13110f050c73585ffb92475a124045274a0ff618308f00180abfea081b815f4",
+      "magic": "UFSZ"
+    },
+    {
+      "name": "ufs",
+      "offset": 4608,
+      "size": 197,
+      "sha256": "66a929f68e5d2af162b3e1b8b15524ade6f3b1bab6a11138838210adf0d9ddaa",
+      "magic": "UFSP"
+    },
+    {
+      "name": "partition:0",
+      "offset": 5120,
+      "size": 5776,
+      "sha256": "40040f699c8452f477b0ffccc40484f47196f7a247d3e0d38dc8b14db8caa2aa",
+      "layout": {
+        "lun": 0,
+        "disk_guid": "54494857-4345-4148-5045-4c204c554e31",
+        "partitions": [
+          {
+            "name": "persist",
+            "size_field": 134217728,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "564ee488-b2f0-4864-b0c9-85c4c8a75340",
+            "filesystem_hint": "f2fs"
+          },
+          {
+            "name": "klog",
+            "size_field": 16777216,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "980af392-2876-4358-8e63-eb5c76d4ad8c",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "misc",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "164adcdf-c193-4d44-9811-c12915c1937e",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "frp",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "c285f2cb-2853-4093-816c-a9efeac7e684",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "protect_f",
+            "size_field": 20971520,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "eff70cdf-2c02-4e26-b35f-97b88e24ddc9",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "protect_s",
+            "size_field": 20971520,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "db056f52-a5be-4f20-a38f-0fe6733ade74",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "nvdata",
+            "size_field": 209715200,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "19ca8dc4-a5a3-4e08-9112-b4b0a95bb6d6",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "nvram",
+            "size_field": 96468992,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "27bd397f-d75d-4697-b364-ec3fc8336583",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "modemdp",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "48265807-ed18-4576-a964-9ccba2e21e3a",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "trusty_persist",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "a3045f83-4efa-4354-b0f7-5ea01770da87",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "trusty_userdata",
+            "size_field": 134217728,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "9fc8b603-c144-4b23-9e01-385b3d315138",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "metadata",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "955fdb0b-7ff8-4096-99b7-b2372f3da149",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "boot_a",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "84b3977a-3a2e-467d-85e3-5a9e3e423c91",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "init_boot_a",
+            "size_field": 8388608,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "73f635b1-23f9-454c-b39d-bfe47ae82061",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vendor_boot_a",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "6dc3c478-5b1e-43d0-87f1-3b662390a479",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vendor_kernel_boot_a",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "8865e926-76e9-4cb6-81d7-ffe77a1099df",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dtbo_a",
+            "size_field": 16777216,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "53a49b55-d8be-4b2f-8b2c-350ade82c951",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vbmeta_a",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "7f314441-0771-4f4d-b4b7-70c8f504d818",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vbmeta_system_a",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "ce8fdeba-07ad-4faf-bbf3-f5e188e46272",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vbmeta_vendor_a",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "8d2b780d-524f-4ff4-9bd5-9ad72beb7dad",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "pvmfw_a",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "0e77548f-896d-45d3-8eba-2a36914d8b0f",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "modem_a",
+            "size_field": 1454374912,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "ce20cd87-18f7-42c8-b29d-262384def928",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "boot_b",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "69aa929c-02a0-41e7-bc62-52f971fde845",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "init_boot_b",
+            "size_field": 8388608,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "2492a2cb-f264-48f8-97cd-f7e974772a76",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vendor_boot_b",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "72098cb0-1919-4967-8966-c4fc9bf5f450",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vendor_kernel_boot_b",
+            "size_field": 67108864,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "41b753ea-5885-46f7-ba7b-0bf9dae22089",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dtbo_b",
+            "size_field": 16777216,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "29f68e91-aca7-4bca-8348-f61a7b2c6321",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vbmeta_b",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "a460de33-0c35-4d46-88a5-d2dca851e1a4",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vbmeta_system_b",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "92415213-7e2a-4388-bb2a-ca6556026944",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "vbmeta_vendor_b",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "58cc072f-42e6-4eb4-b6ea-2502ba94d657",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "pvmfw_b",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "fd9ae6dd-a236-437d-b162-0a309fd685a7",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "modem_b",
+            "size_field": 1454374912,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "58c95a5f-eaf7-4bbc-a847-3c7c5f7b2a24",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "super",
+            "size_field": 10737418240,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "f36e59c5-eb1d-4bb8-af64-290e19fe0f28",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "ufs_internal",
+            "size_field": 4194304,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "5f55df12-b666-475f-a02b-6acea3f44916",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bl_data",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "36d915e4-5a65-eafe-ac65-9ab4ac34ea1e",
+            "partition_guid": "cb01d754-fd0d-4426-bea6-963ac349ab1d",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata_exp.ai",
+            "size_field": 8589934592,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "07871193-d00a-46da-88ac-e411027a65fa",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata_exp.super",
+            "size_field": 2147483648,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "a580a2fe-f6d2-4e99-ac7d-130fb8060dbe",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata_exp.zram",
+            "size_field": 2147483648,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "49cec6e7-7304-4025-8fa7-f937dfd582db",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata_exp.1g",
+            "size_field": 1073741824,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "06f16283-7333-4642-a29a-7f7b84609250",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata_exp.filepin",
+            "size_field": 1073741824,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "82853c27-4c0f-4611-8783-70a441a5b297",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata_exp.ai_256m",
+            "size_field": 268435456,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "67463638-0295-44db-b554-8b979e3acfba",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "userdata",
+            "size_field": 1073741824,
+            "flags_field": 16,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "c7582cea-3a26-4005-bbc1-abf3fc238e35",
+            "filesystem_hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "partition:1",
+      "offset": 11264,
+      "size": 3872,
+      "sha256": "07b87bfeb75f0cb72e0c87c141143121337225ea3fea8517e2180688ef352999",
+      "layout": {
+        "lun": 1,
+        "disk_guid": "54494857-4345-4148-5045-4c204c554e32",
+        "partitions": [
+          {
+            "name": "dbl_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "26d815e4-5b9a-4aee-bc61-9ff4cf34ea0d",
+            "partition_guid": "0a2e2b14-df62-4509-8c92-b0e9b80f7a03",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_bl1_a",
+            "size_field": 53248,
+            "flags_field": 0,
+            "type_guid": "86b0f69b-6bf5-4a9e-a29e-bb26fbab6262",
+            "partition_guid": "19108b33-964f-4a41-8853-6f25749c0a8e",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gc_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "e133d032-e9cd-11ed-a05b-0242ac120003",
+            "partition_guid": "6f4a5061-a13c-4268-8e2d-ecb4251ac76d",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dbc_a",
+            "size_field": 630784,
+            "flags_field": 0,
+            "type_guid": "b8a7d191-f675-4409-94e6-3724a0e87f0b",
+            "partition_guid": "d50d4565-e298-44c9-b267-2ee78167fbc0",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_train_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "068e1b19-643d-4cdd-9bbf-836cb031238e",
+            "partition_guid": "1c90e1e4-cff1-473d-bc81-2781e1728511",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_0_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "c09406dd-7d56-4434-8f01-ec4e25dd9be9",
+            "partition_guid": "5e0b6a30-174b-411a-bbc4-a50f10354c89",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_1_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ca5f7c89-fa3f-4893-b375-00e0a4d7e3a1",
+            "partition_guid": "8c335f58-ae31-42aa-ac7f-ade01befaa26",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_2_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "6d6afe5c-57ec-4fec-b1c6-d7c817df37a8",
+            "partition_guid": "23310c96-a391-4459-85f4-459cca00eff8",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_3_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bfd3ef9c-6835-4c5e-b9e1-531eec8730b6",
+            "partition_guid": "d4e46642-c80a-487c-8e95-88bba6b87f86",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_4_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "88250db8-ba2e-4f7c-a2ee-5dcfb7ccb957",
+            "partition_guid": "34dee23d-c3aa-45cd-9788-9532a33ea8bb",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_5_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ede9d836-ccfe-4e0a-82a7-9aca0f61fd83",
+            "partition_guid": "afabbcc9-ed66-499d-9abd-043cbf2ce9d6",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_6_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4c09d3cb-0589-4b2b-b2c2-c6b492023baa",
+            "partition_guid": "5f9750d1-cb47-4933-b288-b9d4dff224a3",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_7_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "16a7e2c6-8a3c-4ca0-af43-792e2e48d063",
+            "partition_guid": "357cfa94-5300-4116-bbf1-4b82853bc143",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_8_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "73868e38-4119-4e9a-a5ad-7d1679d04422",
+            "partition_guid": "58d1ab60-bb06-4513-9c29-ae8927ffd1e8",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_9_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4185ae49-bc8d-4157-8ba5-f76b921b1abf",
+            "partition_guid": "64df7b3a-5db2-497f-aa9c-dcfc236d28d9",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_10_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bc574262-8e21-45f4-81ad-6d8d542c5a54",
+            "partition_guid": "fb2be77f-0164-45a3-a308-047566f5053f",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_11_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "b644902c-2187-4812-9234-d03eb9293703",
+            "partition_guid": "1ac45dbf-0706-40fb-966d-8ab3993cfb21",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_phy_a",
+            "size_field": 327680,
+            "flags_field": 0,
+            "type_guid": "c8b361a5-4cd4-4134-ae20-18a629821a86",
+            "partition_guid": "a524f696-d76e-4901-be5c-7c3d6b0e4616",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bl31_a",
+            "size_field": 262144,
+            "flags_field": 0,
+            "type_guid": "0f298a95-547d-4487-9610-cf4c36347e6b",
+            "partition_guid": "4382a308-8e3b-4018-8e8c-301167d62053",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "tzsw_a",
+            "size_field": 20971520,
+            "flags_field": 0,
+            "type_guid": "70837cbf-fbf3-411b-a999-96b3cd46250b",
+            "partition_guid": "92564a28-325b-45f1-8370-bbb49be91d9d",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "abl_a",
+            "size_field": 8388608,
+            "flags_field": 0,
+            "type_guid": "f8df2f3d-ed6a-4903-8d86-508367f31df4",
+            "partition_guid": "f46ddd0b-a594-48d0-af66-afd885b24a58",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cpm_a",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "faa5dd3e-cf16-4ebc-b5cc-833501c0d316",
+            "partition_guid": "b1d3f211-0110-4e25-9ccb-22356a253483",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gdmc_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "1d6c8e3f-d336-449e-9a7f-04052648b39e",
+            "partition_guid": "e50fae85-5ae4-4bf2-9396-c14545326fe9",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dpm_a",
+            "size_field": 45056,
+            "flags_field": 0,
+            "type_guid": "b7d61dc2-7607-4be6-839d-dd6ce77b6925",
+            "partition_guid": "bf61268f-17b4-451a-a255-d4af42267027",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dp_a",
+            "size_field": 28672,
+            "flags_field": 0,
+            "type_guid": "2ecc7310-7821-11f0-b558-0800200c9a66",
+            "partition_guid": "a980e960-10eb-4093-b133-40669c7a4636",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cap_a",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "f1caa1b3-f34e-4a56-adf8-6ddaa8bc96ea",
+            "partition_guid": "e63908d2-b59f-499a-8c73-f0daa81da793",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_fw_a",
+            "size_field": 3145728,
+            "flags_field": 0,
+            "type_guid": "db659d40-4f61-410f-b83e-0b1f34319a73",
+            "partition_guid": "497b7f2e-a09a-452c-8aa8-2235a3fb5576",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "esp_a",
+            "size_field": 4194304,
+            "flags_field": 0,
+            "type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+            "partition_guid": "950c2928-6496-499c-a5ad-53696f773a32",
+            "filesystem_hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "partition:1",
+      "offset": 15360,
+      "size": 4008,
+      "sha256": "f8363d08b171744a6f59dbe01c5bbce17b2498c4f89450ad31c994245047ff26",
+      "layout": {
+        "lun": 1,
+        "disk_guid": "54494857-4345-4148-5045-4c204c554e32",
+        "partitions": [
+          {
+            "name": "dbl_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "26d815e4-5b9a-4aee-bc61-9ff4cf34ea0d",
+            "partition_guid": "a56917ea-ae17-4397-bf0e-ad7e80426081",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_bl1_a",
+            "size_field": 53248,
+            "flags_field": 0,
+            "type_guid": "86b0f69b-6bf5-4a9e-a29e-bb26fbab6262",
+            "partition_guid": "86127a94-9ed2-4291-b264-0e0c3af37ed7",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gc_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "e133d032-e9cd-11ed-a05b-0242ac120003",
+            "partition_guid": "f8c040d9-afaa-4368-a270-28a401619758",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dbc_a",
+            "size_field": 630784,
+            "flags_field": 0,
+            "type_guid": "b8a7d191-f675-4409-94e6-3724a0e87f0b",
+            "partition_guid": "250f3c5d-fbf1-45f8-9e55-70df4cd22f7a",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_train_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "068e1b19-643d-4cdd-9bbf-836cb031238e",
+            "partition_guid": "80bbcc4f-5c16-4465-bb90-3546654c603d",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_0_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "c09406dd-7d56-4434-8f01-ec4e25dd9be9",
+            "partition_guid": "23fb30c2-4130-457e-8b0f-a55aca35a332",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_1_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ca5f7c89-fa3f-4893-b375-00e0a4d7e3a1",
+            "partition_guid": "1a97a103-c76d-4178-9577-de2bee02c8a5",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_2_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "6d6afe5c-57ec-4fec-b1c6-d7c817df37a8",
+            "partition_guid": "98451968-eeb9-4679-9ff1-9ca434c32001",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_3_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bfd3ef9c-6835-4c5e-b9e1-531eec8730b6",
+            "partition_guid": "4125bab4-4e9a-4f2d-8f8d-8601b3c8bf7a",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_4_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "88250db8-ba2e-4f7c-a2ee-5dcfb7ccb957",
+            "partition_guid": "97963060-e27d-47a9-b511-81e6d2bdebf1",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_5_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ede9d836-ccfe-4e0a-82a7-9aca0f61fd83",
+            "partition_guid": "d09a4e7a-2087-45e0-91c6-f7a1d7dd2b7a",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_6_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4c09d3cb-0589-4b2b-b2c2-c6b492023baa",
+            "partition_guid": "c740bad4-f931-4358-8f0f-53fc6949c6c5",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_7_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "16a7e2c6-8a3c-4ca0-af43-792e2e48d063",
+            "partition_guid": "6ad77570-5398-4b04-9330-0b011c287e4a",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_8_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "73868e38-4119-4e9a-a5ad-7d1679d04422",
+            "partition_guid": "4ff83401-fd6e-429a-a925-2ddc754c9231",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_9_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4185ae49-bc8d-4157-8ba5-f76b921b1abf",
+            "partition_guid": "617b473c-13c8-46b1-965e-50b9b0e6ded6",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_10_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bc574262-8e21-45f4-81ad-6d8d542c5a54",
+            "partition_guid": "3f4aa087-f84a-4f70-bfbe-1d5a3cf50876",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_11_a",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "b644902c-2187-4812-9234-d03eb9293703",
+            "partition_guid": "a9f4f589-3861-40a0-8b5b-c011d586f5d7",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_phy_a",
+            "size_field": 327680,
+            "flags_field": 0,
+            "type_guid": "c8b361a5-4cd4-4134-ae20-18a629821a86",
+            "partition_guid": "c53349e9-9882-4ced-afe1-bd5bc2fda886",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bl31_a",
+            "size_field": 262144,
+            "flags_field": 0,
+            "type_guid": "0f298a95-547d-4487-9610-cf4c36347e6b",
+            "partition_guid": "5cb4bb88-f6c2-4534-a60d-43bc40b04cc0",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "tzsw_a",
+            "size_field": 20971520,
+            "flags_field": 0,
+            "type_guid": "70837cbf-fbf3-411b-a999-96b3cd46250b",
+            "partition_guid": "acad6295-e091-4ed6-8f0f-e8a7252b4b57",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "abl_a",
+            "size_field": 8388608,
+            "flags_field": 0,
+            "type_guid": "f8df2f3d-ed6a-4903-8d86-508367f31df4",
+            "partition_guid": "10482d18-f338-489d-9257-10a4c05af8af",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cpm_a",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "faa5dd3e-cf16-4ebc-b5cc-833501c0d316",
+            "partition_guid": "abcc698f-3595-4b8a-a000-bade90bd0896",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gdmc_a",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "1d6c8e3f-d336-449e-9a7f-04052648b39e",
+            "partition_guid": "19f94e4d-b66f-42df-8e2c-840ea03c6d60",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dpm_a",
+            "size_field": 45056,
+            "flags_field": 0,
+            "type_guid": "b7d61dc2-7607-4be6-839d-dd6ce77b6925",
+            "partition_guid": "7803ac44-2faa-4f6d-bdde-7185c045a091",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dp_a",
+            "size_field": 28672,
+            "flags_field": 0,
+            "type_guid": "2ecc7310-7821-11f0-b558-0800200c9a66",
+            "partition_guid": "f1934030-3dd9-457c-a4de-9cc2e0eaf545",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cap_a",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "f1caa1b3-f34e-4a56-adf8-6ddaa8bc96ea",
+            "partition_guid": "f713e505-2352-4684-a512-77c68f13861a",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_fw_a",
+            "size_field": 3145728,
+            "flags_field": 0,
+            "type_guid": "db659d40-4f61-410f-b83e-0b1f34319a73",
+            "partition_guid": "ffe23b81-d4a2-4921-9a02-3e448268e86b",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "esp_a",
+            "size_field": 4194304,
+            "flags_field": 0,
+            "type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+            "partition_guid": "c625a548-7c26-43f8-b564-50e65c0ebb47",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bms_a",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "31818346-54f2-405b-af4a-bf75cba8324c",
+            "partition_guid": "cec3b767-0576-43f2-ab91-a6833d702feb",
+            "filesystem_hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "partition:2",
+      "offset": 19456,
+      "size": 3872,
+      "sha256": "d84e32afd3a0833062014fc9d214bf8b8d07a4f92696146c6004e9d45a725c4a",
+      "layout": {
+        "lun": 2,
+        "disk_guid": "54494857-4345-4148-5045-4c204c554e33",
+        "partitions": [
+          {
+            "name": "dbl_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "26d815e4-5b9a-4aee-bc61-9ff4cf34ea0d",
+            "partition_guid": "66a8e022-212a-484e-8f74-696b770d7a9b",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_bl1_b",
+            "size_field": 53248,
+            "flags_field": 0,
+            "type_guid": "86b0f69b-6bf5-4a9e-a29e-bb26fbab6262",
+            "partition_guid": "3a40e333-4b11-49e7-a6e6-ea86b2789b20",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gc_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "e133d032-e9cd-11ed-a05b-0242ac120003",
+            "partition_guid": "f0b736d8-e2cf-459f-96e8-fc591e8caea4",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dbc_b",
+            "size_field": 630784,
+            "flags_field": 0,
+            "type_guid": "b8a7d191-f675-4409-94e6-3724a0e87f0b",
+            "partition_guid": "850d5c6a-64e9-45a1-a61e-cafa50a1d248",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_train_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "068e1b19-643d-4cdd-9bbf-836cb031238e",
+            "partition_guid": "68d4ae5d-a35f-4167-9bca-3222b6a5a5d7",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_0_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "c09406dd-7d56-4434-8f01-ec4e25dd9be9",
+            "partition_guid": "3e824b31-7c92-49b0-9fa2-b07407c70720",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_1_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ca5f7c89-fa3f-4893-b375-00e0a4d7e3a1",
+            "partition_guid": "31e44481-4e74-4392-a472-c083d4804ca0",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_2_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "6d6afe5c-57ec-4fec-b1c6-d7c817df37a8",
+            "partition_guid": "d32c1c8d-c1fd-4ea4-949f-30c403f10844",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_3_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bfd3ef9c-6835-4c5e-b9e1-531eec8730b6",
+            "partition_guid": "691cec50-37a8-436d-beaa-0c0c49cfec36",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_4_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "88250db8-ba2e-4f7c-a2ee-5dcfb7ccb957",
+            "partition_guid": "c9866ecd-53d3-4b65-b20c-49edf2f5c9f1",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_5_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ede9d836-ccfe-4e0a-82a7-9aca0f61fd83",
+            "partition_guid": "c0336e3d-aea3-494c-bc5c-a90422ea14cd",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_6_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4c09d3cb-0589-4b2b-b2c2-c6b492023baa",
+            "partition_guid": "1ea4b2f7-79f7-416d-a43e-69cf83869ea6",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_7_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "16a7e2c6-8a3c-4ca0-af43-792e2e48d063",
+            "partition_guid": "08b33f47-1f22-47e1-9fa8-2273f3f898aa",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_8_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "73868e38-4119-4e9a-a5ad-7d1679d04422",
+            "partition_guid": "3b26a1e9-9d19-4e5e-803e-d74d8c794950",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_9_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4185ae49-bc8d-4157-8ba5-f76b921b1abf",
+            "partition_guid": "fd6d9b9c-df4a-4031-9b93-6165c7904f52",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_10_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bc574262-8e21-45f4-81ad-6d8d542c5a54",
+            "partition_guid": "cdd00e9e-3c6f-4b87-b219-eea0fa37f6f0",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_11_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "b644902c-2187-4812-9234-d03eb9293703",
+            "partition_guid": "28d2fe33-3434-427b-a413-849ba3f5cedb",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_phy_b",
+            "size_field": 327680,
+            "flags_field": 0,
+            "type_guid": "c8b361a5-4cd4-4134-ae20-18a629821a86",
+            "partition_guid": "11bd722d-d104-4ad8-a79a-aac19a51587f",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bl31_b",
+            "size_field": 262144,
+            "flags_field": 0,
+            "type_guid": "0f298a95-547d-4487-9610-cf4c36347e6b",
+            "partition_guid": "646497a5-e0a5-454f-9c22-6a5f0fadd967",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "tzsw_b",
+            "size_field": 20971520,
+            "flags_field": 0,
+            "type_guid": "70837cbf-fbf3-411b-a999-96b3cd46250b",
+            "partition_guid": "c42dfa1b-581a-47e7-bcfb-22dee8032e9f",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "abl_b",
+            "size_field": 8388608,
+            "flags_field": 0,
+            "type_guid": "f8df2f3d-ed6a-4903-8d86-508367f31df4",
+            "partition_guid": "49f968ff-462a-47e4-9b71-a380440af121",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cpm_b",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "faa5dd3e-cf16-4ebc-b5cc-833501c0d316",
+            "partition_guid": "43727015-3680-4a2e-b85a-3f81ec5a192e",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gdmc_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "1d6c8e3f-d336-449e-9a7f-04052648b39e",
+            "partition_guid": "72ef8a79-965d-4db6-b9db-1a384a63e448",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dpm_b",
+            "size_field": 45056,
+            "flags_field": 0,
+            "type_guid": "b7d61dc2-7607-4be6-839d-dd6ce77b6925",
+            "partition_guid": "93a828da-8cdb-405f-ab8a-e6a76d123922",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dp_b",
+            "size_field": 28672,
+            "flags_field": 0,
+            "type_guid": "2ecc7310-7821-11f0-b558-0800200c9a66",
+            "partition_guid": "093b2952-cc35-4519-8a87-58fc8b6573d1",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cap_b",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "f1caa1b3-f34e-4a56-adf8-6ddaa8bc96ea",
+            "partition_guid": "4731e00b-188f-4b2f-aa11-845fc2cb889e",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_fw_b",
+            "size_field": 3145728,
+            "flags_field": 0,
+            "type_guid": "db659d40-4f61-410f-b83e-0b1f34319a73",
+            "partition_guid": "6c10c3aa-d854-4b30-a5f1-a9b016d52896",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "esp_b",
+            "size_field": 4194304,
+            "flags_field": 0,
+            "type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+            "partition_guid": "52c8b69b-5279-48c7-bd55-36893a8242fa",
+            "filesystem_hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "partition:2",
+      "offset": 23552,
+      "size": 4008,
+      "sha256": "33e1bfaf36e4994facbe1c74dcd2be9e0d04649a2b717e3058044c98f7175ba3",
+      "layout": {
+        "lun": 2,
+        "disk_guid": "54494857-4345-4148-5045-4c204c554e33",
+        "partitions": [
+          {
+            "name": "dbl_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "26d815e4-5b9a-4aee-bc61-9ff4cf34ea0d",
+            "partition_guid": "88eaed53-5820-4844-9d7b-65235f31fcc5",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_bl1_b",
+            "size_field": 53248,
+            "flags_field": 0,
+            "type_guid": "86b0f69b-6bf5-4a9e-a29e-bb26fbab6262",
+            "partition_guid": "b187a557-fd15-4308-a1d3-8835478afff0",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gc_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "e133d032-e9cd-11ed-a05b-0242ac120003",
+            "partition_guid": "d1e2d717-9084-444f-8547-fd5aa2762268",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dbc_b",
+            "size_field": 630784,
+            "flags_field": 0,
+            "type_guid": "b8a7d191-f675-4409-94e6-3724a0e87f0b",
+            "partition_guid": "4ee97007-af84-4c65-8298-0779449ea970",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_train_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "068e1b19-643d-4cdd-9bbf-836cb031238e",
+            "partition_guid": "090e6801-e8f7-451e-aef3-05b69f67ffbf",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_0_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "c09406dd-7d56-4434-8f01-ec4e25dd9be9",
+            "partition_guid": "32ea738a-cd55-4b3f-93fd-c32a684920df",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_1_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ca5f7c89-fa3f-4893-b375-00e0a4d7e3a1",
+            "partition_guid": "59ca459b-35a8-48a6-aab1-1e5b85267c07",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_2_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "6d6afe5c-57ec-4fec-b1c6-d7c817df37a8",
+            "partition_guid": "2b405197-005e-4c7c-a581-6e539892b437",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_3_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bfd3ef9c-6835-4c5e-b9e1-531eec8730b6",
+            "partition_guid": "2ea1baea-e9f0-40da-905b-716ebe7e55cc",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_4_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "88250db8-ba2e-4f7c-a2ee-5dcfb7ccb957",
+            "partition_guid": "a25a58cc-f489-4eb9-8d83-55d27a1b7ca9",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_5_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "ede9d836-ccfe-4e0a-82a7-9aca0f61fd83",
+            "partition_guid": "515fd5de-c35c-48db-8e75-984b35f25839",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_6_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4c09d3cb-0589-4b2b-b2c2-c6b492023baa",
+            "partition_guid": "903b726e-f250-4fd0-911a-73702cfbdfd7",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_7_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "16a7e2c6-8a3c-4ca0-af43-792e2e48d063",
+            "partition_guid": "5b46c777-8f1a-4826-bf69-a82ab062f459",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_8_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "73868e38-4119-4e9a-a5ad-7d1679d04422",
+            "partition_guid": "1d39b18d-7bcc-4474-a9b3-b1be7d4d0413",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_9_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "4185ae49-bc8d-4157-8ba5-f76b921b1abf",
+            "partition_guid": "541640aa-897d-4260-a2f5-6a3062c1362e",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_10_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "bc574262-8e21-45f4-81ad-6d8d542c5a54",
+            "partition_guid": "1671c005-703a-4956-be86-6a38d71e975e",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_init_11_b",
+            "size_field": 204800,
+            "flags_field": 0,
+            "type_guid": "b644902c-2187-4812-9234-d03eb9293703",
+            "partition_guid": "09847c1d-1ad9-45a6-b868-e28e25099567",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dram_phy_b",
+            "size_field": 327680,
+            "flags_field": 0,
+            "type_guid": "c8b361a5-4cd4-4134-ae20-18a629821a86",
+            "partition_guid": "09ff1743-3e15-4ffb-a6c0-54626e1f92cd",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bl31_b",
+            "size_field": 262144,
+            "flags_field": 0,
+            "type_guid": "0f298a95-547d-4487-9610-cf4c36347e6b",
+            "partition_guid": "f5c5a202-2ba1-4ece-9669-4073839a3983",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "tzsw_b",
+            "size_field": 20971520,
+            "flags_field": 0,
+            "type_guid": "70837cbf-fbf3-411b-a999-96b3cd46250b",
+            "partition_guid": "33664fa8-e6ac-48c3-b308-65c31c7155e6",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "abl_b",
+            "size_field": 8388608,
+            "flags_field": 0,
+            "type_guid": "f8df2f3d-ed6a-4903-8d86-508367f31df4",
+            "partition_guid": "49ebb713-43bc-4fa1-bce3-4364724381d3",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cpm_b",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "faa5dd3e-cf16-4ebc-b5cc-833501c0d316",
+            "partition_guid": "42670a24-9f13-41b4-ae43-834de354c58d",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gdmc_b",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "1d6c8e3f-d336-449e-9a7f-04052648b39e",
+            "partition_guid": "0034e298-2562-47ec-9e7c-6758666214e4",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dpm_b",
+            "size_field": 45056,
+            "flags_field": 0,
+            "type_guid": "b7d61dc2-7607-4be6-839d-dd6ce77b6925",
+            "partition_guid": "dde35fb2-4cb4-4cf9-bfaa-fd89719285e2",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "dp_b",
+            "size_field": 28672,
+            "flags_field": 0,
+            "type_guid": "2ecc7310-7821-11f0-b558-0800200c9a66",
+            "partition_guid": "0567b5b0-b87f-44cb-b4b8-b12005560cea",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "cap_b",
+            "size_field": 65536,
+            "flags_field": 0,
+            "type_guid": "f1caa1b3-f34e-4a56-adf8-6ddaa8bc96ea",
+            "partition_guid": "b5461640-223f-4bdc-9aac-93b9c1b7a30d",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "gsa_fw_b",
+            "size_field": 3145728,
+            "flags_field": 0,
+            "type_guid": "db659d40-4f61-410f-b83e-0b1f34319a73",
+            "partition_guid": "43480adb-ab0c-4cc0-915c-4f6ba40835a7",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "esp_b",
+            "size_field": 4194304,
+            "flags_field": 0,
+            "type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+            "partition_guid": "4836d87d-373c-46c3-b4eb-e28e71a209cd",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "bms_b",
+            "size_field": 1048576,
+            "flags_field": 0,
+            "type_guid": "31818346-54f2-405b-af4a-bf75cba8324c",
+            "partition_guid": "ef3aba84-f484-434d-819b-6249629a1f32",
+            "filesystem_hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "partition:3",
+      "offset": 27648,
+      "size": 744,
+      "sha256": "66e951935d4470d6694a1938659751143ec60c9cc2a9b78c3fa1a222fe00d9d4",
+      "layout": {
+        "lun": 3,
+        "disk_guid": "54494857-4345-4148-5045-4c204c554e34",
+        "partitions": [
+          {
+            "name": "devinfo",
+            "size_field": 8192,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "86a64ff2-04ce-468b-9955-f265f0ecd6e3",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "pinfo",
+            "size_field": 8192,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "407a6f8f-3950-48fb-abf5-60721e94d1d6",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "blenv",
+            "size_field": 8192,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "7c9c16ab-a960-41c5-8bbd-7b746d42465b",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "mfg_data",
+            "size_field": 3355443,
+            "flags_field": 0,
+            "type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+            "partition_guid": "a8fbd7d5-bb9a-436b-94ae-7e14c8c83fdc",
+            "filesystem_hint": ""
+          },
+          {
+            "name": "rdbl",
+            "size_field": 524288,
+            "flags_field": 0,
+            "type_guid": "26d815e4-5b9a-4aee-bc61-9ff4cf34ea0d",
+            "partition_guid": "27377c68-ae6c-461f-8e1c-5eccb36a821d",
+            "filesystem_hint": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "dbl",
+      "offset": 28672,
+      "size": 339968,
+      "sha256": "f67c2c4f6e0284d5112c58ffe90da29a5fc536911417888c28e05abfd288ea90"
+    },
+    {
+      "name": "dram_init_0",
+      "offset": 368640,
+      "size": 176128,
+      "sha256": "0a114c0bfe7c51df435266e5da4bc222be844f47c1efaff94d3d345a7980120e"
+    },
+    {
+      "name": "dram_init_1",
+      "offset": 544768,
+      "size": 176128,
+      "sha256": "efa1110c30739437a54457a688a8460e27828f5ee02d1a70a14de02da1b94424"
+    },
+    {
+      "name": "dram_init_2",
+      "offset": 720896,
+      "size": 176128,
+      "sha256": "65607d3638f96b4e96027ae7c885410ea0a63017fac4276326aed9c54034a5b9"
+    },
+    {
+      "name": "dram_init_3",
+      "offset": 897024,
+      "size": 176128,
+      "sha256": "9a4a15684af21597817d464737d85ea5db3f33abfe5978a9c8b879f414a03942"
+    },
+    {
+      "name": "dram_init_4",
+      "offset": 1073152,
+      "size": 176128,
+      "sha256": "21bcb291a6a6aefe155ca4cfac5e4963f777440cc632ebf01b6d68fb691a24f2"
+    },
+    {
+      "name": "dram_init_5",
+      "offset": 1249280,
+      "size": 176128,
+      "sha256": "396b8e8064a26530f1743b7eb6973c806b2a092f5dd3c545023a64ad396e181c"
+    },
+    {
+      "name": "dram_init_6",
+      "offset": 1425408,
+      "size": 184320,
+      "sha256": "4442bd0cfc384dd9fdeb537192d1af2565de3da5106dbd1f7ed49876ac581e89"
+    },
+    {
+      "name": "dram_init_7",
+      "offset": 1609728,
+      "size": 184320,
+      "sha256": "9990fb16728af98434bcf0caa60d660ec41795f7c4c0f14291655720f85ff9a3"
+    },
+    {
+      "name": "dram_init_8",
+      "offset": 1794048,
+      "size": 184320,
+      "sha256": "0c1e6ebabe19ec934cf112dcb6055c32fef1eda0b2bf3d3b1cbfef025cc039ca"
+    },
+    {
+      "name": "dram_init_9",
+      "offset": 1978368,
+      "size": 184320,
+      "sha256": "bd7b8569a6e2d8a80e1a849bf1fdfb1858982b30fe1a2c0a60c7831a7daea726"
+    },
+    {
+      "name": "dram_init_10",
+      "offset": 2162688,
+      "size": 184320,
+      "sha256": "b85d95da073f1bb5dc1feba211a467b9f96f26902bf13217b491211cdee0a548"
+    },
+    {
+      "name": "dram_init_11",
+      "offset": 2347008,
+      "size": 184320,
+      "sha256": "76c391b47ec62651bf47325a3bb1479d177307baf9832a70004eb5fe5b76109b"
+    },
+    {
+      "name": "dram_phy",
+      "offset": 2531328,
+      "size": 167936,
+      "sha256": "0aeea2aec82eaa1662b3364ecc4b5bd510b6c85d164e407cfe2cae6d3a477545"
+    },
+    {
+      "name": "gc",
+      "offset": 2699264,
+      "size": 139264,
+      "sha256": "1f1f3b2bf3a91144eb33e367b89724ce3bcac56e0b6df49d7f20cc07cda99b89"
+    },
+    {
+      "name": "dbc",
+      "offset": 2838528,
+      "size": 266240,
+      "sha256": "c4c80f04cf3b099b68340036eefb818f798e5ec709d8e28f4f2e2228748ddadb"
+    },
+    {
+      "name": "gsa_bl1",
+      "offset": 3104768,
+      "size": 49152,
+      "sha256": "e9a2c25c5af164fbaf3b88c684d7ade2d31e4b8ccdcaf97eff38724b94575460"
+    },
+    {
+      "name": "gsa_fw",
+      "offset": 3153920,
+      "size": 2453504,
+      "sha256": "f462a68c06400ce7d3fa6a5702bf7b717944ff29029ce39ab44238486c43118e"
+    },
+    {
+      "name": "bl31",
+      "offset": 5607424,
+      "size": 196608,
+      "sha256": "f14f14a5b79e7f332f19726634fc58c504119f313d7e3a2772600b690b6eb18e"
+    },
+    {
+      "name": "tzsw",
+      "offset": 5804032,
+      "size": 8163328,
+      "sha256": "a60b1db877b113cccfb2472f516f5dfc8e5d3ad45d3a9645fa998f4a3f76bdde"
+    },
+    {
+      "name": "abl",
+      "offset": 13967360,
+      "size": 3506176,
+      "sha256": "f3e956b9dd615e562ed6a0a81dbccb2c9e908c1e64a292879a23ac4c08dea87a"
+    },
+    {
+      "name": "cpm",
+      "offset": 17473536,
+      "size": 638976,
+      "sha256": "7a75f40a46b9ca92970c52cd556a6709f6a5e378f83e1dde5bacfa633800a70a"
+    },
+    {
+      "name": "gdmc",
+      "offset": 18112512,
+      "size": 323584,
+      "sha256": "edf3069af5e17db2067d529018f7595f7e1c0066f4f3daab988bf1cd5beb643f"
+    },
+    {
+      "name": "cap",
+      "offset": 18436096,
+      "size": 45056,
+      "sha256": "a8c12c85867e5943258915eb1ea2ce7dc2b2a8882f52d2f801fd2ab0b0a0ad84"
+    },
+    {
+      "name": "bms",
+      "offset": 18481152,
+      "size": 36864,
+      "sha256": "a43c6ed471c5e96b23fdf98863e38e41b03ddfa8a3c40abd429e1b4c93d4520e"
+    },
+    {
+      "name": "ufsfwupdate",
+      "offset": 18518016,
+      "size": 5862612,
+      "sha256": "d8dcc4a3333c5cd558ba48929a53d797bd77d42b482d46712f1f11f5d01eefa5"
+    }
+  ],
+  "checked_super_block_device": {
+    "name": "super",
+    "size_bytes": 10737418240,
+    "alignment_bytes": 1048576,
+    "alignment_offset_bytes": 0,
+    "first_logical_sector_512b": 2048
+  }
+}

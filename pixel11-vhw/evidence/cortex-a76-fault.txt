@@ -1,0 +1,21 @@
+Taking exception 1 [Undefined Instruction] on CPU 0
+...from EL0 to EL1
+...with ESR 0x0/0x2000000
+...with SPSR 0x1000
+...with ELR 0x2e9a14
+...to EL1 PC 0xffffffffff5f8400 PSTATE 0x4003c5
+
+/dev/shm/codex-cubs-vhw.SCNoZr8E/parsed/stock-init.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000002e9a04 <.text+0x5da04>:
+  2e9a04:	a9424ff4 	ldp	x20, x19, [sp, #32]
+  2e9a08:	a9097ec8 	stp	x8, xzr, [x22, #144]
+  2e9a0c:	a94157f6 	ldp	x22, x21, [sp, #16]
+  2e9a10:	a8c37bfd 	ldp	x29, x30, [sp], #48
+  2e9a14:	d65f0bff 	retaa
+	...
+  2e9a20:	d503245f 	bti	c
+  2e9a24:	f9001001 	str	x1, [x0, #32]

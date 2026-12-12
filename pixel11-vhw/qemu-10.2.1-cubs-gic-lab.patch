@@ -1,0 +1,78 @@
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -131,6 +131,7 @@
+     bool no_tcg_lpa2;
+     bool no_ns_el2_virt_timer_irq;
+     bool no_nested_smmu;
++    bool cubs_gic_lab;
+ };
+ 
+ struct VirtMachineState {
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -1944,6 +1944,16 @@
+         vms->memmap[i] = base_memmap[i];
+     }
+ 
++    if (VIRT_MACHINE_GET_CLASS(vms)->cubs_gic_lab) {
++        /*
++         * cubs CP4A.261205.008.B2: vendor_kernel_boot FDT,
++         * /interrupt-controller@9228000, first two reg ranges.
++         * All other MMIO here remains the generic virt map.
++         */
++        vms->memmap[VIRT_GIC_DIST] = (MemMapEntry) { 0x09228000, 0x00010000 };
++        vms->memmap[VIRT_GIC_REDIST] = (MemMapEntry) { 0x092a8000, 0x00200000 };
++    }
++
+     if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
+         error_report("unsupported number of memory slots: %"PRIu64,
+                      ms->ram_slots);
+@@ -2247,6 +2257,10 @@
+      * KVM is not available yet
+      */
+     finalize_gic_version(vms);
++    if (vmc->cubs_gic_lab && vms->gic_version != VIRT_GIC_VERSION_3) {
++        error_report("cubs-gic-lab only supports GICv3");
++        exit(EXIT_FAILURE);
++    }
+ 
+     if (vms->secure) {
+         /*
+@@ -3538,6 +3552,37 @@
+ }
+ DEFINE_VIRT_MACHINE_AS_LATEST(10, 2)
+ 
++/* A diagnostic machine, not an implementation of the Google SoC. */
++static void cubs_gic_lab_instance_init(Object *obj)
++{
++    VIRT_MACHINE(obj)->gic_version = VIRT_GIC_VERSION_3;
++}
++
++static void cubs_gic_lab_class_init(ObjectClass *oc, const void *data)
++{
++    MachineClass *mc = MACHINE_CLASS(oc);
++
++    arm_virt_compat_set(mc);
++    virt_machine_10_2_options(mc);
++    mc->desc = "Experimental Pixel 11 cubs GIC address lab (virt-based)";
++    mc->default_cpu_type = ARM_CPU_TYPE_NAME("max");
++    VIRT_MACHINE_CLASS(oc)->cubs_gic_lab = true;
++}
++
++static const TypeInfo cubs_gic_lab_info = {
++    .name = MACHINE_TYPE_NAME("cubs-gic-lab"),
++    .parent = TYPE_VIRT_MACHINE,
++    .instance_init = cubs_gic_lab_instance_init,
++    .class_init = cubs_gic_lab_class_init,
++    .interfaces = arm_aarch64_machine_interfaces,
++};
++
++static void cubs_gic_lab_register(void)
++{
++    type_register_static(&cubs_gic_lab_info);
++}
++type_init(cubs_gic_lab_register);
++
+ static void virt_machine_10_1_options(MachineClass *mc)
+ {
+     virt_machine_10_2_options(mc);

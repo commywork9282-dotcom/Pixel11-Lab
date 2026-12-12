@@ -1,0 +1,59 @@
+dialer, light theme. Reached by: open dialer
+On screen: com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity. Sizes in dp.
+
+[GoogleDialtactsActivity]  commonest colour #EEEDF6 surfaceContainer, 84% of the screen
+  FragmentContainerView#tab_fragment_container  @0,65.9 411.4×769.1  fill #EEEDF6 surfaceContainer drawn @0,121.9 411.4×713.1 radius 0  margin 0,65.9,0,0
+    FrameLayout  @0,65.9 411.4×56  fill #FAF8FE surface drawn @12.2,65.9 387×56 radius 27.4
+      SearchBar#search_bar  "Search contacts"  @11.8,65.9 387.8×56  pad 4.2,0,0,0  margin 11.8,0,11.8,0  elevation 6  clickable
+        hm  (Open navigation drawer)  @16,65.9 48×56  clickable
+        MaterialTextView#open_search_bar_text_view  "Search contacts"  @64,81.9 118.9×23.6  text 16sp #30323B onSurface
+        ActionMenuItemView#action_voice  (Start voice search)  @351.2,69.7 48.4×48  text 14sp #5D5F68 onSurfaceVariant  pad 12.2,4.2,12.2,4.2  clickable
+    RecyclerView#call_log_recycler_view  @0,129.9 411.4×705.1  pad 0,0,0,176  margin 0,64,0,0
+      compose:View  @12.2,129.9 72×48  fill #DDE2F9 secondaryContainer drawn @12.2,137.9 72×32 radius 8  clickable  on
+      compose:TextView  "All"  @28.2,144 40×20.2  ink #151B2C
+      compose:Button  @12.2,137.9 72×32  fill #DDE2F9 secondaryContainer radius 8
+      compose:View  @92.2,129.9 77.7×48  clickable  off
+      compose:TextView  "Missed"  @108.2,144 45.7×20.2  ink #44464F
+      compose:View  @177.9,129.9 90.7×48  clickable  off
+      compose:TextView  "Contacts"  @193.9,144 58.7×20.2  ink #44464F
+      compose:View  @276.6,129.9 99.8×48  clickable  off
+      compose:TextView  "Non-spam"  @292.6,144 67.8×20.2  ink #44464F
+      compose:View  @384.4,129.9 27×48  clickable  off
+      compose:TextView  "Spam"  @400.4,144 11×20.2  ink #44464F
+      compose:View  @12.2,182.1 120.4×48  clickable
+      compose:TextView  "Favorites"  @32.4,196.2 59.8×20.2  ink #585E71
+      compose:View  @275,182.1 128.4×48  fill #E5E6EF drawn @275.4,190.1 127.6×32 radius 15.2  clickable
+      compose:TextView  "View contacts"  @299,198.1 80.4×16  ink #30323B onSurface
+      compose:Button  @275,190.1 128.4×32  fill #E5E6EF radius 16
+      compose:View  @8,234.3 80×80  clickable
+      compose:View  @20.2,234.3 56×56  fill #E7E7F1 surfaceContainerHigh radius 26.7
+      compose:TextView  "Add"  @20.2,298.3 55.6×16  ink #30323B onSurface
+      compose:TextView  "Calls you make will show up here"  @86.1,386.3 239.6×24  ink #30323B onSurface
+      compose:View  @157.7,410.7 96.4×47.6  clickable
+      compose:TextView  "Make a call"  @169.9,424.4 72×20.2  ink #4D5D8B
+  BottomNavigationView#navigation_bar_layout  @0,835 411.4×88.4  pad 0,0,0,24  margin 0,1.9,0,0  elevation 3
+    aeus#tab_call_history  (Home)  @0,835 137.1×64.4  clickable  selected
+      LinearLayout#navigation_bar_item_content_container  @40.4,841.1 56×58.3  margin 0,6.1,0,0  selected
+        FrameLayout#navigation_bar_item_icon_container  @40.4,841.1 56×32  fill #DDE2F9 secondaryContainer radius 16  selected
+          AppCompatImageView#navigation_bar_item_icon_view  @56.4,845 24×24  ink #DDE2F9 secondaryContainer  selected
+        BaselineLayout#navigation_bar_item_labels_group  @51.4,877.3 33.9×22.1  pad 0,0,0,6.1  margin 0,4.2,0,0  selected
+          MaterialTextView#navigation_bar_item_large_label_view  "Home"  @51.4,877.3 33.9×16  text 12sp #595E72 secondary  selected
+    aeus#tab_dialpad  (Keypad)  @137.1,835 137.1×64.4  clickable
+      LinearLayout#navigation_bar_item_content_container  @177.5,841.1 56×58.3  margin 0,6.1,0,0
+        AppCompatImageView#navigation_bar_item_icon_view  @193.5,845 24×24  ink #5D5F68 onSurfaceVariant
+        BaselineLayout#navigation_bar_item_labels_group  @183.2,877.3 44.2×22.1  pad 0,0,0,6.1  margin 0,4.2,0,0
+          MaterialTextView#navigation_bar_item_small_label_view  "Keypad"  @183.2,877.3 44.2×16  text 12sp #5D5F68 onSurfaceVariant
+    aeus#tab_voicemail  (Voicemail)  @274.3,835 137.1×64.4  clickable
+      LinearLayout#navigation_bar_item_content_container  @314.7,841.1 56×58.3  margin 0,6.1,0,0
+        AppCompatImageView#navigation_bar_item_icon_view  @330.7,845 24×24  ink #5D5F68 onSurfaceVariant
+        BaselineLayout#navigation_bar_item_labels_group  @314.7,877.3 55.6×22.1  pad 0,0,0,6.1  margin 0,4.2,0,0
+          MaterialTextView#navigation_bar_item_small_label_view  "Voicemail"  @314.7,877.3 55.6×16  text 12sp #5D5F68 onSurfaceVariant
+
+[StatusBar]
+  compose:ImageView  (Pixel Setup notification: )  @57.9,1.1 22.1×64.8  ink #000000 scrim
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+      compose:TextView  "6:13"  @30.9,24.8 25.1×17.9  ink #000000 scrim
+      compose:ImageView#statusIcons  (Ethernet disconnected.)  @323,27 20.2×13  ink #000000 scrim
+      compose:View#battery  @349.3,25.9 31.2×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+      compose:View  (Battery charging, 100 percent.)  @349.3,25.9 25.9×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4

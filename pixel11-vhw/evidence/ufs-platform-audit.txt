@@ -1,0 +1,21 @@
+Stock DT node /ufs@3c2d0000, compatible google,ufshc
+
+Resource                    Address   Size in bytes
+ufs_hc                    0x3c2d0000  0x3000
+ufs_top                   0x3c2e0000  0x0718
+ufs_sec                   0x3c2f0000  0x0004
+ufs_phy_sram              0x3c340000  0xa000
+ufs_ss                    0x3c34a000  0x0018
+psm_status_hsios          0x3c00b108  0x0004
+psm_status_ufs_hc         0x3c00c210  0x0004
+psm_status_ufs_phy        0x3c00d108  0x0004
+
+The DT declares SMMU stream 0x8000, a mailbox, four clocks, three power domains and a PHY reset.
+Stock ufs.ko dependencies include da9188-core, gsa, sbb-mux, clk-cpm, google_pm_qos and perf_domain.
+Its ELF symbol ufs_phy_fw_patch is 40960 bytes. Stock boot warns that the UFS power-domain reference
+with phandle 975 is missing in both diagnostic trees. This dependency is unresolved.
+
+QEMU v10.2.1 hw/ufs/ufs.c uses PCI BAR0 for HCI MMIO, pci_dma_read/pci_dma_write for
+DMA and PCI interrupt APIs. The PCI model accepted a read-only UFS LUN containing the
+reconstructed factory-derived super and served liblp and EROFS reads. No CUBS-specific
+UFS registers are implemented by that test.

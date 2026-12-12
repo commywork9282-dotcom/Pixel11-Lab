@@ -1,0 +1,14 @@
+app-open, from: open home
+tap Phone: 879 ms at normal speed, looks finished by 824 ms (filmed 5 times slower, 125 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  30,742 61x61
+    99 ms  29,741 62x64
+   192 ms  0,0 411x923
+   290 ms  0,0 411x923
+   391 ms  0,0 411x861
+   488 ms  0,0 411x791
+   585 ms  2,2 204x462
+   680 ms  0,0 411x923
+   780 ms  12,85 399x809
+   879 ms  12,84 399x811
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

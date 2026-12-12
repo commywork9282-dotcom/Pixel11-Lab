@@ -1,0 +1,1 @@
+CUBS-LAB-CONTROL: AArch64 entry, DTB and PL011 OK

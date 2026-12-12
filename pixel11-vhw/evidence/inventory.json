@@ -1,0 +1,410 @@
+{
+  "url": "https://dl.google.com/dl/android/aosp/cubs-cp4a.261205.008.b2-factory-3d9b83d6.zip",
+  "published_sha256": "3d9b83d6983f35a13bada41295983e48f86af93e7161c424f826bd56adc03707",
+  "provenance": "official HTTPS byte ranges and ZIP member CRC32",
+  "android_info": "\nrequire version-baseband=a900a-QPR_261007-261007-M-16537144\nrequire board=spacecraft|kodiak|kodiak_2|grizzly|grizzly_2|cubs|yogi\nrequire version-bootloader=spacecraft-17.4-16778810\n\n\n",
+  "outer": [
+    {
+      "name": "cubs-cp4a.261205.008.b2/",
+      "bytes": 0,
+      "zip_bytes": 0,
+      "zip_method": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/gb00.ec.bin",
+      "bytes": 1048576,
+      "zip_bytes": 503065,
+      "zip_method": 8,
+      "crc32": "8c42da18"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/radio-cubs-a900a-qpr_261007-261007-m-16537144.img",
+      "bytes": 194130060,
+      "zip_bytes": 71287715,
+      "zip_method": 8,
+      "crc32": "3d09a97b"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/flash-all.bat",
+      "bytes": 1002,
+      "zip_bytes": 589,
+      "zip_method": 8,
+      "crc32": "6570ce72"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/bootloader-cubs-spacecraft-17.4-16778810.img",
+      "bytes": 24380628,
+      "zip_bytes": 12796911,
+      "zip_method": 8,
+      "crc32": "c8c2773f"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/image-cubs-cp4a.261205.008.b2.zip",
+      "bytes": 15430267134,
+      "zip_bytes": 15430267134,
+      "zip_method": 0,
+      "crc32": "25f32897"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/pi01.ec.bin",
+      "bytes": 1048576,
+      "zip_bytes": 521940,
+      "zip_method": 8,
+      "crc32": "45b9c875"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/flash-base.sh",
+      "bytes": 1066,
+      "zip_bytes": 632,
+      "zip_method": 8,
+      "crc32": "f1de78bd"
+    },
+    {
+      "name": "cubs-cp4a.261205.008.b2/flash-all.sh",
+      "bytes": 1119,
+      "zip_bytes": 661,
+      "zip_method": 8,
+      "crc32": "91a9aadc"
+    }
+  ],
+  "inner": [
+    {
+      "name": "android-info.txt",
+      "bytes": 184,
+      "zip_bytes": 135,
+      "zip_method": 8,
+      "crc32": "a8d54d69"
+    },
+    {
+      "name": "fastboot-info.txt",
+      "bytes": 407,
+      "zip_bytes": 179,
+      "zip_method": 8,
+      "crc32": "ca91032a"
+    },
+    {
+      "name": "kernel_16k",
+      "bytes": 19684917,
+      "zip_bytes": 16818698,
+      "zip_method": 8,
+      "crc32": "5fd34296"
+    },
+    {
+      "name": "ramdisk_16k.img",
+      "bytes": 14992611,
+      "zip_bytes": 12895126,
+      "zip_method": 8,
+      "crc32": "b6a8458f"
+    },
+    {
+      "name": "super_empty.img",
+      "bytes": 5184,
+      "zip_bytes": 350,
+      "zip_method": 8,
+      "crc32": "e0f1275e"
+    },
+    {
+      "name": "vbmeta.img",
+      "bytes": 20480,
+      "zip_bytes": 9805,
+      "zip_method": 8,
+      "crc32": "45228405"
+    },
+    {
+      "name": "vbmeta_vendor.img",
+      "bytes": 8192,
+      "zip_bytes": 5689,
+      "zip_method": 8,
+      "crc32": "beaf95f8"
+    },
+    {
+      "name": "vbmeta_system.img",
+      "bytes": 8192,
+      "zip_bytes": 6104,
+      "zip_method": 8,
+      "crc32": "ab87c22f"
+    },
+    {
+      "name": "pvmfw.img",
+      "bytes": 1048576,
+      "zip_bytes": 328385,
+      "zip_method": 8,
+      "crc32": "b66a0981"
+    },
+    {
+      "name": "vendor_kernel_boot.img",
+      "bytes": 67108864,
+      "zip_bytes": 4634014,
+      "zip_method": 8,
+      "crc32": "b84e9ec2"
+    },
+    {
+      "name": "vendor_boot.img",
+      "bytes": 67108864,
+      "zip_bytes": 35490790,
+      "zip_method": 8,
+      "crc32": "2c2cb105"
+    },
+    {
+      "name": "init_boot.img",
+      "bytes": 8388608,
+      "zip_bytes": 2612887,
+      "zip_method": 8,
+      "crc32": "29e8ac45"
+    },
+    {
+      "name": "dtbo.img",
+      "bytes": 16777216,
+      "zip_bytes": 1926535,
+      "zip_method": 8,
+      "crc32": "3d916d3b"
+    },
+    {
+      "name": "boot.img",
+      "bytes": 67108864,
+      "zip_bytes": 17595209,
+      "zip_method": 8,
+      "crc32": "b13a57ec"
+    },
+    {
+      "name": "userdata_exp.ai.img",
+      "bytes": 6829389372,
+      "zip_bytes": 6829389372,
+      "zip_method": 0,
+      "crc32": "510d4ee2",
+      "factory_payload_offset": 176913754
+    },
+    {
+      "name": "system.img",
+      "bytes": 1394434048,
+      "zip_bytes": 1394434048,
+      "zip_method": 0,
+      "crc32": "c9264fbd",
+      "factory_payload_offset": 7006303181
+    },
+    {
+      "name": "system_other.img",
+      "bytes": 149504000,
+      "zip_bytes": 149504000,
+      "zip_method": 0,
+      "crc32": "7f433d55",
+      "factory_payload_offset": 8400737290
+    },
+    {
+      "name": "vendor_dlkm.img",
+      "bytes": 49819648,
+      "zip_bytes": 49819648,
+      "zip_method": 0,
+      "crc32": "2bf1af7b",
+      "factory_payload_offset": 8550241350
+    },
+    {
+      "name": "system_dlkm.img",
+      "bytes": 13201408,
+      "zip_bytes": 13201408,
+      "zip_method": 0,
+      "crc32": "d9ee7445",
+      "factory_payload_offset": 8600061058
+    },
+    {
+      "name": "system_ext.img",
+      "bytes": 535924736,
+      "zip_bytes": 535924736,
+      "zip_method": 0,
+      "crc32": "3f092cd3",
+      "factory_payload_offset": 8613262525
+    },
+    {
+      "name": "product.img",
+      "bytes": 5107736576,
+      "zip_bytes": 5107736576,
+      "zip_method": 0,
+      "crc32": "5a9f8762",
+      "factory_payload_offset": 9149187337
+    },
+    {
+      "name": "vendor.img",
+      "bytes": 1177985024,
+      "zip_bytes": 1177985024,
+      "zip_method": 0,
+      "crc32": "445c926b",
+      "factory_payload_offset": 14256923968
+    },
+    {
+      "name": "abl.img",
+      "bytes": 3506176,
+      "zip_bytes": 1595496,
+      "zip_method": 8,
+      "crc32": "cc31ef25"
+    },
+    {
+      "name": "bl31.img",
+      "bytes": 196608,
+      "zip_bytes": 73646,
+      "zip_method": 8,
+      "crc32": "a9fa5581"
+    },
+    {
+      "name": "cap.img",
+      "bytes": 45056,
+      "zip_bytes": 28732,
+      "zip_method": 8,
+      "crc32": "498e8315"
+    },
+    {
+      "name": "cpm.img",
+      "bytes": 638976,
+      "zip_bytes": 321199,
+      "zip_method": 8,
+      "crc32": "30684948"
+    },
+    {
+      "name": "dbc.img",
+      "bytes": 266240,
+      "zip_bytes": 125078,
+      "zip_method": 8,
+      "crc32": "f07704a9"
+    },
+    {
+      "name": "dbl.img",
+      "bytes": 339968,
+      "zip_bytes": 163677,
+      "zip_method": 8,
+      "crc32": "5a02efce"
+    },
+    {
+      "name": "dram_init_0.img",
+      "bytes": 176128,
+      "zip_bytes": 42026,
+      "zip_method": 8,
+      "crc32": "8426772b"
+    },
+    {
+      "name": "dram_init_1.img",
+      "bytes": 176128,
+      "zip_bytes": 42023,
+      "zip_method": 8,
+      "crc32": "4b301f35"
+    },
+    {
+      "name": "dram_init_10.img",
+      "bytes": 184320,
+      "zip_bytes": 44630,
+      "zip_method": 8,
+      "crc32": "79709d21"
+    },
+    {
+      "name": "dram_init_11.img",
+      "bytes": 184320,
+      "zip_bytes": 44621,
+      "zip_method": 8,
+      "crc32": "834d2647"
+    },
+    {
+      "name": "dram_init_2.img",
+      "bytes": 176128,
+      "zip_bytes": 42027,
+      "zip_method": 8,
+      "crc32": "a8826587"
+    },
+    {
+      "name": "dram_init_3.img",
+      "bytes": 176128,
+      "zip_bytes": 42031,
+      "zip_method": 8,
+      "crc32": "ad613f8c"
+    },
+    {
+      "name": "dram_init_4.img",
+      "bytes": 176128,
+      "zip_bytes": 42003,
+      "zip_method": 8,
+      "crc32": "b17e6b8a"
+    },
+    {
+      "name": "dram_init_5.img",
+      "bytes": 176128,
+      "zip_bytes": 42010,
+      "zip_method": 8,
+      "crc32": "fecb9aa7"
+    },
+    {
+      "name": "dram_init_6.img",
+      "bytes": 184320,
+      "zip_bytes": 44657,
+      "zip_method": 8,
+      "crc32": "b21a4c42"
+    },
+    {
+      "name": "dram_init_7.img",
+      "bytes": 184320,
+      "zip_bytes": 44658,
+      "zip_method": 8,
+      "crc32": "3c6c1273"
+    },
+    {
+      "name": "dram_init_8.img",
+      "bytes": 184320,
+      "zip_bytes": 44623,
+      "zip_method": 8,
+      "crc32": "1a992070"
+    },
+    {
+      "name": "dram_init_9.img",
+      "bytes": 184320,
+      "zip_bytes": 44658,
+      "zip_method": 8,
+      "crc32": "6682ba64"
+    },
+    {
+      "name": "dram_phy.img",
+      "bytes": 167936,
+      "zip_bytes": 99178,
+      "zip_method": 8,
+      "crc32": "f4c13b86"
+    },
+    {
+      "name": "gc.img",
+      "bytes": 139264,
+      "zip_bytes": 47492,
+      "zip_method": 8,
+      "crc32": "f68753b3"
+    },
+    {
+      "name": "gdmc.img",
+      "bytes": 323584,
+      "zip_bytes": 183309,
+      "zip_method": 8,
+      "crc32": "f1dac761"
+    },
+    {
+      "name": "gsa_bl1.img",
+      "bytes": 49152,
+      "zip_bytes": 35217,
+      "zip_method": 8,
+      "crc32": "173ae40a"
+    },
+    {
+      "name": "gsa_fw.img",
+      "bytes": 2453504,
+      "zip_bytes": 1579271,
+      "zip_method": 8,
+      "crc32": "dc4a7f77"
+    },
+    {
+      "name": "modem.img",
+      "bytes": 194129920,
+      "zip_bytes": 71287237,
+      "zip_method": 8,
+      "crc32": "973e4985"
+    },
+    {
+      "name": "tzsw.img",
+      "bytes": 8163328,
+      "zip_bytes": 3881691,
+      "zip_method": 8,
+      "crc32": "fa924de3"
+    }
+  ]
+}

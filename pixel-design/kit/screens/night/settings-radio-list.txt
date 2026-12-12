@@ -1,0 +1,66 @@
+settings-radio-list, dark theme. Reached by: open settings:display; tap Screen timeout
+On screen: com.android.settings/com.android.settings.SubSettings. Sizes in dp.
+
+[SubSettings]  commonest colour #2A2C34 surfaceBright, 75% of the screen
+  FrameLayout#content  @0,0 411.4×923.4  pad 0,65.9,0,24
+    AppBarLayout#app_bar  @0,-57.1 411.4×179  elevation 4
+      Toolbar#action_bar  @8,65.9 403.4×56  pad 8,0,0,0  margin 8,0,0,0
+        ImageButton  (Navigate up)  @16,65.9 56×56  ink #A9AAB5 onSurfaceVariant  clickable
+    DrawableStateLinearLayout  @0,121.9 411.4×72  fill #2A2C34 surfaceBright drawn @16,121.9 379.4×72 radius 20.6/20.6/4.2/4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,137.9 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,141.7 32×32  off
+      LinearLayout  @84.2,131 295.2×53.3  pad 0,16,16,16
+        TextView#title  "15 seconds"  @84.2,147 83.4×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,195.8 411.4×72  fill #2A2C34 surfaceBright drawn @16,195.8 379.4×72 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,211.8 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,215.6 32×32  off
+      LinearLayout  @84.2,205 295.2×53.3  pad 0,16,16,16
+        TextView#title  "30 seconds"  @84.2,221 87.2×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,269.7 411.4×72  fill #2A2C34 surfaceBright drawn @16,269.7 379.4×72 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,285.7 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,289.5 32×32  off
+      LinearLayout  @84.2,278.9 295.2×53.3  pad 0,16,16,16
+        TextView#title  "1 minute"  @84.2,294.9 64×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,343.6 411.4×72  fill #2A2C34 surfaceBright drawn @16,343.6 379.4×72 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,359.6 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,363.4 32×32  off
+      LinearLayout  @84.2,352.8 295.2×53.3  pad 0,16,16,16
+        TextView#title  "2 minutes"  @84.2,368.8 74.3×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,417.5 411.4×72  fill #2A2C34 surfaceBright drawn @16,417.5 379.4×72 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,433.5 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,437.3 32×32  off
+      LinearLayout  @84.2,426.7 295.2×53.3  pad 0,16,16,16
+        TextView#title  "5 minutes"  @84.2,442.7 74.7×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,491.4 411.4×72  fill #2A2C34 surfaceBright drawn @16,491.4 379.4×72 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,507.4 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,511.2 32×32  off
+      LinearLayout  @84.2,500.6 295.2×53.3  pad 0,16,16,16
+        TextView#title  "10 minutes"  @84.2,516.6 82.7×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,565.3 411.4×72  fill #2A2C34 surfaceBright drawn @16,565.3 379.4×72 radius 4.2  pad 32,0,32,0  clickable
+      LinearLayout#widget_frame  @32,581.3 40×40  margin 0,0,12.2,0
+        RadioButton#checkbox  @35.8,585.1 32×32  off
+      LinearLayout  @84.2,574.5 295.2×53.3  pad 0,16,16,16
+        TextView#title  "30 minutes"  @84.2,590.5 85×21.3  text 16sp #E4E5F0 onSurface
+    DrawableStateLinearLayout  @0,639.2 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,639.2 379.4×90.3 radius 4.2  pad 32,0,32,0  clickable
+      RelativeLayout  @32,639.2 295.2×90.3  pad 0,16,16,16
+        TextView#title  "Adaptive timeout"  @32,655.2 132.6×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Automatically turns off your screen if you’re not using your device"  @32,676.6 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+      MaterialSwitch#switchWidget  @327.2,660.2 52.2×48  text 14sp #E4E5F0 onSurface  off
+    DrawableStateLinearLayout  @0,731.4 411.4×90.3  fill #2A2C34 surfaceBright drawn @16,731.4 379.4×90.3 radius 4.2/4.2/20.6/20.6  pad 32,0,32,0  clickable
+      RelativeLayout  @32,731.4 295.2×90.3  pad 0,16,16,16
+        TextView#title  "Screen attention"  @32,747.4 126.1×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "Prevents your screen from turning off if you’re looking at it"  @32,768.8 279.2×37  text 14sp #A9AAB5 onSurfaceVariant
+      MaterialSwitch#switchWidget  @327.2,752.4 52.2×48  text 14sp #E4E5F0 onSurface  off
+    LinearLayout  @0,823.6 411.4×104.8  pad 24,0,24,0
+      LinearLayout#icon_frame  @24,823.6 56×40  pad 0,16,12.2,0
+        ImageView#icon  @24,839.6 24×24  ink #181920 surfaceContainer
+      TextView#title  @24,863.6 363.4×64.8  text 14sp #A9AAB5 onSurfaceVariant  pad 0,8,0,0
+
+[StatusBar]
+  compose:ImageView  (Pixel Setup notification: )  @61,1.1 22.1×64.8  ink #FFFFFF
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+      compose:TextView  "5:56"  @30.9,24.8 28.2×17.9  ink #FFFFFF
+      compose:ImageView#statusIcons  (Ethernet disconnected.)  @323,27 20.2×13  ink #FFFFFF
+      compose:View#battery  @349.3,25.9 31.2×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+      compose:View  (Battery charging, 100 percent.)  @349.3,25.9 25.9×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4

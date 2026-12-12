@@ -1,0 +1,157 @@
+Drawn by Android in the dark theme at 192 px on the longer side; vectors also as SVG, with theme colours as currentColor.
+
+ic_homepage_about: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_about.png
+  vector 24×24 dp; SVG: ic_homepage_about.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #C7C7C7
+  note: drawn from ic_settings_about_device_filled inside a TintDrawable tinted #FF474747
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_accessibility: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_accessibility.png
+  vector 24×24 dp; SVG: ic_homepage_accessibility.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #D9BAFD
+  note: drawn from ic_settings_accessibility_filled inside a TintDrawable tinted #FF5629A4
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_accounts: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_accounts.png
+  vector 24×24 dp; SVG: ic_homepage_accounts.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_settings_passwords_filled inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_accounts_and_backup: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_accounts_and_backup.png
+  vector 24×24 dp; SVG: ic_homepage_accounts_and_backup.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_settings_accounts_and_backup_filled inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with com.android.settings:attr/colorControlNormal: its colours are currentColor
+ic_homepage_apps: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_apps.png
+  vector 24×24 dp; SVG: ic_homepage_apps.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #A1C9FF
+  note: drawn from ic_apps_filled inside a TintDrawable tinted #FF04409F
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_battery: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_battery.png
+  vector 24×24 dp; SVG: ic_homepage_battery.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #80DA88
+  note: drawn from ic_settings_battery_filled inside a TintDrawable tinted #FF00522C
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_bluetooth: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_bluetooth.png
+  vector 24×24 dp; SVG: ic_homepage_bluetooth.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #67D4FF
+  note: drawn from ic_settings_bluetooth_filled inside a TintDrawable tinted #FF004D68
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_connected_device: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_connected_device.png
+  vector 24×24 dp; SVG: ic_homepage_connected_device.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #67D4FF
+  note: drawn from ic_devices_other_filled inside a TintDrawable tinted #FF004D68
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_homepage_data_usage: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_data_usage.png
+  vector 24×24 dp; SVG: ic_homepage_data_usage.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #67D4FF
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_device: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_device.png
+  vector 24×24 dp; SVG: ic_homepage_device.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #A1C9FF
+  note: drawn from ic_settings_device inside a TintDrawable tinted #FF04409F
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_display: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_display.png
+  vector 24×24 dp; SVG: ic_homepage_display.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFB683
+  note: drawn from ic_settings_display_filled inside a TintDrawable tinted #FF753403
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_emergency: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_emergency.png
+  vector 24×24 dp; SVG: ic_homepage_emergency.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFB3AE
+  note: drawn from ic_settings_emergency_filled inside a TintDrawable tinted #FF8A1A16
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_hub_mode: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_hub_mode.png
+  vector 24×24 dp; SVG: ic_homepage_hub_mode.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFB683
+  note: drawn from ia_settings_communal inside a TintDrawable tinted #FF753403
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_location: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_location.png
+  vector 24×24 dp; SVG: ic_homepage_location.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_settings_location_filled inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_modes: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_modes.png
+  vector 24×24 dp; SVG: ic_homepage_modes.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFAEE4
+  note: drawn from ic_zen_priority_modes inside a TintDrawable tinted #FF8D0053
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_network: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_network.png
+  vector 24×24 dp; SVG: ic_homepage_network.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #67D4FF
+  note: drawn from ic_settings_wireless_filled inside a TintDrawable tinted #FF004D68
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_night_display: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_night_display.png
+  vector 24×24 dp; SVG: ic_homepage_night_display.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #1A73E8
+  note: drawn from ic_settings_night_display inside a TintDrawable tinted android:attr/colorPrimary
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_notification: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_notification.png
+  vector 24×24 dp; SVG: ic_homepage_notification.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFAEE4
+  note: drawn from ic_notifications_filled inside a TintDrawable tinted #FF8D0053
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_personal_context: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_personal_context.png
+  vector 24×24 dp; SVG: ic_homepage_personal_context.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_device_spark_24 inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_privacy: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_privacy.png
+  vector 24×24 dp; SVG: ic_homepage_privacy.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_settings_privacy_filled inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_safety_center: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_safety_center.png
+  vector 24×24 dp; SVG: ic_homepage_safety_center.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_settings_safety_center_filled inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_search: VectorDrawable, 24×24 dp, drawn dark: ic_homepage_search.png
+  vector 24×24 dp; SVG: ic_homepage_search.svg
+  note: the whole icon is tinted with com.android.settings:color/materialColorOnSurfaceVariant = #FFA9AAB5: its colours are currentColor
+ic_homepage_security: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_security.png
+  vector 24×24 dp; SVG: ic_homepage_security.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_settings_security_filled inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_sound: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_sound.png
+  vector 24×24 dp; SVG: ic_homepage_sound.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFAEE4
+  note: drawn from ic_volume_up_filled inside a TintDrawable tinted #FF8D0053
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_homepage_storage: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_storage.png
+  vector 24×24 dp; SVG: ic_homepage_storage.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FCBD00
+  note: drawn from ic_storage_filled inside a TintDrawable tinted #FF6D3A01
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_supervision: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_supervision.png
+  vector 24×24 dp; SVG: ic_homepage_supervision.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #60D5F3
+  note: drawn from ic_account_child_invert inside a TintDrawable tinted #FF004E5D
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_support: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_support.png
+  vector 24×24 dp; SVG: ic_homepage_support.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #D9BAFD
+  note: drawn from ic_help_filled inside a TintDrawable tinted #FF5629A4
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_homepage_system_dashboard: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_system_dashboard.png
+  vector 24×24 dp; SVG: ic_homepage_system_dashboard.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #C7C7C7
+  note: drawn from ic_settings_system_dashboard_filled inside a TintDrawable tinted #FF474747
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_vpn: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_vpn.png
+  vector 24×24 dp; SVG: ic_homepage_vpn.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #67D4FF
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+  note: android:attr/colorPrimary is drawn as currentColor
+  note: android:attr/colorPrimary is drawn as currentColor
+ic_homepage_wallpaper: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_wallpaper.png
+  vector 24×24 dp; SVG: ic_homepage_wallpaper.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #FFB683
+  note: drawn from ic_settings_wallpaper_filled inside a TintDrawable tinted #FF753403
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_homepage_wifi_tethering: LayerDrawable, 40×40 dp, drawn dark: ic_homepage_wifi_tethering.png
+  vector 24×24 dp; SVG: ic_homepage_wifi_tethering.svg
+  note: the glyph of a layer list: 24 dp at 8,8 on a shape (AdaptiveIconShapeDrawable) of #67D4FF
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor

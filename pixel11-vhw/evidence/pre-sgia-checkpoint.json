@@ -1,0 +1,34 @@
+{
+  "description": "Pre-SGIA direct boot with the diagnostic DVT tree",
+  "qemu_version": "10.2.1",
+  "qemu_source_sha256": "a3717477d8e2c84d630bfffbc20f6cd3293eb45aa1e6dac6d0cc27689991c9e1",
+  "patch_order": [
+    "qemu-10.2.1-cubs-gic-lab.patch",
+    "qemu-10.2.1-cubs-mpidr.patch"
+  ],
+  "pre_sgia_host_binary_sha256": "89b47e21a487652b1aaef157b8ce59d9aed887fe895772fddcff60588b4fb077",
+  "cubs_kernel_sha256": "5233770fb27c5096117ee0ccd676e79f77a030030bf30eb2a936ea9d6f2f92f2",
+  "cubs_stock_ramdisk_cpio_sha256": "ebfb2cc9d7f9c185748c78a46d63c1bbc95ea02950a2d5b00ead35c9eb0f6457",
+  "diagnostic_dvt_sha256": "8eba813363e60a440354d4daae644ab61cd696e5d05f13b9db7d1f77e7c6b4ec",
+  "diagnostic_fdt": {
+    "base": 0,
+    "overlay": 6,
+    "disabled_in_order": [
+      "/bus@9000000/funnel@1e0000",
+      "/dsu-pmu",
+      "/gcdd",
+      "/gs_perf_mon"
+    ]
+  },
+  "options": {
+    "cpu": "max",
+    "accelerator": "tcg",
+    "cpus": 7,
+    "memory_mib": 3072,
+    "gic-version": 3,
+    "secure": true,
+    "virtualization": true,
+    "sgia": false
+  },
+  "expected_terminal_fault": "writel_relaxed [irq_gia_lib] at guest physical 0x0d105008"
+}

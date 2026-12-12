@@ -1,0 +1,5 @@
+Fault in amba_read_periphid.
+QEMU HMP after guest panic: gva2gpa 0xffffffc0800bdfe0
+gpa: 0x91e0fe0
+CUBS DVT node: /bus@9000000/funnel@1e0000, arm,coresight-dynamic-funnel and arm,primecell.
+Guest reads the PrimeCell register area at offset 0xfe0 from translated base 0x091e0000.

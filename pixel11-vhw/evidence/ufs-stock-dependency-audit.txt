@@ -1,0 +1,34 @@
+Original CUBS UFS probe, CP4A.261205.008.B2
+
+The stock ufs.ko was read from the vendor kernel boot ramdisk. AArch64
+disassembly with relocations shows ufs_google_probe calls the GKI
+ufshcd_pltfrm_init at module text offset 0xe61c. The ufs_google_init
+variant hook maps named platform windows, looks up regulators and a
+reset controller, enables regulators, obtains clocks and attaches the
+CPU-top power domain. The PHY initialization calls DME setters, deasserts
+the PHY reset and uses the separate 40 KiB controller firmware payload.
+
+Observed relocation sites in the unmodified module:
+* 0x954c through 0x95d8: devm_platform_ioremap_resource_byname
+* 0x963c and 0x965c: devm_regulator_get
+* 0x968c: __devm_reset_control_get
+* 0x9750 and 0x977c: regulator_enable
+* 0x9b30 through 0x9c44: devm_clk_get
+* 0x9cdc: dev_pm_domain_attach_by_name
+* 0x9e64: dev_pm_genpd_add_notifier
+* 0xb2fc: reset_control_deassert in ufs_google_phy_initialization
+
+Both stock trees name four required UFS clocks and a reset named phy_rst.
+The controller names ufs_prep_pd, ufs_pd and cpu_top_cl for its power
+domains. Its mboxes property references the CPM endpoint, independently
+of the AoC mailbox clients.
+
+The referenced IOMMU node is /amb_smmu@4190000 with compatible
+arm,smmu-v3 and a 128 KiB aperture. It advertises 16 stream ID bits
+and selects stream 0x8000 for UFS. The eventq, gerror and priq outputs
+go through pulse SGIA inputs 15, 17 and 22 at 0x04371000, whose parent
+is GIC SPI 244. The stock IOMMU advertises dma-coherent and
+non-coherent-s2-ttw. These are device-tree facts, not a runtime test.
+QEMU 10.2.1's SMMUv3 model has the same aperture and SID width. Its
+realize path and address spaces are tied to PCI requesters. A platform
+stream attachment and tests for translated DMA and faults remain open.

@@ -1,0 +1,13 @@
+[    0.356555][    T1] CPU: All CPU(s) started at EL2
+[    5.946733][    T1] kvm [1]: pKVM enabled without an IOMMU driver, do not run confidential workloads in virtual machines
+[    7.190509][    T1] trusty trusty: failed to get trusty version string: -1
+[    7.191165][    T1] trusty trusty: selected api version: 0 (requested 5)
+[    7.208982][  T114] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.209561][  T115] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.209599][  T116] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.210123][  T117] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.211540][  T118] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.211878][  T119] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.212782][  T120] trusty trusty: locked_nop_work_func: SMC_SC_LOCKED_NOP failed -1
+[    7.230385][    T1] trusty trusty: trusty-share not supported on secure side, error=-1
+[    7.236948][    T1] init: Loaded kernel module /lib/modules/trusty-core.ko

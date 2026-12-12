@@ -1,0 +1,51 @@
+calculator, dark theme. Reached by: open calculator
+On screen: com.google.android.calculator/com.android.calculator2.Calculator. Sizes in dp.
+
+[Calculator]  commonest colour #0D0E12 surface, 55% of the screen
+  DisplayAwareMotionLayout#main_calculator  @0,0 411.4×923.4  pad 0,65.9,0,24
+    HistoryLayout#history_layout  @0,16.8 411.4×118.5  clickable
+      ccw  "No History"  @157.3,47.2 96.4×57.5  text 20sp #E4E5F0 onSurface
+    CalculatorFormula#formula  (No formula)  @0,135.2 411.4×118.5  text 80sp #E4E5F0 onSurface  pad 21,0,21,0
+    CalculatorResult#result_preview  (No result)  @0,253.7 411.4×78.9  text 36sp #F2DEFF tertiary  pad 21,0,21,0
+    ArrowIndicator#collapse_expand  (Show scientific buttons)  @13,346.3 48×48  margin 13,0,0,0  clickable
+    ConstraintLayout#standard_4_5_keypad_row_0  @0,411.8 411.4×94.1  margin 0,4.2,0,1.9
+      PadImageButton#clr  (clear)  @4.2,411.8 97.9×94.1  ink #DBE2FF onPrimaryContainer  fill #465174 primaryContainer radius 45  margin 4.2,0,1.9,0  clickable
+      PadImageButton#parens  (left or right parenthesis)  @105.9,411.8 97.9×94.1  ink #B9BED5 onSecondaryContainer  fill #353B4D secondaryContainer radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#op_pct  (percent)  @207.6,411.8 97.9×94.1  ink #B9BED5 onSecondaryContainer  fill #353B4D secondaryContainer radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#op_div  (divide)  @309.3,411.8 97.9×94.1  ink #B9BED5 onSecondaryContainer  fill #353B4D secondaryContainer radius 45  margin 1.9,0,4.2,0  clickable
+    ConstraintLayout#standard_4_5_keypad_row_1  @0,509.7 411.4×94.1  margin 0,1.9,0,1.9
+      PadImageButton#digit_7  (7)  @4.2,509.7 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 4.2,0,1.9,0  clickable
+      PadImageButton#digit_8  (8)  @105.9,509.7 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#digit_9  (9)  @207.6,509.7 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#op_mul  (multiply)  @309.3,509.7 97.9×94.1  ink #B9BED5 onSecondaryContainer  fill #353B4D secondaryContainer radius 45  margin 1.9,0,4.2,0  clickable
+    ConstraintLayout#standard_4_5_keypad_row_2  @0,607.6 411.4×94.1  margin 0,1.9,0,1.9
+      PadImageButton#digit_4  (4)  @4.2,607.6 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 4.2,0,1.9,0  clickable
+      PadImageButton#digit_5  (5)  @105.9,607.6 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#digit_6  (6)  @207.6,607.6 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#op_sub  (minus)  @309.3,607.6 97.9×94.1  ink #B9BED5 onSecondaryContainer  fill #353B4D secondaryContainer radius 45  margin 1.9,0,4.2,0  clickable
+    ConstraintLayout#standard_4_5_keypad_row_3  @0,705.5 411.4×94.1  margin 0,1.9,0,1.9
+      PadImageButton#digit_1  (1)  @4.2,705.5 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 4.2,0,1.9,0  clickable
+      PadImageButton#digit_2  (2)  @105.9,705.5 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#digit_3  (3)  @207.6,705.5 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#op_add  (plus)  @309.3,705.5 97.9×94.1  ink #B9BED5 onSecondaryContainer  fill #353B4D secondaryContainer radius 45  margin 1.9,0,4.2,0  clickable
+    ConstraintLayout#standard_4_5_keypad_row_4  @0,803.4 411.4×94.1  margin 0,1.9,0,1.9
+      PadImageButton#digit_0  (0)  @4.2,803.4 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 4.2,0,1.9,0  clickable
+      PadImageButton#dec_point  (point)  @105.9,803.4 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#del  (delete)  @207.6,803.4 97.9×94.1  ink #E4E5F0 onSurface  fill #23252E surfaceContainerHighest radius 45  margin 1.9,0,1.9,0  clickable
+      PadImageButton#eq  (equals)  @309.3,803.4 97.9×94.1  ink #604B73 onTertiary  fill #F2DEFF tertiary radius 45  margin 1.9,0,4.2,0  clickable
+    MaterialButton#history_toggle_button  (History mode off)  @12.2,76.6 48×48  pad 11.8,11.8,11.8,11.8  margin 12.2,0,0,0  clickable
+    hi  (More options)  @363.4,73.5 48×48  pad 6.1,0,9.9,0  clickable
+
+[PopupWindow:3d4efc]
+  PopupDecorView  @135.2,79.6 228.2×42.3  fill #BAC5EE primary drawn @135.2,79.6 224.8×42.3 radius 8/?/?/8
+    alw  @135.2,79.6 228.2×42.3  clickable
+      ccw#message  "You can find the privacy policy here"  @147.4,91.8 195.8×17.9  text 12sp #333F61 onPrimary
+
+[StatusBar]
+  compose:ImageView  (Pixel Setup notification: )  @61,1.1 22.1×64.8  ink #FFFFFF
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+      compose:TextView  "5:56"  @30.9,24.8 28.2×17.9  ink #FFFFFF
+      compose:ImageView#statusIcons  (Ethernet disconnected.)  @323,27 20.2×13  ink #FFFFFF
+      compose:View#battery  @349.3,25.9 31.2×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+      compose:View  (Battery charging, 100 percent.)  @349.3,25.9 25.9×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4

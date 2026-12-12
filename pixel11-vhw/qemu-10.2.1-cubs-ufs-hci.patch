@@ -1,0 +1,621 @@
+CUBS stock PSCI device-tree topology and qtest-only standard UFS HCI aperture.
+
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -36,6 +36,7 @@
+     select VIRTIO_MEM_SUPPORTED
+     select ACPI_CXL
+     select ACPI_HMAT
++    select UFS_SYSBUS
+ 
+ config CUBIEBOARD
+     bool
+--- a/hw/arm/boot.c
++++ b/hw/arm/boot.c
+@@ -363,7 +363,7 @@
+     return ret;
+ }
+ 
+-static void fdt_add_psci_node(void *fdt, ARMCPU *armcpu)
++static void fdt_add_psci_node(void *fdt, ARMCPU *armcpu, bool preserve_topology)
+ {
+     uint32_t cpu_suspend_fn;
+     uint32_t cpu_off_fn;
+@@ -395,11 +395,13 @@
+      * node and put our own in instead.
+      */
+     rc = fdt_path_offset(fdt, "/psci");
+-    if (rc >= 0) {
+-        qemu_fdt_nop_node(fdt, "/psci");
+-    }
+-
+-    qemu_fdt_add_subnode(fdt, "/psci");
++    if (rc < 0 || !preserve_topology) {
++        if (rc >= 0) {
++            qemu_fdt_nop_node(fdt, "/psci");
++        }
++        qemu_fdt_add_subnode(fdt, "/psci");
++    }
++    /* CUBS phandles refer to platform power domains under the PSCI node. */
+     if (armcpu->psci_version >= QEMU_PSCI_VERSION_0_2) {
+         if (armcpu->psci_version < QEMU_PSCI_VERSION_1_0) {
+             const char comp[] = "arm,psci-0.2\0arm,psci";
+@@ -627,7 +629,7 @@
+         }
+     }
+ 
+-    fdt_add_psci_node(fdt, cpu);
++    fdt_add_psci_node(fdt, cpu, binfo->preserve_psci_topology);
+ 
+     if (binfo->modify_dtb) {
+         binfo->modify_dtb(binfo, fdt);
+--- /dev/null
++++ b/hw/arm/cubs-ufs.c
+@@ -0,0 +1,85 @@
++/* CUBS standard UFS HCI aperture and interrupt routing.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "qemu/osdep.h"
++#include "system/device_tree.h"
++#include "system/memory.h"
++#include "qemu/error-report.h"
++#include "qapi/error.h"
++#include "hw/sysbus.h"
++#include "hw/arm/cubs-ufs.h"
++#include "../ufs/ufs-sysbus.h"
++#include <libfdt.h>
++
++static void cubs_check_ufs_tree(const void *fdt)
++{
++    int ufs = fdt_path_offset(fdt, "/ufs@3c2d0000");
++    int gpio = fdt_path_offset(fdt, "/hsios_multicast_aggr_2@3c272040");
++    int gic = fdt_path_offset(fdt, "/interrupt-controller@9228000");
++    uint32_t irqs;
++    int len;
++    const fdt32_t *reg = fdt_getprop(fdt, ufs, "reg", &len);
++
++    if (fdt_node_check_compatible(fdt, ufs, "google,ufshc") ||
++        !reg || len != 8 * 4 * sizeof(*reg) ||
++        fdt32_to_cpu(reg[0]) || fdt32_to_cpu(reg[1]) != CUBS_UFS_BASE ||
++        fdt32_to_cpu(reg[2]) || fdt32_to_cpu(reg[3]) != 0x3000) {
++        error_report("cubs-ufs: expected the stock UFS HCI aperture");
++        exit(EXIT_FAILURE);
++    }
++    reg = fdt_getprop(fdt, ufs, "interrupts-extended", &len);
++    irqs = fdt_get_phandle(fdt, gpio);
++    if (!reg || len < 2 * sizeof(*reg) || !irqs ||
++        fdt32_to_cpu(reg[0]) != irqs || fdt32_to_cpu(reg[1]) != 26) {
++        error_report("cubs-ufs: expected HCI completion through HSIO SGIA input 26");
++        exit(EXIT_FAILURE);
++    }
++    reg = fdt_getprop(fdt, gpio, "interrupts", &len);
++    if (fdt_node_check_compatible(fdt, gpio, "google,level-sgia") ||
++        !fdt_get_phandle(fdt, gic) || !reg || len != 4 * sizeof(*reg) ||
++        fdt32_to_cpu(reg[0]) || fdt32_to_cpu(reg[1]) != 378 ||
++        fdt32_to_cpu(reg[2]) != 4 || fdt32_to_cpu(reg[3])) {
++        error_report("cubs-ufs: expected SGIA output on GIC level SPI 378");
++        exit(EXIT_FAILURE);
++    }
++}
++
++void cubs_ufs_create(MachineState *ms, MemoryRegion *mem)
++{
++    int size;
++    g_autofree void *fdt = load_device_tree(ms->dtb, &size);
++    Object *sgia = object_resolve_path_component(OBJECT(ms), "sgia-3c272040");
++    DeviceState *dev;
++    MemoryRegionSection section;
++    uint64_t len;
++
++    if (!fdt || !sgia) {
++        error_report("cubs-ufs: composed CUBS FDT and HSIO SGIA are required");
++        exit(EXIT_FAILURE);
++    }
++    cubs_check_ufs_tree(fdt);
++
++    dev = qdev_new(TYPE_SYSBUS_UFS);
++    object_property_add_child(OBJECT(ms), "cubs-ufs-hci", OBJECT(dev));
++    dev->id = g_strdup("cubs-ufs");
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
++
++    len = memory_region_size(sysbus_mmio_get_region(SYS_BUS_DEVICE(dev), 0));
++    if (len > 0x3000) {
++        error_report("cubs-ufs: standard HCI exceeds the stock aperture");
++        exit(EXIT_FAILURE);
++    }
++    section = memory_region_find(mem, CUBS_UFS_BASE, len);
++    if (section.mr) {
++        const char *name = memory_region_name(section.mr);
++
++        if (strcmp(name, "gpex_mmio_window")) {
++            error_report("cubs-ufs: HCI overlaps %s", name);
++            exit(EXIT_FAILURE);
++        }
++        memory_region_unref(section.mr);
++    }
++    sysbus_mmio_map_overlap(SYS_BUS_DEVICE(dev), 0, CUBS_UFS_BASE, 1);
++    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
++                       qdev_get_gpio_in_named(DEVICE(sgia), "source", 26));
++}
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -1,6 +1,6 @@
+ arm_ss = ss.source_set()
+ arm_common_ss = ss.source_set()
+-arm_common_ss.add(when: 'CONFIG_ARM_VIRT', if_true: files('virt.c', 'cubs-sgia.c', 'cubs-mba.c'))
++arm_common_ss.add(when: 'CONFIG_ARM_VIRT', if_true: files('virt.c', 'cubs-sgia.c', 'cubs-mba.c', 'cubs-ufs.c'))
+ arm_common_ss.add(when: 'CONFIG_ACPI', if_true: files('virt-acpi-build.c'))
+ arm_common_ss.add(when: 'CONFIG_DIGIC', if_true: files('digic_boards.c'))
+ arm_common_ss.add(when: 'CONFIG_EMCRAFT_SF2', if_true: files('msf2-som.c'))
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -38,6 +38,7 @@
+ #include "hw/arm/boot.h"
+ #include "hw/arm/cubs-sgia.h"
+ #include "hw/arm/cubs-mba.h"
++#include "hw/arm/cubs-ufs.h"
+ #include "hw/arm/primecell.h"
+ #include "hw/arm/virt.h"
+ #include "hw/arm/machines-qom.h"
+@@ -2593,6 +2594,7 @@
+     vms->bootinfo.loader_start = vms->memmap[VIRT_MEM].base;
+     vms->bootinfo.get_dtb = machvirt_dtb;
+     vms->bootinfo.skip_dtb_autoload = true;
++    vms->bootinfo.preserve_psci_topology = vms->cubs_psci_topology;
+     vms->bootinfo.firmware_loaded = firmware_loaded;
+     vms->bootinfo.psci_conduit = vms->psci_conduit;
+     if (vms->cubs_sgia) {
+@@ -2601,6 +2603,14 @@
+             exit(EXIT_FAILURE);
+         }
+         cubs_sgia_create(machine, vms->gic, sysmem, secure_sysmem);
++    }
++    if (vms->cubs_ufs_hci) {
++        if (!vms->cubs_sgia || !qtest_enabled() || machine->kernel_filename ||
++            firmware_loaded) {
++            error_report("cubs-ufs-hci needs the SGIA qtest lab with no guest firmware");
++            exit(EXIT_FAILURE);
++        }
++        cubs_ufs_create(machine, sysmem);
+     }
+     arm_load_kernel(ARM_CPU(first_cpu), machine, &vms->bootinfo);
+ 
+@@ -3623,6 +3633,26 @@
+     vms->cubs_mba_profile = g_strdup(value);
+ }
+ 
++static bool cubs_get_psci_topology(Object *obj, Error **errp)
++{
++    return VIRT_MACHINE(obj)->cubs_psci_topology;
++}
++
++static void cubs_set_psci_topology(Object *obj, bool value, Error **errp)
++{
++    VIRT_MACHINE(obj)->cubs_psci_topology = value;
++}
++
++static bool cubs_get_ufs_hci(Object *obj, Error **errp)
++{
++    return VIRT_MACHINE(obj)->cubs_ufs_hci;
++}
++
++static void cubs_set_ufs_hci(Object *obj, bool value, Error **errp)
++{
++    VIRT_MACHINE(obj)->cubs_ufs_hci = value;
++}
++
+ static void cubs_gic_lab_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+@@ -3639,6 +3669,10 @@
+     object_class_property_add_bool(oc, "aonss-mba", cubs_get_mba, cubs_set_mba);
+     object_class_property_add_str(oc, "aonss-mba-profile", cubs_get_mba_profile,
+                                   cubs_set_mba_profile);
++    object_class_property_add_bool(oc, "psci-topology", cubs_get_psci_topology,
++                                   cubs_set_psci_topology);
++    object_class_property_add_bool(oc, "ufs-hci-lab", cubs_get_ufs_hci,
++                                   cubs_set_ufs_hci);
+ }
+ 
+ static const TypeInfo cubs_gic_lab_info = {
+--- a/include/hw/arm/boot.h
++++ b/include/hw/arm/boot.h
+@@ -51,6 +51,7 @@
+      * (default: False)
+      */
+     bool skip_dtb_autoload;
++    bool preserve_psci_topology;
+     /* multicore boards that use the default secondary core boot functions
+      * need to put the address of the secondary boot code, the boot reg,
+      * and the GIC address in the next 3 values, respectively. boards that
+--- /dev/null
++++ b/include/hw/arm/cubs-ufs.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef HW_ARM_CUBS_UFS_H
++#define HW_ARM_CUBS_UFS_H
++
++#include "hw/boards.h"
++
++#define CUBS_UFS_BASE 0x3c2d0000
++
++void cubs_ufs_create(MachineState *ms, MemoryRegion *mem);
++
++#endif
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -144,6 +144,8 @@
+     bool highmem;
+     bool cubs_sgia;
+     bool cubs_mba;
++    bool cubs_psci_topology;
++    bool cubs_ufs_hci;
+     char *cubs_mba_profile;
+     qemu_irq cubs_mba_generic_irqs[4];
+     bool highmem_compact;
+--- a/tests/qtest/ufs-test.c
++++ b/tests/qtest/ufs-test.c
+@@ -40,6 +40,8 @@
+     QOSGraphObject obj;
+     QPCIDevice dev;
+     QPCIBar bar;
++    QTestState *qts;
++    uint64_t mmio_base;
+ 
+     DECLARE_BITMAP(cmd_desc_bitmap, UFS_MAX_CMD_DESC);
+     uint64_t cmd_desc_addr;
+@@ -61,12 +63,19 @@
+ 
+ static inline uint32_t ufs_rreg(QUfs *ufs, size_t offset)
+ {
++    if (ufs->mmio_base) {
++        return qtest_readl(ufs->qts, ufs->mmio_base + offset);
++    }
+     return qpci_io_readl(&ufs->dev, ufs->bar, offset);
+ }
+ 
+ static inline void ufs_wreg(QUfs *ufs, size_t offset, uint32_t value)
+ {
+-    qpci_io_writel(&ufs->dev, ufs->bar, offset, value);
++    if (ufs->mmio_base) {
++        qtest_writel(ufs->qts, ufs->mmio_base + offset, value);
++    } else {
++        qpci_io_writel(&ufs->dev, ufs->bar, offset, value);
++    }
+ }
+ 
+ static int alloc_cmd_desc_slot(QUfs *ufs)
+@@ -94,7 +103,7 @@
+     /* Wait for device to reset as the linux driver does. */
+     end_time = g_get_monotonic_time() + TIMEOUT_SECONDS * G_TIME_SPAN_SECOND;
+     do {
+-        qtest_clock_step(ufs->dev.bus->qts, 100);
++        qtest_clock_step(ufs->qts, 100);
+         is = ufs_rreg(ufs, A_IS);
+     } while (is == 0 && g_get_monotonic_time() < end_time);
+ }
+@@ -128,7 +137,7 @@
+         ufs->utrlba + UTRD_TEST_SLOT * sizeof(UtpTransferReqDesc);
+     UtpTransferReqDesc utrd_result;
+ 
+-    qtest_memwrite(ufs->dev.bus->qts, utrd_addr, utrd, sizeof(*utrd));
++    qtest_memwrite(ufs->qts, utrd_addr, utrd, sizeof(*utrd));
+ 
+     /* Ring the doorbell */
+     ufs_wreg(ufs, A_UTRLDBR, 1);
+@@ -137,7 +146,7 @@
+     ufs_wreg(ufs, A_IS, FIELD_DP32(0, IS, UTRCS, 1));
+ 
+     /* Handle completed command */
+-    qtest_memread(ufs->dev.bus->qts, utrd_addr, &utrd_result,
++    qtest_memread(ufs->qts, utrd_addr, &utrd_result,
+                   sizeof(utrd_result));
+     return le32_to_cpu(utrd_result.header.dword_2) & 0xf;
+ }
+@@ -152,7 +161,7 @@
+     uint64_t cqentry_addr;
+     UfsCqEntry cqentry;
+ 
+-    qtest_memwrite(ufs->dev.bus->qts, utrd_addr, utrd, sizeof(*utrd));
++    qtest_memwrite(ufs->qts, utrd_addr, utrd, sizeof(*utrd));
+ 
+     /* Insert a new entry into the submission queue */
+     sqtp = ufs_rreg(ufs, ufs->sqdao[TEST_QID] + 0x4);
+@@ -165,7 +174,7 @@
+     /* Handle the completed command from the completion queue */
+     cqhp = ufs_rreg(ufs, ufs->cqdao[TEST_QID]);
+     cqentry_addr = ufs->cqlba[TEST_QID] + cqhp;
+-    qtest_memread(ufs->dev.bus->qts, cqentry_addr, &cqentry, sizeof(cqentry));
++    qtest_memread(ufs->qts, cqentry_addr, &cqentry, sizeof(cqentry));
+     cqhp = (cqhp + sizeof(UfsCqEntry)) % (QUEUE_SIZE * sizeof(UfsCqEntry));
+     ufs_wreg(ufs, ufs->cqdao[TEST_QID], cqhp);
+ 
+@@ -194,7 +203,7 @@
+     UtpUpiuReq req_upiu = { 0 };
+     req_upiu.header.trans_type = UFS_UPIU_TRANSACTION_NOP_OUT;
+     req_upiu.header.task_tag = cmd_desc_slot;
+-    qtest_memwrite(ufs->dev.bus->qts, req_upiu_addr, &req_upiu,
++    qtest_memwrite(ufs->qts, req_upiu_addr, &req_upiu,
+                    sizeof(req_upiu));
+ 
+     /* Build up utp transfer request descriptor */
+@@ -204,7 +213,7 @@
+     /* Send Transfer Request */
+     enum UtpOcsCodes ret = ufs_send_transfer_request_sync(ufs, 0, &utrd);
+ 
+-    qtest_memread(ufs->dev.bus->qts, rsp_upiu_addr, rsp_out, sizeof(*rsp_out));
++    qtest_memread(ufs->qts, rsp_upiu_addr, rsp_out, sizeof(*rsp_out));
+     release_cmd_desc_slot(ufs, cmd_desc_slot);
+     return ret;
+ }
+@@ -227,12 +236,12 @@
+ 
+     /* Wait for SQ space */
+     while (!ufs_mcq_sq_has_space(ufs)) {
+-        qtest_clock_step(ufs->dev.bus->qts, 100);
++        qtest_clock_step(ufs->qts, 100);
+     }
+ 
+     sqtp = ufs_rreg(ufs, ufs->sqdao[TEST_QID] + 0x4);
+     utrd_addr = ufs->sqlba[TEST_QID] + sqtp;
+-    qtest_memwrite(ufs->dev.bus->qts, utrd_addr, utrd, sizeof(*utrd));
++    qtest_memwrite(ufs->qts, utrd_addr, utrd, sizeof(*utrd));
+     sqtp = (sqtp + sizeof(UfsSqEntry)) % (QUEUE_SIZE * sizeof(UfsSqEntry));
+     ufs_wreg(ufs, ufs->sqdao[TEST_QID] + 0x4, sqtp);
+ }
+@@ -247,7 +256,7 @@
+     UtpUpiuReq req_upiu = { 0 };
+     req_upiu.header.trans_type = UFS_UPIU_TRANSACTION_NOP_OUT;
+     req_upiu.header.task_tag = cmd_desc_slot;
+-    qtest_memwrite(ufs->dev.bus->qts, req_upiu_addr, &req_upiu,
++    qtest_memwrite(ufs->qts, req_upiu_addr, &req_upiu,
+                    sizeof(req_upiu));
+ 
+     /* Build up utp transfer request descriptor */
+@@ -272,7 +281,7 @@
+     while (cqhp != cqtp && ix < n_cqe) {
+         /* read completion entry */
+         cqe_addr = ufs->cqlba[TEST_QID] + cqhp;
+-        qtest_memread(ufs->dev.bus->qts, cqe_addr, &cqe[ix], sizeof(cqe[ix]));
++        qtest_memread(ufs->qts, cqe_addr, &cqe[ix], sizeof(cqe[ix]));
+ 
+         /* advance completion queue head pointer */
+         cqhp = (cqhp + sizeof(UfsCqEntry)) % (QUEUE_SIZE * sizeof(UfsCqEntry));
+@@ -310,7 +319,7 @@
+     req_upiu.qr.selector = selector;
+     req_upiu.qr.value = cpu_to_be32(attr_value);
+     req_upiu.qr.length = UFS_QUERY_DESC_MAX_SIZE;
+-    qtest_memwrite(ufs->dev.bus->qts, req_upiu_addr, &req_upiu,
++    qtest_memwrite(ufs->qts, req_upiu_addr, &req_upiu,
+                    sizeof(req_upiu));
+ 
+     /* Build up utp transfer request descriptor */
+@@ -320,7 +329,7 @@
+     /* Send Transfer Request */
+     enum UtpOcsCodes ret = ufs_send_transfer_request_sync(ufs, 0, &utrd);
+ 
+-    qtest_memread(ufs->dev.bus->qts, rsp_upiu_addr, rsp_out, sizeof(*rsp_out));
++    qtest_memread(ufs->qts, rsp_upiu_addr, rsp_out, sizeof(*rsp_out));
+     release_cmd_desc_slot(ufs, cmd_desc_slot);
+     return ret;
+ }
+@@ -363,10 +372,10 @@
+     }
+     prd_table_length = DIV_ROUND_UP(data_len, PRD_ENTRY_DATA_SIZE);
+ 
+-    qtest_memset(ufs->dev.bus->qts, ufs->data_buffer_addr, 0,
++    qtest_memset(ufs->qts, ufs->data_buffer_addr, 0,
+                  MAX_PRD_ENTRY_COUNT * PRD_ENTRY_DATA_SIZE);
+     if (data_in_len) {
+-        qtest_memwrite(ufs->dev.bus->qts, ufs->data_buffer_addr, data_in,
++        qtest_memwrite(ufs->qts, ufs->data_buffer_addr, data_in,
+                        data_in_len);
+     }
+ 
+@@ -380,7 +389,7 @@
+                 data_len - (PRD_ENTRY_DATA_SIZE * (prd_table_length - 1)) - 1);
+         }
+     }
+-    qtest_memwrite(ufs->dev.bus->qts, prdt_addr, entries,
++    qtest_memwrite(ufs->qts, prdt_addr, entries,
+                    prd_table_length * sizeof(UfshcdSgEntry));
+ 
+     uint64_t rsp_upiu_addr = req_upiu_addr + UTP_RESPONSE_UPIU_OFFSET;
+@@ -393,7 +402,7 @@
+     req_upiu.header.task_tag = cmd_desc_slot;
+     req_upiu.sc.exp_data_transfer_len = cpu_to_be32(data_len);
+     memcpy(req_upiu.sc.cdb, cdb, UFS_CDB_SIZE);
+-    qtest_memwrite(ufs->dev.bus->qts, req_upiu_addr, &req_upiu,
++    qtest_memwrite(ufs->qts, req_upiu_addr, &req_upiu,
+                    sizeof(req_upiu));
+ 
+     /* Build up utp transfer request descriptor */
+@@ -403,9 +412,9 @@
+     /* Send Transfer Request */
+     enum UtpOcsCodes ret = ufs_send_transfer_request_sync(ufs, lun, &utrd);
+ 
+-    qtest_memread(ufs->dev.bus->qts, rsp_upiu_addr, rsp_out, sizeof(*rsp_out));
++    qtest_memread(ufs->qts, rsp_upiu_addr, rsp_out, sizeof(*rsp_out));
+     if (data_out_len) {
+-        qtest_memread(ufs->dev.bus->qts, ufs->data_buffer_addr, data_out,
++        qtest_memread(ufs->qts, ufs->data_buffer_addr, data_out,
+                       data_out_len);
+     }
+     release_cmd_desc_slot(ufs, cmd_desc_slot);
+@@ -425,8 +434,10 @@
+     enum UtpOcsCodes ocs;
+     UtpUpiuRsp rsp_upiu;
+ 
+-    ufs->bar = qpci_iomap(&ufs->dev, 0, NULL);
+-    qpci_device_enable(&ufs->dev);
++    if (!ufs->mmio_base) {
++        ufs->bar = qpci_iomap(&ufs->dev, 0, NULL);
++        qpci_device_enable(&ufs->dev);
++    }
+ 
+     /* Start host controller initialization */
+     hce = FIELD_DP32(hce, HCE, HCE, 1);
+@@ -435,7 +446,7 @@
+     /* Wait for device to reset */
+     end_time = g_get_monotonic_time() + TIMEOUT_SECONDS * G_TIME_SPAN_SECOND;
+     do {
+-        qtest_clock_step(ufs->dev.bus->qts, 100);
++        qtest_clock_step(ufs->qts, 100);
+         hce = FIELD_EX32(ufs_rreg(ufs, A_HCE), HCE, HCE);
+     } while (hce == 0 && g_get_monotonic_time() < end_time);
+     g_assert_cmpuint(hce, ==, 1);
+@@ -561,7 +572,7 @@
+     /* Wait for device to reset */
+     end_time = g_get_monotonic_time() + TIMEOUT_SECONDS * G_TIME_SPAN_SECOND;
+     do {
+-        qtest_clock_step(ufs->dev.bus->qts, 100);
++        qtest_clock_step(ufs->qts, 100);
+         ocs =
+             ufs_send_query(ufs, UFS_UPIU_QUERY_FUNC_STANDARD_READ_REQUEST,
+                            UFS_UPIU_QUERY_OPCODE_READ_FLAG,
+@@ -592,7 +603,9 @@
+         guest_free(alloc, ufs->data_buffer_addr);
+     }
+ 
+-    qpci_iounmap(&ufs->dev, ufs->bar);
++    if (!ufs->mmio_base) {
++        qpci_iounmap(&ufs->dev, ufs->bar);
++    }
+ }
+ 
+ static void *ufs_get_driver(void *obj, const char *interface)
+@@ -613,6 +626,7 @@
+     QPCIBus *bus = pci_bus;
+ 
+     qpci_device_init(&ufs->dev, bus, addr);
++    ufs->qts = bus->qts;
+     ufs->obj.get_driver = ufs_get_driver;
+ 
+     return &ufs->obj;
+@@ -789,7 +803,7 @@
+ 
+             ucdba = le64_to_cpu(cqe[i].utp_addr) & MAKE_64BIT_MASK(7, 57);
+             rsp_upiu_addr = ucdba + UTP_RESPONSE_UPIU_OFFSET;
+-            qtest_memread(ufs->dev.bus->qts, rsp_upiu_addr, &rsp_upiu,
++            qtest_memread(ufs->qts, rsp_upiu_addr, &rsp_upiu,
+                           sizeof(rsp_upiu));
+ 
+             tag = rsp_upiu.header.task_tag;
+@@ -1238,14 +1252,15 @@
+                                           sizeof(expected), &rsp),
+                      ==, UFS_OCS_SUCCESS);
+     g_assert_cmpuint(rsp.header.scsi_status, ==, UFS_COMMAND_RESULT_SUCCESS);
+-    g_assert_cmpint(fseeko(disk, offset, SEEK_SET), ==, 0);
+-    g_assert_cmpuint(fread(expected, 1, sizeof(expected), disk), ==, sizeof(expected));
+-    g_assert_cmpmem(buf, sizeof(expected), expected, sizeof(expected));
+-}
+-
+-static void ufstest_cubs_super(void *obj, void *data, QGuestAllocator *alloc)
+-{
+-    QUfs *ufs = obj;
++    if (disk) {
++        g_assert_cmpint(fseeko(disk, offset, SEEK_SET), ==, 0);
++        g_assert_cmpuint(fread(expected, 1, sizeof(expected), disk), ==, sizeof(expected));
++        g_assert_cmpmem(buf, sizeof(expected), expected, sizeof(expected));
++    }
++}
++
++static void ufs_cubs_check_super(QUfs *ufs, FILE *disk, QGuestAllocator *alloc)
++{
+     const uint64_t super_bytes = UINT64_C(10) << 30;
+     const unsigned meta_start = 3 * 4096;
+     uint8_t read_buf[4096];
+@@ -1257,9 +1272,6 @@
+     UtpUpiuRsp rsp;
+     uint32_t extent_offset, extent_count, i;
+     uint64_t extent_starts[12];
+-    FILE *disk = fopen(g_getenv("CUBS_TEST_SUPER"), "rb");
+-
+-    g_assert_nonnull(disk);
+     ufs_init(ufs, alloc);
+     g_assert_cmpuint(ufs_send_scsi_command(ufs, 1, sense_cdb, NULL, 0, read_buf,
+                                           sizeof(read_buf), &rsp), ==, UFS_OCS_SUCCESS);
+@@ -1295,8 +1307,71 @@
+     g_assert_cmpuint(rsp.header.scsi_status, ==, CHECK_CONDITION);
+     g_test_message("10 GiB read-only UFS LUN, liblp geometry, and %u EROFS extents",
+                    extent_count);
++}
++
++static void ufstest_cubs_super(void *obj, void *data, QGuestAllocator *alloc)
++{
++    FILE *disk = fopen(g_getenv("CUBS_TEST_SUPER"), "rb");
++
++    g_assert_nonnull(disk);
++    ufs_cubs_check_super(obj, disk, alloc);
+     fclose(disk);
+-    ufs_exit(ufs, alloc);
++    ufs_exit(obj, alloc);
++}
++
++static void ufstest_cubs_mmio_super(void)
++{
++    const char *socket = g_getenv("CUBS_TEST_SUPER_SOCKET");
++    g_autofree char *dtb = g_shell_quote(g_getenv("CUBS_TEST_DTB"));
++    g_autofree char *backend = NULL;
++    FILE *disk = NULL;
++    QGuestAllocator alloc;
++    QUfs ufs = { .mmio_base = 0x3c2d0000 };
++    const uint64_t sgia = 0x3c272040;
++    const uint64_t gic_pending = 0x09228200 + 4 * ((32 + 378) / 32);
++    const uint32_t irq_mask = 1U << 26;
++
++    if (socket) {
++        g_autofree char *path = g_shell_quote(socket);
++
++        backend = g_strdup_printf("-blockdev nbd,node-name=drv1,read-only=on,"
++                                  "server.type=unix,server.path=%s", path);
++    } else {
++        const char *image = g_getenv("CUBS_TEST_SUPER");
++        g_autofree char *path = g_shell_quote(image);
++
++        backend = g_strdup_printf("-drive if=none,format=raw,id=drv1,"
++                                  "readonly=on,file=%s", path);
++        disk = fopen(image, "rb");
++        g_assert_nonnull(disk);
++    }
++    ufs.qts = qtest_initf("-M cubs-gic-lab,sgia=on,ufs-hci-lab=on "
++                          "-nodefaults -m 3072M -smp 7 -dtb %s %s "
++                          "-device ufs-lu,bus=cubs-ufs,drive=drv1,lun=1",
++                          dtb, backend);
++    alloc_init(&alloc, ALLOC_NO_FLAGS, 0x44000000, 0x45000000, 4096);
++
++    ufs_cubs_check_super(&ufs, disk, &alloc);
++
++    /* The original DT puts HCI on SGIA bit 26 and level GIC SPI 378. */
++    qtest_writel(ufs.qts, sgia + 8, irq_mask);
++    qtest_writel(ufs.qts, sgia + 12, irq_mask);
++    ufs_wreg(&ufs, A_IS, ufs_rreg(&ufs, A_IS));
++    g_assert_cmphex(qtest_readl(ufs.qts, gic_pending) & irq_mask, ==, 0);
++    ufs_wreg(&ufs, A_IE, FIELD_DP32(0, IE, UCCE, 1));
++    ufs_wreg(&ufs, A_UICCMD, UFS_UIC_CMD_DME_LINK_STARTUP);
++    g_assert_cmphex(qtest_readl(ufs.qts, sgia) & irq_mask, ==, irq_mask);
++    g_assert_cmphex(qtest_readl(ufs.qts, gic_pending) & irq_mask, ==, irq_mask);
++    ufs_wreg(&ufs, A_IS, FIELD_DP32(0, IS, UCCS, 1));
++    g_assert_cmphex(qtest_readl(ufs.qts, gic_pending) & irq_mask, ==, 0);
++    g_test_message("CUBS HCI MMIO and DMA passed, with completion via SGIA to SPI 378");
++
++    if (disk) {
++        fclose(disk);
++    }
++    ufs_exit(&ufs, &alloc);
++    alloc_destroy(&alloc);
++    qtest_quit(ufs.qts);
+ }
+ 
+ static void ufs_register_nodes(void)
+@@ -1329,6 +1404,10 @@
+      * TODO: Enable ufs io tests for ppc64
+      */
+     arch = qtest_get_arch();
++    if (!strcmp(arch, "aarch64") && g_getenv("CUBS_TEST_DTB") &&
++        (g_getenv("CUBS_TEST_SUPER_SOCKET") || g_getenv("CUBS_TEST_SUPER"))) {
++        g_test_add_func("/cubs/ufs-hci/readonly-super", ufstest_cubs_mmio_super);
++    }
+     if (!strcmp(arch, "ppc64")) {
+         g_test_message("Skipping ufs io tests for ppc64");
+         return;

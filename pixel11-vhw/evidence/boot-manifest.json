@@ -1,0 +1,95 @@
+{
+  "provenance": "official HTTPS byte ranges and ZIP member CRC32",
+  "members": [
+    {
+      "member": "android-info.txt",
+      "bytes": 184,
+      "sha256": "6bfeaead061d5ed53277816327fb2205798325d0777a09dffda2ea217312e5dc"
+    },
+    {
+      "member": "fastboot-info.txt",
+      "bytes": 407,
+      "sha256": "86fa21f578613be6f9b4ed003c3ca3215cf675e7eeac994dd1c9399e43c4c843"
+    },
+    {
+      "member": "boot.img",
+      "bytes": 67108864,
+      "sha256": "bd22039f1b13f992c9cadb5caf8b7ba640703d97c006da0559cf7445e8abcb47"
+    },
+    {
+      "member": "init_boot.img",
+      "bytes": 8388608,
+      "sha256": "1b6d82fb9b858d44e84a472042ec648c62f758fa2247f8cf46ba22d930d83c21"
+    },
+    {
+      "member": "vendor_boot.img",
+      "bytes": 67108864,
+      "sha256": "017deae8b7b2d222fcf13d048100a0637bce459b2447ee2967754b1bb9aec45e"
+    },
+    {
+      "member": "vendor_kernel_boot.img",
+      "bytes": 67108864,
+      "sha256": "ddbca48d15bd67e4462513441bc19e3c34c3c2b62c342c2cf1fe8ad752a44814"
+    },
+    {
+      "member": "dtbo.img",
+      "bytes": 16777216,
+      "sha256": "aab7d0804dc98be6ec3047f9c0af3e59b8f28c3d73b89aff79db6eb1490f1146"
+    },
+    {
+      "member": "kernel_16k",
+      "bytes": 19684917,
+      "sha256": "8767b2b200f5b0eeef139706c33824a96fe66e2565b000d32ea4881195db822c"
+    },
+    {
+      "member": "ramdisk_16k.img",
+      "bytes": 14992611,
+      "sha256": "f3dd6f1e58016b162f8ee8fdacd37f0764d7468fa6f02090a780a488a9637334"
+    },
+    {
+      "member": "super_empty.img",
+      "bytes": 5184,
+      "sha256": "4bdbe286e5a814fd753aaac219479927b6c58caab347010dba2ff3b8b1d71c3b"
+    },
+    {
+      "member": "system_dlkm.img",
+      "bytes": 13201408,
+      "sha256": "e7989e135a8295ce7d0170117c1acac5af6fef9b98a96ed0a6bc4d56b7100d7f"
+    },
+    {
+      "member": "vendor_dlkm.img",
+      "bytes": 49819648,
+      "sha256": "477c4e7f43a8eca75951087b4db03258a9a8798c96d4bccdd319e7f7feb762aa"
+    },
+    {
+      "member": "vbmeta.img",
+      "bytes": 20480,
+      "sha256": "8badc93153299d5c89d2fa9dbd9699ef9eefc41b42a144f295d1acdeb970cced"
+    },
+    {
+      "member": "vbmeta_system.img",
+      "bytes": 8192,
+      "sha256": "537fbdf214460cd135cfd38b9371a59b98e1206ec7a338b4f832d70976a16e5c"
+    },
+    {
+      "member": "vbmeta_vendor.img",
+      "bytes": 8192,
+      "sha256": "28bfbd453a77aa239a2d764ada584b91b0c5df045a387fe17bf4c82e289cb543"
+    },
+    {
+      "member": "pvmfw.img",
+      "bytes": 1048576,
+      "sha256": "4a1acd431eb039fe1a23dbc2c8d1c23f8637ab6faa9888b2ccecae36b12440ab"
+    },
+    {
+      "member": "cubs-cp4a.261205.008.b2/radio-cubs-a900a-qpr_261007-261007-m-16537144.img",
+      "bytes": 194130060,
+      "sha256": "c67592108d774af87d8d8bd130032e9df9aa446f5d8570a4d5d51c2b6a67c9f7"
+    },
+    {
+      "member": "cubs-cp4a.261205.008.b2/bootloader-cubs-spacecraft-17.4-16778810.img",
+      "bytes": 24380628,
+      "sha256": "1b6bb4befa672b4032022a6b8599f833ffcdd9dede3f5328780dd5ee8a53002d"
+    }
+  ]
+}

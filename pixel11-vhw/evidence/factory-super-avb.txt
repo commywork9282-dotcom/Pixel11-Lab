@@ -1,0 +1,27 @@
+vbmeta.img: MLDSA65 signature verified against embedded root key
+boot.img: MLDSA65 signature verified against parent descriptor key
+boot: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/boot.img for image of 20459520 bytes
+init_boot.img: MLDSA65 signature verified against parent descriptor key
+init_boot: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/init_boot.img for image of 2977792 bytes
+vbmeta_system.img: MLDSA65 signature verified against parent descriptor key
+pvmfw: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/pvmfw.img for image of 720896 bytes
+product_a: first and last verity data pages match signed root
+system_a: first and last verity data pages match signed root
+system_dlkm: Successfully verified sha256 hashtree of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/system_dlkm.img for image of 12869632 bytes
+system_dlkm_a: first and last verity data pages match signed root
+system_ext_a: first and last verity data pages match signed root
+vbmeta_vendor.img: MLDSA65 signature verified against parent descriptor key
+vendor_a: first and last verity data pages match signed root
+abl: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/secure-stock/abl.img for image of 3506176 bytes
+bl31: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/secure-stock/bl31.img for image of 196608 bytes
+dtbo: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/dtbo.img for image of 11422139 bytes
+gsa_bl1: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/secure-stock/gsa_bl1.img for image of 49152 bytes
+gsa_fw: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/secure-stock/gsa_fw.img for image of 2453504 bytes
+tzsw: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/secure-stock/tzsw.img for image of 8163328 bytes
+vendor_boot: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/vendor_boot.img for image of 40460288 bytes
+vendor_kernel_boot: Successfully verified sha256 hash of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/vendor_kernel_boot.img for image of 6602752 bytes
+vendor_dlkm: Successfully verified sha256 hashtree of /dev/shm/codex-cubs-vhw.SCNoZr8E/stock/vendor_dlkm.img for image of 48799744 bytes
+vendor_dlkm_a: first and last verity data pages match signed root
+Verified 5 signed metadata blobs.
+Partitions omitted from full image verification: cap, cpm, dbc, dbl, dram_init_0, dram_init_1, dram_init_10, dram_init_11, dram_init_2, dram_init_3, dram_init_4, dram_init_5, dram_init_6, dram_init_7, dram_init_8, dram_init_9, dram_phy, gc, gdmc, product, system, system_ext, vendor
+Root signer identity requires an independently trusted public key or transparency proof.

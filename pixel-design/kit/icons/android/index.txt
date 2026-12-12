@@ -1,0 +1,57 @@
+Drawn by Android in the dark theme at 192 px on the longer side; vectors also as SVG, with theme colours as currentColor.
+
+ic_qs_airplane: VectorDrawable, 17.9×17.9 dp, drawn dark: ic_qs_airplane.png
+  vector 18×18 dp; SVG: ic_qs_airplane.svg
+ic_qs_auto_rotate: VectorDrawable, 24×24 dp, drawn dark: ic_qs_auto_rotate.png
+  vector 24×24 dp; SVG: ic_qs_auto_rotate.svg
+ic_qs_battery_saver: VectorDrawable, 24×24 dp, drawn dark: ic_qs_battery_saver.png
+  vector 24×24 dp; SVG: ic_qs_battery_saver.svg
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_qs_bluetooth: VectorDrawable, 24×24 dp, drawn dark: ic_qs_bluetooth.png
+  vector 24×24 dp; SVG: ic_qs_bluetooth.svg
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_qs_dnd: VectorDrawable, 17.1×17.1 dp, drawn dark: ic_qs_dnd.png
+  vector 17×17 dp; SVG: ic_qs_dnd.svg
+ic_qs_flashlight: VectorDrawable, 24×24 dp, drawn dark: ic_qs_flashlight.png
+  vector 24×24 dp; SVG: ic_qs_flashlight.svg
+ic_qs_night_display_on: VectorDrawable, 24×24 dp, drawn dark: ic_qs_night_display_on.png
+  vector 24×24 dp; SVG: ic_qs_night_display_on.svg
+ic_qs_one_handed_mode: VectorDrawable, 17.9×17.9 dp, drawn dark: ic_qs_one_handed_mode.png
+  vector 18×18 dp; SVG: ic_qs_one_handed_mode.svg
+ic_qs_ui_mode_night: VectorDrawable, 24×24 dp, drawn dark: ic_qs_ui_mode_night.png
+  vector 24×24 dp; SVG: ic_qs_ui_mode_night.svg
+ic_signal_cellular_0_4_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_0_4_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_0_4_bar.svg
+ic_signal_cellular_0_5_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_0_5_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_0_5_bar.svg
+ic_signal_cellular_1_4_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_1_4_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_1_4_bar.svg
+ic_signal_cellular_1_5_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_1_5_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_1_5_bar.svg
+ic_signal_cellular_2_4_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_2_4_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_2_4_bar.svg
+ic_signal_cellular_2_5_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_2_5_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_2_5_bar.svg
+ic_signal_cellular_3_4_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_3_4_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_3_4_bar.svg
+ic_signal_cellular_3_5_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_3_5_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_3_5_bar.svg
+ic_signal_cellular_4_4_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_4_4_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_4_4_bar.svg
+ic_signal_cellular_4_5_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_4_5_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_4_5_bar.svg
+ic_signal_cellular_5_5_bar: VectorDrawable, 24×24 dp, drawn dark: ic_signal_cellular_5_5_bar.png
+  vector 24×24 dp; SVG: ic_signal_cellular_5_5_bar.svg
+ic_signal_cellular_alt_24px: VectorDrawable, 20.2×21 dp, drawn dark: ic_signal_cellular_alt_24px.png
+  vector 20×21 dp; SVG: ic_signal_cellular_alt_24px.svg
+ic_wifi_signal_0: VectorDrawable, 24×24 dp, drawn dark: ic_wifi_signal_0.png
+  vector 24×24 dp; SVG: ic_wifi_signal_0.svg
+ic_wifi_signal_1: VectorDrawable, 24×24 dp, drawn dark: ic_wifi_signal_1.png
+  vector 24×24 dp; SVG: ic_wifi_signal_1.svg
+ic_wifi_signal_2: VectorDrawable, 24×24 dp, drawn dark: ic_wifi_signal_2.png
+  vector 24×24 dp; SVG: ic_wifi_signal_2.svg
+ic_wifi_signal_3: VectorDrawable, 24×24 dp, drawn dark: ic_wifi_signal_3.png
+  vector 24×24 dp; SVG: ic_wifi_signal_3.svg
+ic_wifi_signal_4: VectorDrawable, 24×24 dp, drawn dark: ic_wifi_signal_4.png
+  vector 24×24 dp; SVG: ic_wifi_signal_4.svg

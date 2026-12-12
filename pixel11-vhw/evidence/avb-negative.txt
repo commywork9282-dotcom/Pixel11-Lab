@@ -1,0 +1,5 @@
+Altered copy root signature
+ValueError: no valid signature in vbmeta.img
+Altered copy bl31 payload
+sha256 digest of /dev/shm/codex-cubs-vhw.SCNoZr8E/avb-negative/partition/bl31.img does not match digest in descriptor
+ValueError: AVB data verification failed for bl31.img

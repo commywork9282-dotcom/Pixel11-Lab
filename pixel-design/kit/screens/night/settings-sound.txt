@@ -1,0 +1,66 @@
+settings-sound, dark theme. Reached by: open settings:sound
+On screen: com.android.settings/com.android.settings.Settings$SoundSettingsActivity. Sizes in dp.
+
+[Settings$SoundSettingsActivity]  commonest colour #2A2C34 surfaceBright, 70% of the screen
+  FrameLayout#content  @0,0 411.4×923.4  pad 0,65.9,0,24
+    AppBarLayout#app_bar  @0,-57.1 411.4×179  elevation 4
+      Toolbar#action_bar  @8,65.9 403.4×56  pad 8,0,0,0  margin 8,0,0,0
+        ImageButton  (Navigate up)  @16,65.9 56×56  ink #A9AAB5 onSurfaceVariant  clickable
+    DrawableStateLinearLayout  @0,136 411.4×72.4  fill #2A2C34 surfaceBright drawn @16,136 379.4×72.4 radius 20.6/20.6/4.2/4.2  pad 32,0,32,0  clickable
+      RelativeLayout  @32,136 347.4×72.4  pad 0,16,16,16
+        TextView#title  "Audio will play on"  @32,152 132.2×21.3  text 16sp #E4E5F0 onSurface
+        TextView#summary  "This phone"  @32,173.3 73.1×19  text 14sp #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,210.3 411.4×101.3  fill #2A2C34 surfaceBright drawn @16,210.3 379.4×101.3 radius 4.2  pad 32,0,32,0
+      RelativeLayout  @32,210.3 299.4×101.3  pad 0,16,0,16
+        TextView#title  "Media volume"  @32,226.3 107.4×21.3  text 16sp #E4E5F0 onSurface
+        Slider#slider  @32,247.6 299.4×48  clickable
+      LinearLayout#icon_frame  @331.4,246.9 48×48  margin 0,9.9,0,0
+        ImageView#icon  @343.2,258.7 24×24  ink #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,313.5 411.4×101.3  fill #2A2C34 surfaceBright drawn @16,313.5 379.4×101.3 radius 4.2  pad 32,0,32,0
+      RelativeLayout  @32,313.5 299.4×101.3  pad 0,16,0,16
+        TextView#title  "Call volume"  @32,329.5 88.4×21.3  text 16sp #E4E5F0 onSurface
+        Slider#slider  @32,350.9 299.4×48  clickable
+      LinearLayout#icon_frame  @331.4,350.1 48×48  margin 0,9.9,0,0
+        ImageView#icon  @343.2,361.9 24×24  ink #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,416.8 411.4×101.3  fill #2A2C34 surfaceBright drawn @16,416.8 379.4×101.3 radius 4.2  pad 32,0,32,0
+      RelativeLayout  @32,416.8 299.4×101.3  pad 0,16,0,16
+        TextView#title  "Ring volume"  @32,432.8 93.3×21.3  text 16sp #E4E5F0 onSurface
+        Slider#slider  @32,454.1 299.4×48  clickable
+      LinearLayout#icon_frame  @331.4,453.3 48×48  margin 0,9.9,0,0
+        ImageView#icon  @343.2,465.1 24×24  ink #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,520 411.4×101.3  fill #2A2C34 surfaceBright drawn @16,520 379.4×101.3 radius 4.2  pad 32,0,32,0
+      RelativeLayout  @32,520 299.4×101.3  pad 0,16,0,16
+        TextView#title  "Notification volume"  @32,536 149.7×21.3  text 16sp #E4E5F0 onSurface
+        Slider#slider  @32,557.3 299.4×48  clickable
+      LinearLayout#icon_frame  @331.4,556.6 48×48  margin 0,9.9,0,0
+        ImageView#icon  @343.2,568.4 24×24  ink #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,623.2 411.4×101.3  fill #2A2C34 surfaceBright drawn @16,623.2 379.4×101.3 radius 4.2  pad 32,0,32,0
+      RelativeLayout  @32,623.2 299.4×101.3  pad 0,16,0,16
+        TextView#title  "Alarm volume"  @32,639.2 105.1×21.3  text 16sp #E4E5F0 onSurface
+        Slider#slider  @32,660.6 299.4×48  clickable
+      LinearLayout#icon_frame  @331.4,659.8 48×48  margin 0,9.9,0,0
+        ImageView#icon  @343.2,671.6 24×24  ink #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,726.5 411.4×101.3  fill #2A2C34 surfaceBright drawn @16,726.5 379.4×101.3 radius 4.2/4.2/20.6/20.6  pad 32,0,32,0
+      RelativeLayout  @32,726.5 299.4×101.3  pad 0,16,0,16
+        TextView#title  "Assistant volume"  @32,742.5 129.9×21.3  text 16sp #E4E5F0 onSurface
+        Slider#slider  @32,763.8 299.4×48  clickable
+      LinearLayout#icon_frame  @331.4,763 48×48  margin 0,9.9,0,0
+        ImageView#icon  @343.2,774.9 24×24  ink #A9AAB5 onSurfaceVariant
+    LinearLayout  @0,843.8 411.4×53  pad 16,16,16,0
+      RelativeLayout  @16,859.8 379.4×37  pad 8,8,0,8
+        TextView#title  "Sound & vibration patterns"  @24,867.8 371.4×21  text 14sp #BAC5EE primary
+    DrawableStateLinearLayout  @0,898.7 411.4×72.4  pad 32,0,32,0  clickable
+      RelativeLayout  @32,898.7 347.4×72.4  pad 0,16,16,16
+        TextView#title  @32,914.7 68.6×21.3  text 16sp #E4E5F0 onSurface
+
+[StatusBar]
+  compose:ImageView  (Pixel Setup notification: )  @58.7,1.1 22.1×64.8  ink #FFFFFF
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+      compose:TextView  "5:51"  @30.9,24.8 25.9×17.9  ink #FFFFFF
+      compose:ImageView#statusIcons  (Ethernet disconnected.)  @323,27 20.2×13  ink #FFFFFF
+      compose:View#battery  @349.3,25.9 31.2×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+      compose:View  (Battery charging, 100 percent.)  @349.3,25.9 25.9×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+
+[Taskbar]
+  1  @0,899.4 411.4×24  fill #2A2C34 surfaceBright drawn @17.5,899.4 376.4×24 radius ?/?/0/0

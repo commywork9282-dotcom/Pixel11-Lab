@@ -1,0 +1,21 @@
+vendor.img /firmware/aoc.bin read from Google HTTPS ranges using stock EROFS offsets.
+Length 29119296 bytes. SHA-256 6397be5135c3ed98f8034a6ef1ce701349ad3a6b23083947365f9880e259f71c
+Full vendor AVB hashtree not checked in this run.
+ELF32 EM_XTENSA shared object header at 0x189f500, 5 program headers
+ELF32 EM_XTENSA shared object header at 0x197a500, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x199d540, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x19a87c0, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x19cc100, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x19ceac0, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1a07fc0, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1a3bc40, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1a56700, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1a6b3c0, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1a82a80, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1ae6c00, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1b24840, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1b44c80, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1b73340, 4 program headers
+ELF32 EM_XTENSA shared object header at 0x1b7b140, 4 program headers
+16 embedded Xtensa objects passed structural bounds checks.
+The outer AoC entry address, remote scheduler and AONSS hardware revision remain undetermined.

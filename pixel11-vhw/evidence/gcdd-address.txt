@@ -1,0 +1,1 @@
+google_cdd_init_utils store: VA 0xffffffc08001d004, QEMU monitor GPA 0xeb8c004

@@ -1,0 +1,545 @@
+QEMU 10.2.1 backport of the transport-independent UFS core and SysBus frontend.
+Original author: Jeuk Kim. Adapted to the 10.2.1 include paths and core lifecycle.
+Upstream commits: 42feb94b790523f83c1d39141c59face0e327211
+                  6ed05d5e65208a5ee23a02667d5df0dc6491c156
+
+--- a/hw/ufs/Kconfig
++++ b/hw/ufs/Kconfig
+@@ -1,4 +1,13 @@
++config UFS
++    bool
++    select SCSI
++
+ config UFS_PCI
+     bool
+     default y if PCI_DEVICES
+     depends on PCI
++    select UFS
++
++config UFS_SYSBUS
++    bool
++    select UFS
+--- a/hw/ufs/lu.c
++++ b/hw/ufs/lu.c
+@@ -379,7 +379,7 @@
+ {
+     UfsLu *lu = DO_UPCAST(UfsLu, qdev, dev);
+     BusState *s = qdev_get_parent_bus(dev);
+-    UfsHc *u = UFS(s->parent);
++    UfsHc *u = UFS_BUS(s)->hc;
+     BlockBackend *blk = lu->conf.blk;
+ 
+     if (!ufs_lu_check_constraints(lu, errp)) {
+--- a/hw/ufs/meson.build
++++ b/hw/ufs/meson.build
+@@ -1 +1,3 @@
+-system_ss.add(when: 'CONFIG_UFS_PCI', if_true: files('ufs.c', 'lu.c'))
++system_ss.add(when: 'CONFIG_UFS', if_true: files('ufs.c', 'lu.c'))
++system_ss.add(when: 'CONFIG_UFS_PCI', if_true: files('ufs-pci.c'))
++system_ss.add(when: 'CONFIG_UFS_SYSBUS', if_true: files('ufs-sysbus.c'))
+--- a/hw/ufs/trace-events
++++ b/hw/ufs/trace-events
+@@ -1,6 +1,6 @@
+ # ufs.c
+-ufs_irq_raise(void) "INTx"
+-ufs_irq_lower(void) "INTx"
++ufs_irq_raise(void) "IRQ"
++ufs_irq_lower(void) "IRQ"
+ ufs_mmio_read(uint64_t addr, uint64_t data, unsigned size) "addr 0x%"PRIx64" data 0x%"PRIx64" size %d"
+ ufs_mmio_write(uint64_t addr, uint64_t data, unsigned size) "addr 0x%"PRIx64" data 0x%"PRIx64" size %d"
+ ufs_process_db(uint32_t slot) "UTRLDBR slot %"PRIu32""
+--- /dev/null
++++ b/hw/ufs/ufs-pci.c
+@@ -0,0 +1,108 @@
++/*
++ * QEMU Universal Flash Storage (UFS) PCI Controller
++ *
++ * Copyright (c) 2023 Samsung Electronics Co., Ltd. All rights reserved.
++ *
++ * Written by Jeuk Kim <jeuk20.kim@samsung.com>
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++/**
++ * Usage
++ * -----
++ *
++ * Add options:
++ *      -drive file=<file>,if=none,id=<drive_id>
++ *      -device ufs,serial=<serial>,id=<bus_name>, \
++ *              nutrs=<N[optional]>,nutmrs=<N[optional]>
++ *      -device ufs-lu,drive=<drive_id>,bus=<bus_name>
++ */
++
++#include "qemu/osdep.h"
++#include "hw/irq.h"
++#include "hw/qdev-properties.h"
++#include "hw/pci/pci.h"
++#include "hw/pci/pci_device.h"
++#include "migration/vmstate.h"
++#include "ufs.h"
++
++#define TYPE_UFS_PCI "ufs"
++OBJECT_DECLARE_SIMPLE_TYPE(UfsPciState, UFS_PCI)
++
++struct UfsPciState {
++    PCIDevice parent_obj;
++    UfsHc ufs;
++};
++
++static void ufs_pci_realize(PCIDevice *pci_dev, Error **errp)
++{
++    UfsPciState *s = UFS_PCI(pci_dev);
++    UfsHc *u = &s->ufs;
++    uint8_t *pci_conf = pci_dev->config;
++
++    pci_conf[PCI_INTERRUPT_PIN] = 1;
++    pci_config_set_prog_interface(pci_conf, 0x1);
++    u->irq = pci_allocate_irq(pci_dev);
++    if (!ufs_realize(u, DEVICE(pci_dev), pci_get_address_space(pci_dev),
++                     errp)) {
++        qemu_free_irq(u->irq);
++        u->irq = NULL;
++        return;
++    }
++
++    pci_register_bar(pci_dev, 0, PCI_BASE_ADDRESS_SPACE_MEMORY, &u->iomem);
++}
++
++static void ufs_pci_exit(PCIDevice *pci_dev)
++{
++    UfsPciState *s = UFS_PCI(pci_dev);
++
++    ufs_unrealize(&s->ufs);
++    qemu_free_irq(s->ufs.irq);
++}
++
++static const Property ufs_pci_props[] = {
++    DEFINE_PROP_STRING("serial", UfsPciState, ufs.params.serial),
++    DEFINE_PROP_UINT8("nutrs", UfsPciState, ufs.params.nutrs, 32),
++    DEFINE_PROP_UINT8("nutmrs", UfsPciState, ufs.params.nutmrs, 8),
++    DEFINE_PROP_BOOL("mcq", UfsPciState, ufs.params.mcq, false),
++    DEFINE_PROP_UINT8("mcq-maxq", UfsPciState, ufs.params.mcq_maxq, 2),
++};
++
++static const VMStateDescription ufs_pci_vmstate = {
++    .name = "ufs",
++    .unmigratable = 1,
++};
++
++static void ufs_pci_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++    PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
++
++    pc->realize = ufs_pci_realize;
++    pc->exit = ufs_pci_exit;
++    pc->vendor_id = PCI_VENDOR_ID_REDHAT;
++    pc->device_id = PCI_DEVICE_ID_REDHAT_UFS;
++    pc->class_id = PCI_CLASS_STORAGE_UFS;
++
++    set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
++    dc->desc = "Universal Flash Storage";
++    device_class_set_props(dc, ufs_pci_props);
++    dc->vmsd = &ufs_pci_vmstate;
++}
++
++static const TypeInfo ufs_pci_info = {
++    .name = TYPE_UFS_PCI,
++    .parent = TYPE_PCI_DEVICE,
++    .class_init = ufs_pci_class_init,
++    .instance_size = sizeof(UfsPciState),
++    .interfaces = (const InterfaceInfo[]){ { INTERFACE_PCIE_DEVICE }, {} },
++};
++
++static void ufs_pci_register_types(void)
++{
++    type_register_static(&ufs_pci_info);
++}
++
++type_init(ufs_pci_register_types)
+--- /dev/null
++++ b/hw/ufs/ufs-sysbus.c
+@@ -0,0 +1,76 @@
++/*
++ * QEMU Universal Flash Storage (UFS) sysbus controller
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "qemu/osdep.h"
++#include "hw/qdev-properties.h"
++#include "ufs-sysbus.h"
++#include "migration/vmstate.h"
++#include "system/address-spaces.h"
++
++static void ufs_sysbus_realize(DeviceState *dev, Error **errp)
++{
++    SysbusUfsState *s = SYSBUS_UFS(dev);
++
++    if (!ufs_realize(&s->ufs, dev, &address_space_memory, errp)) {
++        return;
++    }
++
++    sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->ufs.iomem);
++}
++
++static void ufs_sysbus_unrealize(DeviceState *dev)
++{
++    SysbusUfsState *s = SYSBUS_UFS(dev);
++
++    ufs_unrealize(&s->ufs);
++}
++
++static void ufs_sysbus_init(Object *obj)
++{
++    SysbusUfsState *s = SYSBUS_UFS(obj);
++
++    sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->ufs.irq);
++}
++
++static const Property ufs_sysbus_props[] = {
++    DEFINE_PROP_STRING("serial", SysbusUfsState, ufs.params.serial),
++    DEFINE_PROP_UINT8("nutrs", SysbusUfsState, ufs.params.nutrs, 32),
++    DEFINE_PROP_UINT8("nutmrs", SysbusUfsState, ufs.params.nutmrs, 8),
++    DEFINE_PROP_BOOL("mcq", SysbusUfsState, ufs.params.mcq, false),
++    DEFINE_PROP_UINT8("mcq-maxq", SysbusUfsState, ufs.params.mcq_maxq, 2),
++};
++
++static const VMStateDescription ufs_sysbus_vmstate = {
++    .name = TYPE_SYSBUS_UFS,
++    .unmigratable = 1,
++};
++
++static void ufs_sysbus_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->realize = ufs_sysbus_realize;
++    dc->unrealize = ufs_sysbus_unrealize;
++    dc->vmsd = &ufs_sysbus_vmstate;
++    dc->desc = "Universal Flash Storage";
++    device_class_set_props(dc, ufs_sysbus_props);
++    set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
++}
++
++static const TypeInfo ufs_sysbus_info = {
++    .name = TYPE_SYSBUS_UFS,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(SysbusUfsState),
++    .instance_init = ufs_sysbus_init,
++    .class_init = ufs_sysbus_class_init,
++};
++
++static void ufs_sysbus_register_types(void)
++{
++    type_register_static(&ufs_sysbus_info);
++}
++
++type_init(ufs_sysbus_register_types)
+--- /dev/null
++++ b/hw/ufs/ufs-sysbus.h
+@@ -0,0 +1,22 @@
++/*
++ * QEMU Universal Flash Storage (UFS) sysbus controller
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef HW_UFS_UFS_SYSBUS_H
++#define HW_UFS_UFS_SYSBUS_H
++
++#include "hw/sysbus.h"
++#include "ufs.h"
++
++#define TYPE_SYSBUS_UFS "sysbus-ufs"
++OBJECT_DECLARE_SIMPLE_TYPE(SysbusUfsState, SYSBUS_UFS)
++
++struct SysbusUfsState {
++    SysBusDevice parent_obj;
++
++    UfsHc ufs;
++};
++
++#endif /* HW_UFS_UFS_SYSBUS_H */
+--- a/hw/ufs/ufs.c
++++ b/hw/ufs/ufs.c
+@@ -11,19 +11,10 @@
+ /**
+  * Reference Specs: https://www.jedec.org/, 4.0
+  *
+- * Usage
+- * -----
+- *
+- * Add options:
+- *      -drive file=<file>,if=none,id=<drive_id>
+- *      -device ufs,serial=<serial>,id=<bus_name>, \
+- *              nutrs=<N[optional]>,nutmrs=<N[optional]>
+- *      -device ufs-lu,drive=<drive_id>,bus=<bus_name>
+  */
+ 
+ #include "qemu/osdep.h"
+ #include "qapi/error.h"
+-#include "migration/vmstate.h"
+ #include "scsi/constants.h"
+ #include "hw/irq.h"
+ #include "trace.h"
+@@ -99,7 +90,7 @@
+         return MEMTX_DECODE_ERROR;
+     }
+ 
+-    return pci_dma_read(PCI_DEVICE(u), addr, buf, size);
++    return dma_memory_read(u->dma_as, addr, buf, size, MEMTXATTRS_UNSPECIFIED);
+ }
+ 
+ static MemTxResult ufs_addr_write(UfsHc *u, hwaddr addr, const void *buf,
+@@ -114,7 +105,7 @@
+         return MEMTX_DECODE_ERROR;
+     }
+ 
+-    return pci_dma_write(PCI_DEVICE(u), addr, buf, size);
++    return dma_memory_write(u->dma_as, addr, buf, size, MEMTXATTRS_UNSPECIFIED);
+ }
+ 
+ static inline hwaddr ufs_get_utrd_addr(UfsHc *u, uint32_t slot)
+@@ -219,7 +210,7 @@
+     }
+ 
+     req->sg = g_malloc0(sizeof(QEMUSGList));
+-    pci_dma_sglist_init(req->sg, PCI_DEVICE(u), prdt_len);
++    qemu_sglist_init(req->sg, u->dev, prdt_len, u->dma_as);
+     req->data_len = 0;
+ 
+     for (uint16_t i = 0; i < prdt_len; ++i) {
+@@ -314,14 +305,12 @@
+ 
+ static void ufs_irq_check(UfsHc *u)
+ {
+-    PCIDevice *pci = PCI_DEVICE(u);
+-
+     if ((u->reg.is & UFS_INTR_MASK) & u->reg.ie) {
+         trace_ufs_irq_raise();
+-        pci_irq_assert(pci);
++        qemu_irq_raise(u->irq);
+     } else {
+         trace_ufs_irq_lower();
+-        pci_irq_deassert(pci);
++        qemu_irq_lower(u->irq);
+     }
+ }
+ 
+@@ -530,7 +519,7 @@
+     sq->size = ((FIELD_EX32(attr, SQATTR, SIZE) + 1) << 2) / sizeof(UfsSqEntry);
+ 
+     sq->bh = qemu_bh_new_guarded(ufs_mcq_process_sq, sq,
+-                                 &DEVICE(u)->mem_reentrancy_guard);
++                                 &u->dev->mem_reentrancy_guard);
+     sq->req = g_new0(UfsRequest, sq->size);
+     QTAILQ_INIT(&sq->req_list);
+     for (int i = 0; i < sq->size; i++) {
+@@ -589,7 +578,7 @@
+     cq->size = ((FIELD_EX32(attr, CQATTR, SIZE) + 1) << 2) / sizeof(UfsCqEntry);
+ 
+     cq->bh = qemu_bh_new_guarded(ufs_mcq_process_cq, cq,
+-                                 &DEVICE(u)->mem_reentrancy_guard);
++                                 &u->dev->mem_reentrancy_guard);
+     QTAILQ_INIT(&cq->req_list);
+ 
+     u->cq[qid] = cq;
+@@ -1674,19 +1663,6 @@
+     return true;
+ }
+ 
+-static void ufs_init_pci(UfsHc *u, PCIDevice *pci_dev)
+-{
+-    uint8_t *pci_conf = pci_dev->config;
+-
+-    pci_conf[PCI_INTERRUPT_PIN] = 1;
+-    pci_config_set_prog_interface(pci_conf, 0x1);
+-
+-    memory_region_init_io(&u->iomem, OBJECT(u), &ufs_mmio_ops, u, "ufs",
+-                          u->reg_size);
+-    pci_register_bar(pci_dev, 0, PCI_BASE_ADDRESS_SPACE_MEMORY, &u->iomem);
+-    u->irq = pci_allocate_irq(pci_dev);
+-}
+-
+ static void ufs_init_state(UfsHc *u)
+ {
+     u->req_list = g_new0(UfsRequest, u->params.nutrs);
+@@ -1698,10 +1674,10 @@
+         u->req_list[i].state = UFS_REQUEST_IDLE;
+     }
+ 
+-    u->doorbell_bh = qemu_bh_new_guarded(ufs_process_req, u,
+-                                         &DEVICE(u)->mem_reentrancy_guard);
+-    u->complete_bh = qemu_bh_new_guarded(ufs_sendback_req, u,
+-                                         &DEVICE(u)->mem_reentrancy_guard);
++    u->doorbell_bh =
++        qemu_bh_new_guarded(ufs_process_req, u, &u->dev->mem_reentrancy_guard);
++    u->complete_bh =
++        qemu_bh_new_guarded(ufs_sendback_req, u, &u->dev->mem_reentrancy_guard);
+ 
+     if (u->params.mcq) {
+         memset(u->sq, 0, sizeof(u->sq));
+@@ -1812,33 +1788,32 @@
+     u->temperature = UFS_TEMPERATURE;
+ }
+ 
+-static void ufs_realize(PCIDevice *pci_dev, Error **errp)
+-{
+-    UfsHc *u = UFS(pci_dev);
++bool ufs_realize(UfsHc *u, DeviceState *dev, AddressSpace *dma_as, Error **errp)
++{
++    u->dev = dev;
++    u->dma_as = dma_as;
+ 
+     if (!ufs_check_constraints(u, errp)) {
+-        return;
+-    }
+-
+-    qbus_init(&u->bus, sizeof(UfsBus), TYPE_UFS_BUS, &pci_dev->qdev,
+-              u->parent_obj.qdev.id);
++        return false;
++    }
++
++    qbus_init(&u->bus, sizeof(UfsBus), TYPE_UFS_BUS, dev, dev->id);
++    u->bus.hc = u;
+ 
+     ufs_init_state(u);
+     ufs_init_hc(u);
+-    ufs_init_pci(u, pci_dev);
++    memory_region_init_io(&u->iomem, OBJECT(dev), &ufs_mmio_ops, u, "ufs",
++                          u->reg_size);
+ 
+     ufs_init_wlu(&u->report_wlu, UFS_UPIU_REPORT_LUNS_WLUN);
+     ufs_init_wlu(&u->dev_wlu, UFS_UPIU_UFS_DEVICE_WLUN);
+     ufs_init_wlu(&u->boot_wlu, UFS_UPIU_BOOT_WLUN);
+     ufs_init_wlu(&u->rpmb_wlu, UFS_UPIU_RPMB_WLUN);
+-}
+-
+-static void ufs_exit(PCIDevice *pci_dev)
+-{
+-    UfsHc *u = UFS(pci_dev);
+-
+-    qemu_free_irq(u->irq);
+-
++    return true;
++}
++
++void ufs_unrealize(UfsHc *u)
++{
+     qemu_bh_delete(u->doorbell_bh);
+     qemu_bh_delete(u->complete_bh);
+ 
+@@ -1857,36 +1832,6 @@
+             ufs_mcq_delete_cq(u, i);
+         }
+     }
+-}
+-
+-static const Property ufs_props[] = {
+-    DEFINE_PROP_STRING("serial", UfsHc, params.serial),
+-    DEFINE_PROP_UINT8("nutrs", UfsHc, params.nutrs, 32),
+-    DEFINE_PROP_UINT8("nutmrs", UfsHc, params.nutmrs, 8),
+-    DEFINE_PROP_BOOL("mcq", UfsHc, params.mcq, false),
+-    DEFINE_PROP_UINT8("mcq-maxq", UfsHc, params.mcq_maxq, 2),
+-};
+-
+-static const VMStateDescription ufs_vmstate = {
+-    .name = "ufs",
+-    .unmigratable = 1,
+-};
+-
+-static void ufs_class_init(ObjectClass *oc, const void *data)
+-{
+-    DeviceClass *dc = DEVICE_CLASS(oc);
+-    PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
+-
+-    pc->realize = ufs_realize;
+-    pc->exit = ufs_exit;
+-    pc->vendor_id = PCI_VENDOR_ID_REDHAT;
+-    pc->device_id = PCI_DEVICE_ID_REDHAT_UFS;
+-    pc->class_id = PCI_CLASS_STORAGE_UFS;
+-
+-    set_bit(DEVICE_CATEGORY_STORAGE, dc->categories);
+-    dc->desc = "Universal Flash Storage";
+-    device_class_set_props(dc, ufs_props);
+-    dc->vmsd = &ufs_vmstate;
+ }
+ 
+ static bool ufs_bus_check_address(BusState *qbus, DeviceState *qdev,
+@@ -1914,14 +1859,6 @@
+     bc->get_dev_path = ufs_bus_get_dev_path;
+     bc->check_address = ufs_bus_check_address;
+ }
+-
+-static const TypeInfo ufs_info = {
+-    .name = TYPE_UFS,
+-    .parent = TYPE_PCI_DEVICE,
+-    .class_init = ufs_class_init,
+-    .instance_size = sizeof(UfsHc),
+-    .interfaces = (const InterfaceInfo[]){ { INTERFACE_PCIE_DEVICE }, {} },
+-};
+ 
+ static const TypeInfo ufs_bus_info = {
+     .name = TYPE_UFS_BUS,
+@@ -1933,7 +1870,6 @@
+ 
+ static void ufs_register_types(void)
+ {
+-    type_register_static(&ufs_info);
+     type_register_static(&ufs_bus_info);
+ }
+ 
+--- a/hw/ufs/ufs.h
++++ b/hw/ufs/ufs.h
+@@ -11,9 +11,11 @@
+ #ifndef HW_UFS_UFS_H
+ #define HW_UFS_UFS_H
+ 
+-#include "hw/pci/pci_device.h"
++#include "hw/qdev-core.h"
+ #include "hw/scsi/scsi.h"
+ #include "block/ufs.h"
++#include "scsi/constants.h"
++#include "system/dma.h"
+ 
+ #define UFS_MAX_LUS 32
+ #define UFS_MAX_MCQ_QNUM 32
+@@ -27,6 +29,7 @@
+ 
+ typedef struct UfsBus {
+     BusState parent_bus;
++    struct UfsHc *hc;
+ } UfsBus;
+ 
+ #define TYPE_UFS_BUS "ufs-bus"
+@@ -119,7 +122,8 @@
+ } UfsCq;
+ 
+ typedef struct UfsHc {
+-    PCIDevice parent_obj;
++    DeviceState *dev;
++    AddressSpace *dma_as;
+     UfsBus bus;
+     MemoryRegion iomem;
+     UfsReg reg;
+@@ -209,9 +213,6 @@
+     return tail == ufs_mcq_cq_head(u, qid);
+ }
+ 
+-#define TYPE_UFS "ufs"
+-#define UFS(obj) OBJECT_CHECK(UfsHc, (obj), TYPE_UFS)
+-
+ #define TYPE_UFS_LU "ufs-lu"
+ #define UFSLU(obj) OBJECT_CHECK(UfsLu, (obj), TYPE_UFS_LU)
+ 
+@@ -242,4 +243,7 @@
+ void ufs_build_query_response(UfsRequest *req);
+ void ufs_complete_req(UfsRequest *req, UfsReqResult req_result);
+ void ufs_init_wlu(UfsLu *wlu, uint8_t wlun);
++bool ufs_realize(UfsHc *u, DeviceState *dev, AddressSpace *dma_as,
++                 Error **errp);
++void ufs_unrealize(UfsHc *u);
+ #endif /* HW_UFS_UFS_H */

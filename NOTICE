@@ -1,0 +1,14 @@
+Pixel 11 Lab
+
+The QEMU patches retain the copyright and licence notices from the
+upstream code. QEMU source is available at https://download.qemu.org/.
+
+The guest setup uses open graphics drivers and test services from Android
+Cuttlefish. The documentation in pixel11-vhw/lean-boot records the build
+versions and the guest substitutions. The prebuilt host libraries in the
+checkpoints come from rutabaga and gfxstream.
+
+The Pixel firmware, interface screenshots and original design assets
+belong to their respective rights holders. The reference kit records
+measurements and captures from the guest. The factory images are fetched
+from Google when preparing the guest.

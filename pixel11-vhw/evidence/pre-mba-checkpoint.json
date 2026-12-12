@@ -1,0 +1,16 @@
+{
+  "qemu_version": "10.2.1",
+  "patches": [
+    "qemu-10.2.1-cubs-gic-lab.patch",
+    "qemu-10.2.1-cubs-mpidr.patch",
+    "qemu-10.2.1-cubs-sgia.patch"
+  ],
+  "qemu_source_sha256": "a3717477d8e2c84d630bfffbc20f6cd3293eb45aa1e6dac6d0cc27689991c9e1",
+  "built_binary_sha256": "a50e0751e7eb59a8a283796a6ec5eaa3eb532ad5ad2ed50b29cc58819dd7ea3e",
+  "dvt_diagnostic_sha256": "8eba813363e60a440354d4daae644ab61cd696e5d05f13b9db7d1f77e7c6b4ec",
+  "mp_diagnostic_sha256": "d32e17b8cdfb8b191abae66614035137ee48f7a8621557f8e60b36ad57f31b8b",
+  "stock_cpio_sha256": "ebfb2cc9d7f9c185748c78a46d63c1bbc95ea02950a2d5b00ead35c9eb0f6457",
+  "kernel_sha256": "5233770fb27c5096117ee0ccd676e79f77a030030bf30eb2a936ea9d6f2f92f2",
+  "boot_options": "cubs-gic-lab,gic-version=3,secure=on,virtualization=on,sgia=on; max TCG; seven CPUs; 3072 MiB",
+  "expected_blocker": "Original GIA modules load; goog_mba_ctrl_probe reads physical 0x0b9d0004."
+}

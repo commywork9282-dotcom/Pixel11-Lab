@@ -1,0 +1,23 @@
+DVT, SC, major 1
+SC: four clients initialized using the global capacity table
+Matched 28 initialization transactions in the synthetic major 1 profile.
+DVT, SC, major 2
+SC: four clients initialized using the global capacity table
+Matched 28 initialization transactions in the synthetic major 2 profile.
+DVT, SC, major 3
+SC: four clients initialized using the client capacity register
+Matched 28 initialization transactions in the synthetic major 3 profile.
+DVT, SC and ADSP
+SC: four clients initialized using the client capacity register
+ADSP: four clients initialized using the client capacity register
+Matched 56 initialization transactions in the synthetic major 3 profile.
+dvt, SC, ADSP and AMBSS
+SC: four clients initialized using the client capacity register
+ADSP: four clients initialized using the client capacity register
+AMBSS: four clients initialized using the client capacity register
+Matched 84 initialization transactions in the synthetic major 3 profile.
+mp, SC, ADSP and AMBSS
+SC: four clients initialized using the client capacity register
+ADSP: four clients initialized using the client capacity register
+AMBSS: four clients initialized using the client capacity register
+Matched 84 initialization transactions in the synthetic major 3 profile.

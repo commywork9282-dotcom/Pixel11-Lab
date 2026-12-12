@@ -1,0 +1,13 @@
+switch, from: open settings:display
+tap switchWidget: 717 ms at normal speed, looks finished by 645 ms (filmed 5 times slower, 55 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  358,276 12x24
+    77 ms  328,271 52x32
+   160 ms  328,271 52x34
+   236 ms  323,267 56x41
+   344 ms  -
+   485 ms  -
+   561 ms  -
+   645 ms  -
+   717 ms  -
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

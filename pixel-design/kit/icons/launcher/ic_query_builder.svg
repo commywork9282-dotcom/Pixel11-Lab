@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <g transform="translate(10 10) rotate(-45) translate(-10 -10)">
+    <path d="M9.125,16.667V6.646L4.562,11.208L3.333,10L10,3.333L16.667,10L15.438,11.229L10.875,6.667V16.667Z" fill="#E4E5F0"/>
+  </g>
+</svg>

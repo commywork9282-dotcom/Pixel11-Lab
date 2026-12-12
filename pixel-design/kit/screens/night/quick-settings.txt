@@ -1,0 +1,47 @@
+quick-settings, dark theme. Reached by: open home; open quick_settings
+On screen: NotificationShade. Sizes in dp.
+
+[StatusBar]
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+
+[NotificationShade]  commonest colour #0F1420 , 39% of the screen
+  NotificationStackScrollLayout#notification_stack_scroller  @0,0 411.4×891.4  margin 0,0,0,32
+  compose:TextView  "5:44"  @0,0 115×117.7  ink #FFFFFF  clickable
+  compose:TextView#expanded_shade_header_day_date  "Mon, Nov 16"  @16,99 81.1×17.9  ink #FFFFFF
+  compose:ImageView#statusIcons  (Ethernet disconnected.)  @337.9,101.7 20.2×13  ink #FFFFFF
+  compose:View#battery_meter_composable_view  @364.2,100.6 31.2×14.9  fill #18CC47 drawn @365.3,101.7 19.8×12.6 radius 0
+  compose:View  (Battery charging, 100 percent.)  @364.2,100.6 25.9×14.9  fill #18CC47 drawn @365.3,101.7 19.8×12.6 radius 0
+  compose:SeekBar#brightness_slider  "Display brightness"  @16,150.1 379.4×52.2  ink #141720
+  compose:Button#tile_expandable  @16,232.4 185.9×72  fill #191D29 drawn @16.4,232.4 165.3×72 radius 35.4/8.2/?/35.4  clickable
+  compose:View#qs_tile_toggle_target  (Wi-Fi, null)  @24,240.4 56×56  fill #373B49 radius 26.7  clickable  off
+  compose:TextView  "Wi-Fi"  @86.1,259.4 107.8×17.9  ink #E4E5F0 onSurface
+  compose:View#tile_expandable  @209.9,232.4 185.5×72  clickable  off
+  compose:TextView  "Mobile data"  @280,252.2 107.4×17.9  ink #494D57
+  compose:View#tile_expandable  @16,312.4 185.9×72  fill #11131B radius 32.8/0/0/0  clickable  off
+  compose:TextView  "Quick Share"  @86.1,339.4 107.8×17.9  ink #E4E5F0 onSurface
+  compose:Button#tile_expandable  @209.9,312.4 185.5×72  clickable
+  compose:View#qs_tile_toggle_target  (Modes. )  @217.9,320.4 56×56  fill #2F323D radius 26.7  clickable  off
+  compose:View#qs_tile_icon  @232,334.5 28.2×28.2  fill #E4E5F0 onSurface drawn @234.7,337.1 22.9×22.9 radius 10.7
+  compose:TextView  "Modes"  @280,339.4 107.4×17.9  ink #E4E5F0 onSurface
+  compose:Button#tile_expandable  @16,392.4 185.9×72  clickable
+  compose:TextView  "Wallet"  @86.1,412.2 103.6×17.9  ink #494D57
+  compose:View#tile_expandable  (Airplane mode)  @209.9,392.4 88.8×72  clickable  off
+  compose:View#tile_expandable  (Flashlight)  @306.7,392.4 88.8×72  clickable  off
+  compose:View#tile_expandable  (Battery Saver)  @16,472.4 89.1×72  clickable  off
+  compose:View#qs_tile_icon  @44.6,492.6 32×32  fill #494D57 drawn @45,497.9 31.2×21.3 radius 2.9/?/?/2.9
+  compose:Button#tile_expandable  (Alarm, No alarm set)  @113.1,472.4 88.8×72  clickable
+  compose:Button#tile_expandable  (Device controls)  @209.9,472.4 88.8×72  clickable
+  compose:Button#tile_expandable  (Cast)  @306.7,472.4 88.8×72  clickable
+  compose:TextView  "17 (CP4A.261205.008.B2)"  @16,544.4 137.9×48  ink #E4E5F0 onSurface
+  compose:View  @181.7,544.4 48×48  clickable
+  compose:View#qs_edit_mode_button  @347.8,544.8 48×48  clickable
+  compose:View  (Edit order of Quick Settings.)  @359.6,556.6 24×24
+  compose:View#qs_footer_actions  @0,839.2 411.4×60.2  fill #11131B drawn @0,851.8 411.4×47.6 radius 0
+  compose:View  @11.8,847.6 291.8×48  fill #11131B drawn @11.8,851.8 287.6×43.8 radius 0/19.8/0/0
+  compose:View  @16,848 283.4×48  fill #11131B drawn @16,851.8 283.4×44.2 radius 0/19.8/0/0  clickable
+  compose:TextView  "1 app is active"  @68.6,862.9 182.5×17.9  ink #E4E5F0 onSurface
+  compose:View#settings_button_container  @304,847.6 48×48  fill #11131B drawn @307.8,851.8 44.2×43.8 radius 19.4/?/0/0  clickable
+  compose:View  (Open settings.)  @317.7,861.3 20.2×20.2
+  compose:View#pm_lite  @352,847.6 48×48  fill #BAC5EE primary drawn @356.2,851.8 39.2×39.2 radius 19  clickable
+  compose:View  (Power menu)  @365.7,861.3 20.2×20.2

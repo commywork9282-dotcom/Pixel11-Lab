@@ -1,0 +1,40 @@
+notifications, dark theme. Reached by: open home; open notifications
+On screen: NotificationShade. Sizes in dp.
+
+[StatusBar]
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+
+[NotificationShade]  commonest colour #192238 , 55% of the screen
+  NotificationStackScrollLayout#notification_stack_scroller  @0,0 411.4×891.4  margin 0,0,0,32
+    ExpandableNotificationRow#expandableNotificationRow  @16,249.9 379.4×100.2  fill #AEB5CC radius 28.2  clickable
+      NotificationRowIconView#icon  @32,265.9 40×40  fill #131316 radius 18.3  pad 8,8,8,8  margin 16,16,16,16
+      NotificationTopLineView#notification_top_line  @16,265.9 321.5×16.4  pad 72,0,0,0  margin 0,16,0,16
+        ObservableTextView#app_name_text  "Pixel Setup"  @88,265.9 65.1×16.4  text 12sp #131316  margin 0,0,1.9,0
+      FrameLayout#alternate_expand_target  @16,249.9 72×72  clickable
+      NotificationExpandButton#expand_button  (Collapse)  @337.5,249.9 57.9×50.3  pad 16,16,16,16  clickable
+        NotificationOptimizedLinearLayout#expand_button_pill  @353.5,265.9 25.9×18.3  fill #C2C8E0 radius 9.1  pad 5,1.1,5,1.1
+          ImageView#expand_button_icon  @358.5,267 16×16  ink #131316
+      RemeasuringLinearLayout#notification_main_column  @16,288 379.4×46.1  pad 72,0,16,0  margin 0,38.1,0,0
+        TextView#title  "Finish setting up your device"  @88,288 291.4×19  text 14sp #131316
+        PrecomputedImageFloatingTextView#big_text  "Copy data from another device"  @88,315 291.4×19  text 14sp #131316  margin 0,8,0,0
+      FrameLayout#actions_container  @16,334.1 379.4×9.9  margin 0,0,0,6.1
+    AlphaOptimizedFrameLayout#content  @16,352 379.4×60.2  pad 0,12.2,0,0
+      FooterViewButton#history_button  (Notification history)  @16,364.2 59.8×48  fill #161A26 drawn @16.4,368 59×40.4 radius 19.8  pad 19.8,3.8,19.8,3.8  clickable
+      FooterViewButton#settings_button  (Notification settings)  @335.6,364.2 59.8×48  fill #161A26 drawn @336,368 59×40.4 radius 19.8  pad 19.8,3.8,19.8,3.8  clickable
+  compose:TextView  "5:44"  @16,9.5 48×48  ink #FFFFFF  clickable
+  compose:TextView  "Mon, Nov 16"  @76.6,24 81.1×17.9  ink #FFFFFF
+  compose:ImageView#statusIcons  (Ethernet disconnected.)  @328.4,26.7 20.2×13  ink #FFFFFF
+  compose:View#battery_meter_composable_view  @354.7,25.5 31.2×14.9  fill #18CC47 drawn @355.8,26.7 19.8×12.6 radius 0
+  compose:View  (Battery charging, 100 percent.)  @354.7,25.5 25.9×14.9  fill #18CC47 drawn @355.8,26.7 19.8×12.6 radius 0
+  compose:Button#tile_expandable  @16,65.9 185.9×72  fill #20232B radius 35.4  clickable
+  compose:View#qs_tile_toggle_target  (Wi-Fi, null)  @24,73.9 56×56  fill #3C3F4A radius 26.7  clickable  off
+  compose:TextView  "Wi-Fi"  @86.1,93 107.8×17.9  ink #E4E5F0 onSurface
+  compose:View#tile_expandable  @209.9,65.9 185.5×72  fill #292F39 drawn @210.3,65.9 171.4×66.3 radius ?/15.2/?/26.3  clickable  off
+  compose:TextView  "Mobile data"  @280,85.7 107.4×17.9  ink #595E68
+  compose:View#tile_expandable  @16,145.9 185.9×72  fill #1F222A radius 35.4/35/35/35  clickable  off
+  compose:TextView  "Quick Share"  @86.1,173 107.8×17.9  ink #E4E5F0 onSurface
+  compose:Button#tile_expandable  @209.9,145.9 185.5×72  clickable
+  compose:View#qs_tile_toggle_target  (Modes. )  @217.9,153.9 56×56  fill #363B48 radius 26.7  clickable  off
+  compose:View#qs_tile_icon  @232,168 28.2×28.2  fill #E4E5F0 onSurface drawn @234.7,170.7 22.9×22.9 radius 10.7
+  compose:TextView  "Modes"  @280,173 107.4×17.9  ink #E4E5F0 onSurface

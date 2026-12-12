@@ -1,0 +1,22 @@
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -1866,6 +1866,11 @@
+ {
+     uint8_t clustersz;
+ 
++    if (VIRT_MACHINE_GET_CLASS(vms)->cubs_gic_lab) {
++        /* The CUBS DVT FDT lists CPU IDs 0x000 through 0x600. */
++        return arm_build_mp_affinity(idx, 1);
++    }
++
+     /*
+      * Adjust MPIDR to make TCG consistent (with 64-bit KVM hosts)
+      * and to improve SGI efficiency.
+@@ -3566,6 +3571,7 @@
+     virt_machine_10_2_options(mc);
+     mc->desc = "Experimental Pixel 11 cubs GIC address lab (virt-based)";
+     mc->default_cpu_type = ARM_CPU_TYPE_NAME("max");
++    mc->max_cpus = 7;
+     VIRT_MACHINE_CLASS(oc)->cubs_gic_lab = true;
+ }
+ 

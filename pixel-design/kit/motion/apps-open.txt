@@ -1,0 +1,14 @@
+apps-open, from: open home
+swipe 205,724 205,190 500: 406 ms at normal speed, looks finished by 379 ms (filmed 5 times slower, 50 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  293,693 2x2
+    45 ms  0,44 411x876
+    93 ms  0,0 411x923
+   135 ms  0,0 411x923
+   177 ms  0,268 411x655
+   225 ms  0,158 411x756
+   272 ms  0,102 411x821
+   315 ms  0,76 411x847
+   362 ms  0,67 411x856
+   406 ms  3,67 408x856
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

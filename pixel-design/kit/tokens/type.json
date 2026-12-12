@@ -1,0 +1,377 @@
+{
+ "displayLarge": {
+  "size": 57.0,
+  "lineHeight": 64.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-display-large",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 57.0
+  }
+ },
+ "displayLargeEmphasized": {
+  "size": 57.0,
+  "lineHeight": 64.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-display-large-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 57.0
+  }
+ },
+ "displayMedium": {
+  "size": 45.0,
+  "lineHeight": 52.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-display-medium",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 45.0
+  }
+ },
+ "displayMediumEmphasized": {
+  "size": 45.0,
+  "lineHeight": 52.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-display-medium-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 45.0
+  }
+ },
+ "displaySmall": {
+  "size": 36.0,
+  "lineHeight": 44.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-display-small",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 36.0
+  }
+ },
+ "displaySmallEmphasized": {
+  "size": 36.0,
+  "lineHeight": 44.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-display-small-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 36.0
+  }
+ },
+ "headlineLarge": {
+  "size": 32.0,
+  "lineHeight": 40.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-headline-large",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 32.0
+  }
+ },
+ "headlineLargeEmphasized": {
+  "size": 32.0,
+  "lineHeight": 40.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-headline-large-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 32.0
+  }
+ },
+ "headlineMedium": {
+  "size": 28.0,
+  "lineHeight": 36.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-headline-medium",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 28.0
+  }
+ },
+ "headlineMediumEmphasized": {
+  "size": 28.0,
+  "lineHeight": 36.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-headline-medium-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 28.0
+  }
+ },
+ "headlineSmall": {
+  "size": 24.0,
+  "lineHeight": 32.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-headline-small",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 24.0
+  }
+ },
+ "headlineSmallEmphasized": {
+  "size": 24.0,
+  "lineHeight": 32.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-headline-small-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 24.0
+  }
+ },
+ "titleLarge": {
+  "size": 22.0,
+  "lineHeight": 28.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-title-large",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 22.0
+  }
+ },
+ "titleLargeEmphasized": {
+  "size": 22.0,
+  "lineHeight": 28.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-title-large-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 22.0
+  }
+ },
+ "titleMedium": {
+  "size": 16.0,
+  "lineHeight": 24.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-title-medium",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 16.0
+  }
+ },
+ "titleMediumEmphasized": {
+  "size": 16.0,
+  "lineHeight": 24.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-title-medium-emphasized",
+  "axes": {
+   "wght": 600.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 16.0
+  }
+ },
+ "titleSmall": {
+  "size": 14.0,
+  "lineHeight": 20.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-title-small",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 14.0
+  }
+ },
+ "titleSmallEmphasized": {
+  "size": 14.0,
+  "lineHeight": 20.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-title-small-emphasized",
+  "axes": {
+   "wght": 600.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 14.0
+  }
+ },
+ "bodyLarge": {
+  "size": 16.0,
+  "lineHeight": 24.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-body-large",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 16.0
+  }
+ },
+ "bodyLargeEmphasized": {
+  "size": 16.0,
+  "lineHeight": 24.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-body-large-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 16.0
+  }
+ },
+ "bodyMedium": {
+  "size": 14.0,
+  "lineHeight": 20.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-body-medium",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 14.0
+  }
+ },
+ "bodyMediumEmphasized": {
+  "size": 14.0,
+  "lineHeight": 20.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-body-medium-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 14.0
+  }
+ },
+ "bodySmall": {
+  "size": 12.0,
+  "lineHeight": 16.0,
+  "letterSpacingEm": 0.00833333,
+  "family": "variable-body-small",
+  "axes": {
+   "wght": 400.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 12.0
+  }
+ },
+ "bodySmallEmphasized": {
+  "size": 12.0,
+  "lineHeight": 16.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-body-small-emphasized",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 12.0
+  }
+ },
+ "labelLarge": {
+  "size": 14.0,
+  "lineHeight": 20.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-label-large",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 14.0
+  }
+ },
+ "labelLargeEmphasized": {
+  "size": 14.0,
+  "lineHeight": 20.0,
+  "letterSpacingEm": 0.0,
+  "family": "variable-label-large-emphasized",
+  "axes": {
+   "wght": 600.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 14.0
+  }
+ },
+ "labelMedium": {
+  "size": 12.0,
+  "lineHeight": 16.0,
+  "letterSpacingEm": 0.00833333,
+  "family": "variable-label-medium",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 12.0
+  }
+ },
+ "labelMediumEmphasized": {
+  "size": 12.0,
+  "lineHeight": 16.0,
+  "letterSpacingEm": 0.00833333,
+  "family": "variable-label-medium-emphasized",
+  "axes": {
+   "wght": 600.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 12.0
+  }
+ },
+ "labelSmall": {
+  "size": 11.0,
+  "lineHeight": 16.0,
+  "letterSpacingEm": 0.00909091,
+  "family": "variable-label-small",
+  "axes": {
+   "wght": 500.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "opsz": 11.0
+  }
+ },
+ "labelSmallEmphasized": {
+  "size": 11.0,
+  "lineHeight": 16.0,
+  "letterSpacingEm": 0.00909091,
+  "family": "variable-label-small-emphasized",
+  "axes": {
+   "wght": 600.0,
+   "wdth": 100.0,
+   "GRAD": 0.0,
+   "ROND": 100.0,
+   "opsz": 11.0
+  }
+ }
+}

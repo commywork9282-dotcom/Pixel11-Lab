@@ -1,0 +1,40 @@
+settings-bluetooth, light theme. Reached by: open settings:bluetooth
+On screen: com.android.settings/com.android.settings.Settings$ConnectedDeviceDashboardActivity. Sizes in dp.
+
+[Settings$ConnectedDeviceDashboardActivity]  commonest colour #EEEDF6 surfaceContainer, 75% of the screen
+  FrameLayout#content  @0,0 411.4×923.4  pad 0,65.9,0,24
+    AppBarLayout#app_bar  @0,-57.1 411.4×179  elevation 4
+      Toolbar#action_bar  @8,65.9 403.4×56  pad 8,0,0,0  margin 8,0,0,0
+        ImageButton  (Navigate up)  @16,65.9 56×56  ink #5D5F68 onSurfaceVariant  clickable
+    DrawableStateLinearLayout  @0,152 411.4×72.4  fill #FAF8FE surface drawn @16,152 379.4×72.4 radius 20.6  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,168 40×40  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,168 40×40  ink #5D5F68 onSurfaceVariant
+      RelativeLayout  @84.2,152 295.2×72.4  pad 0,16,16,16
+        TextView#title  "Pair new device"  @84.2,168 120×21.3  text 16sp #30323B onSurface
+        TextView#summary  "Bluetooth will turn on to pair"  @84.2,189.3 190.1×19  text 14sp #5D5F68 onSurfaceVariant
+    LinearLayout  @0,226.3 411.4×53  pad 16,16,16,0
+      RelativeLayout  @16,242.3 379.4×37  pad 8,8,0,8
+        TextView#title  "Saved devices"  @24,250.3 371.4×21  text 14sp #4E5E8B primary
+    DrawableStateLinearLayout  @0,281.1 411.4×72.4  fill #FAF8FE surface drawn @16,281.1 379.4×72.4 radius 20.6  pad 32,0,32,0  clickable
+      LinearLayout#icon_frame  @32,297.1 40×40  margin 0,0,12.2,0
+        PreferenceImageView#icon  @32,297.1 40×40  ink #5D5F68 onSurfaceVariant
+      RelativeLayout  @84.2,281.1 295.2×72.4  pad 0,16,16,16
+        TextView#title  "See all"  @84.2,297.1 48.8×21.3  text 16sp #30323B onSurface
+        TextView#summary  "Bluetooth will turn on"  @84.2,318.5 142.9×19  text 14sp #5D5F68 onSurfaceVariant
+    DrawableStateLinearLayout  @0,369.5 411.4×72.4  fill #FAF8FE surface drawn @16,369.5 379.4×72.4 radius 20.6  pad 32,0,32,0  clickable
+      RelativeLayout  @32,369.5 347.4×72.4  pad 0,16,16,16
+        TextView#title  "Connection preferences"  @32,385.5 185.1×21.3  text 16sp #30323B onSurface
+        TextView#summary  "Bluetooth, Android Auto"  @32,406.9 163×19  text 14sp #5D5F68 onSurfaceVariant
+    LinearLayout  @0,457.9 411.4×72  pad 24,0,24,0
+      LinearLayout#icon_frame  @24,457.9 56×40  pad 0,16,12.2,0
+        ImageView#icon  @24,473.9 24×24  ink #5D5F68 onSurfaceVariant
+      TextView#title  "Turn on Bluetooth to connect to other devices."  @24,497.9 296.8×29  text 14sp #5D5F68 onSurfaceVariant  pad 0,8,0,0
+
+[StatusBar]
+  compose:ImageView  (Pixel Setup notification: )  @61.7,1.1 22.1×64.8  ink #000000 scrim
+  PhoneStatusBarView#status_bar  @0,0 411.4×65.9  pad 26.7,0,26.7,0
+    LinearLayout#status_bar_contents  @26.7,0 358.1×65.9  pad 4.2,1.1,4.2,0
+      compose:TextView  "6:05"  @30.9,24.8 29×17.9  ink #000000 scrim
+      compose:ImageView#statusIcons  (Ethernet disconnected.)  @323,27 20.2×13  ink #000000 scrim
+      compose:View#battery  @349.3,25.9 31.2×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4
+      compose:View  (Battery charging, 100 percent.)  @349.3,25.9 25.9×14.9  fill #18CC47 drawn @350.5,27 21.7×12.6 radius 3.4/0/0/3.4

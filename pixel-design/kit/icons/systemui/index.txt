@@ -1,0 +1,343 @@
+Drawn by Android in the dark theme at 192 px on the longer side; vectors also as SVG, with theme colours as currentColor.
+
+ic_battery_alert_fill: VectorDrawable, 24×24 dp, drawn dark: ic_battery_alert_fill.png
+  vector 24×24 dp; SVG: ic_battery_alert_fill.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_battery_charging: VectorDrawable, 24×24 dp, drawn dark: ic_battery_charging.png
+  vector 24×24 dp; SVG: ic_battery_charging.svg
+ic_battery_extreme_low: VectorDrawable, 24×24 dp, drawn dark: ic_battery_extreme_low.png
+  vector 24×24 dp; SVG: ic_battery_extreme_low.svg
+ic_battery_full: VectorDrawable, 24×24 dp, drawn dark: ic_battery_full.png
+  vector 24×24 dp; SVG: ic_battery_full.svg
+ic_battery_with_shield: VectorDrawable, 24×24 dp, drawn dark: ic_battery_with_shield.png
+  vector 24×24 dp; SVG: ic_battery_with_shield.svg
+ic_mobile_0_4_bar: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_0_4_bar.png
+  vector 17×12 dp; SVG: ic_mobile_0_4_bar.svg
+ic_mobile_0_4_bar_error: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_0_4_bar_error.png
+  vector 17×12 dp; SVG: ic_mobile_0_4_bar_error.svg
+ic_mobile_0_5_bar: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_0_5_bar.png
+  vector 21×12 dp; SVG: ic_mobile_0_5_bar.svg
+ic_mobile_0_5_bar_error: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_0_5_bar_error.png
+  vector 21×12 dp; SVG: ic_mobile_0_5_bar_error.svg
+ic_mobile_1_4_bar: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_1_4_bar.png
+  vector 17×12 dp; SVG: ic_mobile_1_4_bar.svg
+ic_mobile_1_4_bar_error: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_1_4_bar_error.png
+  vector 17×12 dp; SVG: ic_mobile_1_4_bar_error.svg
+ic_mobile_1_5_bar: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_1_5_bar.png
+  vector 21×12 dp; SVG: ic_mobile_1_5_bar.svg
+ic_mobile_1_5_bar_error: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_1_5_bar_error.png
+  vector 21×12 dp; SVG: ic_mobile_1_5_bar_error.svg
+ic_mobile_2_4_bar: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_2_4_bar.png
+  vector 17×12 dp; SVG: ic_mobile_2_4_bar.svg
+ic_mobile_2_4_bar_error: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_2_4_bar_error.png
+  vector 17×12 dp; SVG: ic_mobile_2_4_bar_error.svg
+ic_mobile_2_5_bar: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_2_5_bar.png
+  vector 21×12 dp; SVG: ic_mobile_2_5_bar.svg
+ic_mobile_2_5_bar_error: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_2_5_bar_error.png
+  vector 21×12 dp; SVG: ic_mobile_2_5_bar_error.svg
+ic_mobile_3_4_bar: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_3_4_bar.png
+  vector 17×12 dp; SVG: ic_mobile_3_4_bar.svg
+ic_mobile_3_4_bar_error: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_3_4_bar_error.png
+  vector 17×12 dp; SVG: ic_mobile_3_4_bar_error.svg
+ic_mobile_3_5_bar: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_3_5_bar.png
+  vector 21×12 dp; SVG: ic_mobile_3_5_bar.svg
+ic_mobile_3_5_bar_error: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_3_5_bar_error.png
+  vector 21×12 dp; SVG: ic_mobile_3_5_bar_error.svg
+ic_mobile_4_4_bar: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_4_4_bar.png
+  vector 17×12 dp; SVG: ic_mobile_4_4_bar.svg
+ic_mobile_4_4_bar_error: VectorDrawable, 17.1×12.2 dp, drawn dark: ic_mobile_4_4_bar_error.png
+  vector 17×12 dp; SVG: ic_mobile_4_4_bar_error.svg
+ic_mobile_4_5_bar: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_4_5_bar.png
+  vector 21×12 dp; SVG: ic_mobile_4_5_bar.svg
+ic_mobile_4_5_bar_error: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_4_5_bar_error.png
+  vector 21×12 dp; SVG: ic_mobile_4_5_bar_error.svg
+ic_mobile_5_5_bar: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_5_5_bar.png
+  vector 21×12 dp; SVG: ic_mobile_5_5_bar.svg
+ic_mobile_5_5_bar_error: VectorDrawable, 21×12.2 dp, drawn dark: ic_mobile_5_5_bar_error.png
+  vector 21×12 dp; SVG: ic_mobile_5_5_bar_error.svg
+ic_mobile_call_strength_0: VectorDrawable, 24×24 dp, drawn dark: ic_mobile_call_strength_0.png
+  vector 24×24 dp; SVG: ic_mobile_call_strength_0.svg
+ic_mobile_call_strength_1: VectorDrawable, 24×24 dp, drawn dark: ic_mobile_call_strength_1.png
+  vector 24×24 dp; SVG: ic_mobile_call_strength_1.svg
+ic_mobile_call_strength_2: VectorDrawable, 24×24 dp, drawn dark: ic_mobile_call_strength_2.png
+  vector 24×24 dp; SVG: ic_mobile_call_strength_2.svg
+ic_mobile_call_strength_3: VectorDrawable, 24×24 dp, drawn dark: ic_mobile_call_strength_3.png
+  vector 24×24 dp; SVG: ic_mobile_call_strength_3.svg
+ic_mobile_call_strength_4: VectorDrawable, 24×24 dp, drawn dark: ic_mobile_call_strength_4.png
+  vector 24×24 dp; SVG: ic_mobile_call_strength_4.svg
+ic_mobile_vibrate: VectorDrawable, 24×24 dp, drawn dark: ic_mobile_vibrate.png
+  vector 24×24 dp; SVG: ic_mobile_vibrate.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_accessibility: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_accessibility.png
+  vector 24×24 dp; SVG: ic_qs_category_accessibility.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_connectivty: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_connectivty.png
+  vector 24×24 dp; SVG: ic_qs_category_connectivty.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_display: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_display.png
+  vector 24×24 dp; SVG: ic_qs_category_display.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_privacy: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_privacy.png
+  vector 24×24 dp; SVG: ic_qs_category_privacy.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_provided_by_apps: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_provided_by_apps.png
+  vector 24×24 dp; SVG: ic_qs_category_provided_by_apps.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_system_apps: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_system_apps.png
+  vector 24×24 dp; SVG: ic_qs_category_system_apps.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_unknown: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_unknown.png
+  vector 24×24 dp; SVG: ic_qs_category_unknown.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_category_utilities: VectorDrawable, 24×24 dp, drawn dark: ic_qs_category_utilities.png
+  vector 24×24 dp; SVG: ic_qs_category_utilities.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_circle: VectorDrawable, 40×40 dp, drawn dark: ic_qs_circle.png
+  vector 40×40 dp; SVG: ic_qs_circle.svg
+ic_qs_color_correction: VectorDrawable, 24×24 dp, drawn dark: ic_qs_color_correction.png
+  vector 24×24 dp; SVG: ic_qs_color_correction.svg
+ic_qs_dnd_on: VectorDrawable, 24×24 dp, drawn dark: ic_qs_dnd_on.png
+  vector 24×24 dp; SVG: ic_qs_dnd_on.svg
+ic_qs_font_scaling: VectorDrawable, 24×24 dp, drawn dark: ic_qs_font_scaling.png
+  vector 24×24 dp; SVG: ic_qs_font_scaling.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_footer_info: VectorDrawable, 24×24 dp, drawn dark: ic_qs_footer_info.png
+  vector 24×24 dp; SVG: ic_qs_footer_info.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_footer_power: VectorDrawable, 24×24 dp, drawn dark: ic_qs_footer_power.png
+  vector 24×24 dp; SVG: ic_qs_footer_power.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_footer_settings: VectorDrawable, 24×24 dp, drawn dark: ic_qs_footer_settings.png
+  vector 24×24 dp; SVG: ic_qs_footer_settings.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+ic_qs_nfc: VectorDrawable, 48×48 dp, drawn dark: ic_qs_nfc.png
+  vector 48×48 dp; SVG: ic_qs_nfc.svg
+ic_qs_no_internet_available: VectorDrawable, 24×24 dp, drawn dark: ic_qs_no_internet_available.png
+  vector 24×24 dp; SVG: ic_qs_no_internet_available.svg
+ic_qs_no_internet_unavailable: VectorDrawable, 24×24 dp, drawn dark: ic_qs_no_internet_unavailable.png
+  vector 24×24 dp; SVG: ic_qs_no_internet_unavailable.svg
+ic_qs_notes: VectorDrawable, 24×24 dp, drawn dark: ic_qs_notes.png
+  vector 24×24 dp; SVG: ic_qs_notes.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_qs_plus: VectorDrawable, 24×24 dp, drawn dark: ic_qs_plus.png
+  vector 24×24 dp; SVG: ic_qs_plus.svg
+ic_qs_reverse_charging: VectorDrawable, 24×24 dp, drawn dark: ic_qs_reverse_charging.png
+  vector 24×24 dp; SVG: ic_qs_reverse_charging.svg
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_qs_wifi_disconnected: VectorDrawable, 24×24 dp, drawn dark: ic_qs_wifi_disconnected.png
+  vector 24×24 dp; SVG: ic_qs_wifi_disconnected.svg
+ic_wifi_0: VectorDrawable, 17.1×12.6 dp, drawn dark: ic_wifi_0.png
+  vector 17×12.58 dp; SVG: ic_wifi_0.svg
+ic_wifi_0_error: VectorDrawable, 21×15.6 dp, drawn dark: ic_wifi_0_error.png
+  vector 21×15.66 dp; SVG: ic_wifi_0_error.svg
+ic_wifi_1: VectorDrawable, 17.1×12.6 dp, drawn dark: ic_wifi_1.png
+  vector 17×12.58 dp; SVG: ic_wifi_1.svg
+ic_wifi_1_error: VectorDrawable, 21×15.6 dp, drawn dark: ic_wifi_1_error.png
+  vector 21×15.66 dp; SVG: ic_wifi_1_error.svg
+ic_wifi_2: VectorDrawable, 17.1×12.6 dp, drawn dark: ic_wifi_2.png
+  vector 17×12.58 dp; SVG: ic_wifi_2.svg
+ic_wifi_2_error: VectorDrawable, 21×15.6 dp, drawn dark: ic_wifi_2_error.png
+  vector 21×15.66 dp; SVG: ic_wifi_2_error.svg
+ic_wifi_3: VectorDrawable, 17.1×12.6 dp, drawn dark: ic_wifi_3.png
+  vector 17×12.58 dp; SVG: ic_wifi_3.svg
+ic_wifi_3_error: VectorDrawable, 21×15.6 dp, drawn dark: ic_wifi_3_error.png
+  vector 21×15.66 dp; SVG: ic_wifi_3_error.svg
+ic_wifi_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: ic_wifi_off.png
+  vector 24×24 dp; SVG: ic_wifi_off.svg
+  note: drawn from vd_wifi inside a animated-vector
+qs_airplane_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_airplane_icon_off.png
+  vector 24×24 dp; SVG: qs_airplane_icon_off.svg
+  note: drawn from vd_airplane inside a animated-vector
+qs_airplane_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_airplane_icon_on.png
+  vector 24×24 dp; SVG: qs_airplane_icon_on.svg
+  note: drawn from vd_airplane inside a animated-vector
+qs_auto_rotate_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_auto_rotate_icon_off.png
+  vector 24×24 dp; SVG: qs_auto_rotate_icon_off.svg
+  note: drawn from vd_autorotate inside a animated-vector
+  note: a path is trimmed (0.607 to 1.0); SVG shows it whole
+  note: a path is trimmed (0 to 0.393); SVG shows it whole
+qs_auto_rotate_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_auto_rotate_icon_on.png
+  vector 24×24 dp; SVG: qs_auto_rotate_icon_on.svg
+  note: drawn from vd_autorotate inside a animated-vector
+  note: a path is trimmed (0.607 to 1.0); SVG shows it whole
+  note: a path is trimmed (0 to 0.393); SVG shows it whole
+qs_battery_saver_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_battery_saver_icon_off.png
+  vector 24×24 dp; SVG: qs_battery_saver_icon_off.svg
+  note: drawn from vd_battery_saver inside a animated-vector
+qs_battery_saver_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_battery_saver_icon_on.png
+  vector 24×24 dp; SVG: qs_battery_saver_icon_on.svg
+  note: drawn from vd_battery_saver inside a animated-vector
+qs_battery_share_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_battery_share_icon_off.png
+  vector 24×24 dp; SVG: qs_battery_share_icon_off.svg
+  note: drawn from vd_battery_share inside a animated-vector
+qs_battery_share_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_battery_share_icon_on.png
+  vector 24×24 dp; SVG: qs_battery_share_icon_on.svg
+  note: drawn from vd_battery_share inside a animated-vector
+qs_bluetooth_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_bluetooth_icon_off.png
+  vector 24×24 dp; SVG: qs_bluetooth_icon_off.svg
+  note: drawn from vd_bluetooth inside a animated-vector
+qs_bluetooth_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_bluetooth_icon_on.png
+  vector 24×24 dp; SVG: qs_bluetooth_icon_on.svg
+  note: drawn from vd_bluetooth_buds inside a animated-vector
+qs_camera_access_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_camera_access_icon_off.png
+  vector 24×24 dp; SVG: qs_camera_access_icon_off.svg
+  note: drawn from vd_camera inside a animated-vector
+qs_camera_access_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_camera_access_icon_on.png
+  vector 24×24 dp; SVG: qs_camera_access_icon_on.svg
+  note: drawn from vd_camera inside a animated-vector
+qs_data_saver_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_data_saver_icon_off.png
+  vector 24×24 dp; SVG: qs_data_saver_icon_off.svg
+  note: drawn from vd_data_saver inside a animated-vector
+  note: a path is trimmed (0.27 to 0.845); SVG shows it whole
+  note: a path is trimmed (0.045 to 0.29); SVG shows it whole
+qs_data_saver_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_data_saver_icon_on.png
+  vector 24×24 dp; SVG: qs_data_saver_icon_on.svg
+  note: drawn from vd_data_saver inside a animated-vector
+  note: a path is trimmed (0.27 to 0.845); SVG shows it whole
+  note: a path is trimmed (0.045 to 0.29); SVG shows it whole
+qs_dnd_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_dnd_icon_off.png
+  vector 24×24 dp; SVG: qs_dnd_icon_off.svg
+  note: drawn from $qs_dnd_icon_off__1 inside a animated-vector
+qs_dnd_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_dnd_icon_on.png
+  vector 24×24 dp; SVG: qs_dnd_icon_on.svg
+  note: drawn from $qs_dnd_icon_on__2 inside a animated-vector
+qs_extra_dim_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_extra_dim_icon_off.png
+  vector 24×24 dp; SVG: qs_extra_dim_icon_off.svg
+  note: drawn from vd_dim inside a animated-vector
+qs_extra_dim_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_extra_dim_icon_on.png
+  vector 24×24 dp; SVG: qs_extra_dim_icon_on.svg
+  note: drawn from vd_dim inside a animated-vector
+qs_flashlight_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_flashlight_icon_off.png
+  vector 24×24 dp; SVG: qs_flashlight_icon_off.svg
+  note: drawn from vd_flashlight inside a animated-vector
+qs_flashlight_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_flashlight_icon_on.png
+  vector 24×24 dp; SVG: qs_flashlight_icon_on.svg
+  note: drawn from vd_flashlight inside a animated-vector
+qs_hotspot_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_hotspot_icon_off.png
+  vector 24×24 dp; SVG: qs_hotspot_icon_off.svg
+  note: drawn from vd_hotspot inside a animated-vector
+qs_hotspot_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_hotspot_icon_on.png
+  vector 24×24 dp; SVG: qs_hotspot_icon_on.svg
+  note: drawn from vd_hotspot inside a animated-vector
+qs_invert_colors_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_invert_colors_icon_off.png
+  vector 24×24 dp; SVG: qs_invert_colors_icon_off.svg
+  note: drawn from vd_inversion inside a animated-vector
+qs_invert_colors_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_invert_colors_icon_on.png
+  vector 24×24 dp; SVG: qs_invert_colors_icon_on.svg
+  note: drawn from vd_inversion inside a animated-vector
+qs_light_dark_theme_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_light_dark_theme_icon_off.png
+  vector 24×24 dp; SVG: qs_light_dark_theme_icon_off.svg
+  note: drawn from vd_theme inside a animated-vector
+qs_light_dark_theme_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_light_dark_theme_icon_on.png
+  vector 24×24 dp; SVG: qs_light_dark_theme_icon_on.svg
+  note: drawn from vd_theme inside a animated-vector
+qs_location_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_location_icon_off.png
+  vector 24×24 dp; SVG: qs_location_icon_off.svg
+  note: drawn from vd_location inside a animated-vector
+qs_location_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_location_icon_on.png
+  vector 24×24 dp; SVG: qs_location_icon_on.svg
+  note: drawn from vd_location inside a animated-vector
+qs_nightlight_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_nightlight_icon_off.png
+  vector 24×24 dp; SVG: qs_nightlight_icon_off.svg
+  note: drawn from vd_night_light inside a animated-vector
+qs_nightlight_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_nightlight_icon_on.png
+  vector 24×24 dp; SVG: qs_nightlight_icon_on.svg
+  note: drawn from vd_night_light inside a animated-vector
+qs_record_issue_icon_off: VectorDrawable, 24×24 dp, drawn dark: qs_record_issue_icon_off.png
+  vector 24×24 dp; SVG: qs_record_issue_icon_off.svg
+qs_record_issue_icon_on: VectorDrawable, 24×24 dp, drawn dark: qs_record_issue_icon_on.png
+  vector 24×24 dp; SVG: qs_record_issue_icon_on.svg
+qs_screen_record_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_screen_record_icon_off.png
+  vector 24×24 dp; SVG: qs_screen_record_icon_off.svg
+  note: drawn from vd_screenrecord inside a animated-vector
+qs_screen_record_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_screen_record_icon_on.png
+  vector 24×24 dp; SVG: qs_screen_record_icon_on.svg
+  note: drawn from vd_screenrecord inside a animated-vector
+qs_work_mode_icon_off: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_work_mode_icon_off.png
+  vector 24×24 dp; SVG: qs_work_mode_icon_off.svg
+  note: drawn from vd_work inside a animated-vector
+qs_work_mode_icon_on: AnimatedVectorDrawable, 24×24 dp, drawn dark: qs_work_mode_icon_on.png
+  vector 24×24 dp; SVG: qs_work_mode_icon_on.svg
+  note: drawn from vd_work inside a animated-vector
+stat_sys_airplane_mode: VectorDrawable, 14.1×13.7 dp, drawn dark: stat_sys_airplane_mode.png
+  vector 14×13.74 dp; SVG: stat_sys_airplane_mode.svg
+stat_sys_alarm: VectorDrawable, 25.5×24 dp, drawn dark: stat_sys_alarm.png
+  vector 25.5×24 dp; SVG: stat_sys_alarm.svg
+  note: the whole icon is tinted with com.android.systemui:attr/colorControlNormal: its colours are currentColor
+stat_sys_alarm_dim: InsetDrawable, 21.7×17.1 dp, drawn dark: stat_sys_alarm_dim.png
+  vector 17×17 dp; SVG: stat_sys_alarm_dim.svg
+  note: drawn from ic_alarm_dim inside a inset
+stat_sys_branded_vpn: VectorDrawable, 17.1×17.1 dp, drawn dark: stat_sys_branded_vpn.png
+  vector 17×17 dp; SVG: stat_sys_branded_vpn.svg
+stat_sys_cast: CastDrawable, 24×24 dp, drawn dark: stat_sys_cast.png
+  its XML:
+  | <com.android.systemui.statusbar.CastDrawable>
+stat_sys_connected_display: VectorDrawable, 20.2×17.9 dp, drawn dark: stat_sys_connected_display.png
+  vector 20×18 dp; SVG: stat_sys_connected_display.svg
+stat_sys_data_bluetooth_connected: VectorDrawable, 12.2×14.1 dp, drawn dark: stat_sys_data_bluetooth_connected.png
+  vector 12×13.99 dp; SVG: stat_sys_data_bluetooth_connected.svg
+stat_sys_data_saver: VectorDrawable, 20.2×19.8 dp, drawn dark: stat_sys_data_saver.png
+  vector 20×19.95 dp; SVG: stat_sys_data_saver.svg
+stat_sys_dnd: VectorDrawable, 17.1×17.1 dp, drawn dark: stat_sys_dnd.png
+  vector 17×17 dp; SVG: stat_sys_dnd.svg
+stat_sys_ethernet: VectorDrawable, 18.3×11.8 dp, drawn dark: stat_sys_ethernet.png
+  vector 18.2×11.7 dp; SVG: stat_sys_ethernet.svg
+  note: autoMirrored: flipped in right-to-left languages
+stat_sys_ethernet_fully: VectorDrawable, 44.6×25.9 dp, drawn dark: stat_sys_ethernet_fully.png
+  vector 44.72×26.08 dp; SVG: stat_sys_ethernet_fully.svg
+stat_sys_headset: InsetDrawable, 21.7×17.1 dp, drawn dark: stat_sys_headset.png
+  vector 17×17 dp; SVG: stat_sys_headset.svg
+  note: drawn from ic_headset inside a inset
+stat_sys_headset_mic: InsetDrawable, 21.7×17.1 dp, drawn dark: stat_sys_headset_mic.png
+  vector 17×17 dp; SVG: stat_sys_headset_mic.svg
+  note: drawn from ic_headset_mic inside a inset
+stat_sys_hotspot: VectorDrawable, 14.9×12.6 dp, drawn dark: stat_sys_hotspot.png
+  vector 15×12.43 dp; SVG: stat_sys_hotspot.svg
+stat_sys_no_internet_branded_vpn: VectorDrawable, 14.1×8 dp, drawn dark: stat_sys_no_internet_branded_vpn.png
+  vector 14×8 dp; SVG: stat_sys_no_internet_branded_vpn.svg
+stat_sys_no_internet_vpn_ic: VectorDrawable, 14.1×8 dp, drawn dark: stat_sys_no_internet_vpn_ic.png
+  vector 14×8 dp; SVG: stat_sys_no_internet_vpn_ic.svg
+stat_sys_ringer_silent: VectorDrawable, 20.2×22.1 dp, drawn dark: stat_sys_ringer_silent.png
+  vector 20×22 dp; SVG: stat_sys_ringer_silent.svg
+stat_sys_ringer_vibrate: VectorDrawable, 21×16 dp, drawn dark: stat_sys_ringer_vibrate.png
+  vector 21×16 dp; SVG: stat_sys_ringer_vibrate.svg
+stat_sys_roaming: VectorDrawable, 8×8 dp, drawn dark: stat_sys_roaming.png
+  vector 8×8 dp; SVG: stat_sys_roaming.svg
+stat_sys_roaming_updated: VectorDrawable, 6.9×11.4 dp, drawn dark: stat_sys_roaming_updated.png
+  vector 7×11.52 dp; SVG: stat_sys_roaming_updated.svg
+stat_sys_rotate_landscape: InsetDrawable, 21.7×17.1 dp, drawn dark: stat_sys_rotate_landscape.png
+  its XML:
+  | <inset insetLeft="2.5dip" insetRight="2.5dip">
+  |   <vector height="17.0dip" width="17.0dip" viewportWidth="48.0" viewportHeight="48.0">
+  |     <group name="ic_screen_rotation_48px_outlines" translateX="24.0" translateY="24.0">
+  |       <group name="ic_screen_rotation_48px_outlines_pivot" translateX="-24.15" translateY="-24.25">
+  |         <group name="arrows" scaleX="0.9" scaleY="0.9" rotation="-135.0" translateX="24.1" translateY="24.1">
+  |           <group name="arrows_pivot" translateX="-24.1" translateY="-24.1">
+  |             <path name="arrow_top" fillColor="#ffffffff" pathData="M 33.1499938965,5.25 c 6.5,3.10000610352 11.1999969482,9.40000915527 11.8999938965,17.0 c 0.0,0.0 3.00001525879,0.0 3.00001525879,0.0 c -1.00001525879,-12.3000030518 -11.3000030518,-22.0 -23.9000091553,-22.0 c -0.399993896484,0.0 -0.899993896484,0.0 -1.30000305176,0.100006103516 c 0.0,0.0 7.60000610352,7.59999084473 7.60000610352,7.59999084473 c 0.0,0.0 2.69999694824,-2.69999694824 2.69999694824,-2.69999694824 Z" fillAlpha="0.0">
+  |             <path name="arrow_bottom" fillColor="#ffffffff" pathData="M 15.1499938965,43.25 c -6.5,-3.09999084473 -11.1999969482,-9.5 -11.8999938965,-17.0 c 0.0,0.0 -3.0,0.0 -3.0,0.0 c 1.0,12.3000030518 11.299987793,22.0 23.8999938965,22.0 c 0.399993896484,0.0 0.899993896484,0.0 1.30000305176,-0.0999908447266 c 0.0,0.0 -7.60000610352,-7.60000610352 -7.60000610352,-7.60000610352 c 0.0,0.0 -2.69999694824,2.69999694824 -2.69999694824,2.69999694824 Z" fillAlpha="0.0">
+  |         <group name="device" rotation="-45.0" translateX="24.14999" translateY="24.25">
+  |           <path name="body" fillColor="#ffffffff" pathData="M -3.34053039551,-22.9980926514 c -1.3207244873,-1.3207244873 -3.46876525879,-1.26383972168 -4.74829101563,0.125762939453 c 0.0,0.0 -14.8512420654,14.7411804199 -14.8512420654,14.7411804199 c -1.39259338379,1.392578125 -1.44947814941,3.54061889648 -0.125762939453,4.74827575684 c 0.0,0.0 26.4143981934,26.4144134521 26.4143981934,26.4144134521 c 1.3207244873,1.3207244873 3.46876525879,1.26382446289 4.74829101562,-0.125762939453 c 0.0,0.0 14.7381896973,-14.7381896973 14.7381896973,-14.7381896973 c 1.392578125,-1.39259338379 1.44947814941,-3.54061889648 0.125762939453,-4.74829101562 c 0.0,0.0 -26.3013458252,-26.417388916 -26.3013458252,-26.417388916 Z M 2.87156677246,16.9857940674 c 0.0,0.0 -19.7573547363,-19.7573699951 -19.7573547363,-19.7573699951 c 0.0,0.0 14.0142059326,-14.2142181396 14.0142059326,-14.2142181396 c 0.0,0.0 19.7573699951,19.7573699951 19.7573699951,19.7573699951 c 0.0,0.0 -14.0142211914,14.2142181396 -14.0142211914,14.2142181396 Z" fillAlpha="1.0">
+stat_sys_rotate_portrait: InsetDrawable, 21.7×17.1 dp, drawn dark: stat_sys_rotate_portrait.png
+  its XML:
+  | <inset insetLeft="2.5dip" insetRight="2.5dip">
+  |   <vector height="17.0dip" width="17.0dip" viewportWidth="48.0" viewportHeight="48.0">
+  |     <group name="icon" translateX="24.0" translateY="24.0">
+  |       <group name="icon_pivot" translateX="-24.15" translateY="-24.25">
+  |         <group name="arrows" scaleX="0.9" scaleY="0.9" rotation="-221.0" translateX="24.1" translateY="24.1">
+  |           <group name="arrows_pivot" translateX="-24.1" translateY="-24.1">
+  |             <path name="arrow_top" fillColor="#ffffffff" pathData="M 33.1499938965,5.25 c 6.5,3.10000610352 11.1999969482,9.40000915527 11.8999938965,17.0 c 0.0,0.0 3.00001525879,0.0 3.00001525879,0.0 c -1.00001525879,-12.3000030518 -11.3000030518,-22.0 -23.9000091553,-22.0 c -0.399993896484,0.0 -0.899993896484,0.0 -1.30000305176,0.100006103516 c 0.0,0.0 7.60000610352,7.59999084473 7.60000610352,7.59999084473 c 0.0,0.0 2.69999694824,-2.69999694824 2.69999694824,-2.69999694824 Z" fillAlpha="0.0">
+  |             <path name="arrow_bottom" fillColor="#ffffffff" pathData="M 15.1499938965,43.25 c -6.5,-3.09999084473 -11.1999969482,-9.5 -11.8999938965,-17.0 c 0.0,0.0 -3.0,0.0 -3.0,0.0 c 1.0,12.3000030518 11.299987793,22.0 23.8999938965,22.0 c 0.399993896484,0.0 0.899993896484,0.0 1.30000305176,-0.0999908447266 c 0.0,0.0 -7.60000610352,-7.60000610352 -7.60000610352,-7.60000610352 c 0.0,0.0 -2.69999694824,2.69999694824 -2.69999694824,2.69999694824 Z" fillAlpha="0.0">
+  |         <group name="device" rotation="-135.0" translateX="24.14999" translateY="24.25">
+  |           <path name="device_1" fillColor="#ffffffff" pathData="M -3.34053039551,-22.9980926514 c -1.3207244873,-1.3207244873 -3.46876525879,-1.26383972168 -4.74829101563,0.125762939453 c 0.0,0.0 -14.8512420654,14.7411804199 -14.8512420654,14.7411804199 c -1.39259338379,1.392578125 -1.44947814941,3.54061889648 -0.125762939453,4.74827575684 c 0.0,0.0 26.4143981934,26.4144134521 26.4143981934,26.4144134521 c 1.3207244873,1.3207244873 3.46876525879,1.26382446289 4.74829101562,-0.125762939453 c 0.0,0.0 14.7381896973,-14.7381896973 14.7381896973,-14.7381896973 c 1.392578125,-1.39259338379 1.44947814941,-3.54061889648 0.125762939453,-4.74829101562 c 0.0,0.0 -26.3013458252,-26.417388916 -26.3013458252,-26.417388916 Z M 2.87156677246,16.9857940674 c 0.0,0.0 -19.7573547363,-19.7573699951 -19.7573547363,-19.7573699951 c 0.0,0.0 14.0142059326,-14.2142181396 14.0142059326,-14.2142181396 c 0.0,0.0 19.7573699951,19.7573699951 19.7573699951,19.7573699951 c 0.0,0.0 -14.0142211914,14.2142181396 -14.0142211914,14.2142181396 Z" fillAlpha="1.0">
+stat_sys_screen_record: ScreenRecordDrawable, 21×17.5 dp, drawn dark: stat_sys_screen_record.png
+  its XML:
+  | <com.android.systemui.statusbar.ScreenRecordDrawable>
+stat_sys_sensors_off: VectorDrawable, 17.1×17.1 dp, drawn dark: stat_sys_sensors_off.png
+  vector 17×17 dp; SVG: stat_sys_sensors_off.svg
+  note: #0 is drawn as currentColor
+  note: #0 is drawn as currentColor
+stat_sys_tty_mode: VectorDrawable, 21×21 dp, drawn dark: stat_sys_tty_mode.png
+  vector 21×21 dp; SVG: stat_sys_tty_mode.svg
+stat_sys_vpn_ic: VectorDrawable, 14.1×8 dp, drawn dark: stat_sys_vpn_ic.png
+  vector 14×8 dp; SVG: stat_sys_vpn_ic.svg

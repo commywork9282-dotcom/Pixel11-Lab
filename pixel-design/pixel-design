@@ -1,0 +1,73 @@
+#!/usr/bin/python3
+"""Design instrument over the virtual Pixel 11.
+
+  pixel-design status
+  pixel-design screen [NAME]                 screenshot
+  pixel-design do ACTION...                  open PLACE | tap WHAT | hold WHAT | swipe X1,Y1 X2,Y2 [MS] | scroll up/down | key NAME | type TEXT
+  pixel-design elements [FIND] [--all]       everything on screen, with sizes in dp, colours, radii and type
+  pixel-design measure WHAT|X,Y,W,H|X,Y      one element closely, or everything under one point
+  pixel-design redline [WHAT|X,Y,W,H]        boxes, sizes and gaps drawn on the screen, as in a designer's handoff
+  pixel-design press WHAT                    the pressed state: colour and strength of the state layer (nothing gets clicked)
+  pixel-design icon PACKAGE NAME... [light|dark] [state=pressed,checked]   drawn by Android, vectors as SVG; app:PACKAGE for an app's icon
+  pixel-design icon PACKAGE find WORD        drawable names holding a word
+  pixel-design motion ACTION [SLOW] [area=X,Y,W,H]   film an animation slowed down and name its curve; area: only that part, in full detail
+  pixel-design theme [dark|light] [seed=#RRGGBB] [style=NAME] [reset]
+  pixel-design tokens WORD...                search the firmware's named values; works with the guest off
+  pixel-design find WORD...                  search the saved screen specifications in kit/; works with the guest off
+  pixel-design resource PACKAGE style|theme|xml|names NAME...
+  pixel-design compare IMAGE [screen=X,Y,W,H] [image=X,Y,W,H]
+  pixel-design export [PART...]              rebuild the offline reference in kit/ (tokens, screens, motion)
+  pixel-design vm start|stop|status|window|save|restore   the guest itself; save copies it to the 2 TB disk
+  pixel-design mcp                           the same as an MCP server on stdin and stdout
+
+An action is one argument: pixel-design do "open settings:display" "tap Dark theme"
+"""
+import os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pixeldesign import device as dev
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help", "help"): print(__doc__); return 0
+    verb, rest = a[0], a[1:]
+    if verb == "mcp":
+        from pixeldesign import mcp
+        mcp.serve(); return 0
+    if verb == "vm":
+        from pixeldesign import vm
+        return vm.main(rest)
+    if verb == "export":
+        from pixeldesign import export
+        return export.main(rest)
+    from pixeldesign import tools as t
+    pairs = dict(x.split("=", 1) for x in rest if "=" in x and x.split("=")[0] in ("seed", "style", "screen", "image", "area", "state"))
+    rest = [x for x in rest if not ("=" in x and x.split("=")[0] in pairs)]
+    if verb == "status": r = t.status()
+    elif verb == "screen": r = t.screen(*rest[:1])
+    elif verb == "do" and rest: r = t.do(rest)
+    elif verb == "elements": r = t.elements(next((x for x in rest if x != "--all"), None), "--all" in rest)
+    elif verb == "measure" and rest: r = t.measure(" ".join(rest))
+    elif verb == "motion" and rest: r = t.motion(*rest[:2], **pairs)
+    elif verb == "theme": r = t.theme(True if "dark" in rest else False if "light" in rest else None, pairs.get("seed"), pairs.get("style"), "reset" in rest)
+    elif verb == "tokens" and rest: r = t.tokens(" ".join(rest))
+    elif verb == "resource" and len(rest) > 2: r = t.resource(rest[0], rest[1], rest[2:])
+    elif verb == "compare" and rest: r = t.compare(rest[0], pairs.get("screen"), pairs.get("image"))
+    elif verb == "find" and rest: r = t.find(" ".join(rest))
+    elif verb == "press" and rest: r = t.press(" ".join(rest))
+    elif verb == "redline":
+        from pixeldesign import redline
+        r = redline.redline(" ".join(rest) or None)
+    elif verb == "icon" and len(rest) > 1:
+        from pixeldesign import icons
+        if rest[1] == "find" and len(rest) > 2: r = icons.search(rest[0], " ".join(rest[2:])), []
+        else: r = icons.icon(rest[0], [x for x in rest[1:] if x not in ("light", "dark")], True if "dark" in rest else False if "light" in rest else None, pairs.get("state", ""))
+    else: print(__doc__, file=sys.stderr); return 2
+    print(r[0])
+    return 0
+
+
+if __name__ == "__main__":
+    try: sys.exit(main(sys.argv[1:]))
+    except dev.PixelError as e: sys.exit("pixel-design: %s" % e)
+    except BrokenPipeError: sys.exit(1)

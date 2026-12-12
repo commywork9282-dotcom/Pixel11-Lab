@@ -1,0 +1,4 @@
+Level SGIA passes mask, enable, software trigger and GIC SPI 13 tests.
+Pulse SGIA latches both modelled sources and clears them on acknowledgement.
+Cascaded SGIA follows device-tree input 5 through to GIC SPI 23.
+GIC SPI 555 asserts and deasserts within the expanded distributor.

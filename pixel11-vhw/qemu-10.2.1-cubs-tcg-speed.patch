@@ -1,0 +1,611 @@
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -724,9 +724,14 @@
+     if (replay_exception()) {
+         const TCGCPUOps *tcg_ops = cpu->cc->tcg_ops;
+ 
+-        bql_lock();
+-        tcg_ops->do_interrupt(cpu);
+-        bql_unlock();
++        if (tcg_ops->do_interrupt_unlocked &&
++            tcg_ops->do_interrupt_unlocked(cpu)) {
++            tcg_ops->do_interrupt(cpu);
++        } else {
++            bql_lock();
++            tcg_ops->do_interrupt(cpu);
++            bql_unlock();
++        }
+         cpu->exception_index = -1;
+ 
+         if (unlikely(cpu->singlestep_enabled)) {
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -366,9 +366,8 @@
+     }
+ }
+ 
+-static void tlb_flush_by_mmuidx_async_work(CPUState *cpu, run_on_cpu_data data)
++static void tlb_flush_by_mmuidx_work(CPUState *cpu, MMUIdxMap asked)
+ {
+-    MMUIdxMap asked = data.host_int;
+     MMUIdxMap all_dirty, work, to_clean;
+     int64_t now = get_clock_realtime();
+ 
+@@ -390,8 +389,6 @@
+ 
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ 
+-    tcg_flush_jmp_cache(cpu);
+-
+     if (to_clean == ALL_MMUIDX_BITS) {
+         qatomic_set(&cpu->neg.tlb.c.full_flush_count,
+                     cpu->neg.tlb.c.full_flush_count + 1);
+@@ -406,6 +403,34 @@
+     }
+ }
+ 
++static void tlb_flush_by_mmuidx_async_work(CPUState *cpu, run_on_cpu_data data)
++{
++    tlb_flush_by_mmuidx_work(cpu, data.host_int);
++    tcg_flush_jmp_cache(cpu);
++}
++
++static void tlb_flush_low_async_work(CPUState *cpu, run_on_cpu_data data)
++{
++    tlb_flush_by_mmuidx_work(cpu, data.host_int);
++    tcg_flush_jmp_cache_low(cpu);
++}
++
++void tlb_flush_low_by_mmuidx(CPUState *cpu, MMUIdxMap idxmap)
++{
++    tlb_flush_low_async_work(cpu, RUN_ON_CPU_HOST_INT(idxmap));
++}
++
++void tlb_flush_low_by_mmuidx_on_cpu(CPUState *dst, MMUIdxMap idxmap, bool safe)
++{
++    run_on_cpu_data data = RUN_ON_CPU_HOST_INT(idxmap);
++
++    if (safe) {
++        async_safe_run_on_cpu(dst, tlb_flush_low_async_work, data);
++    } else {
++        async_run_on_cpu(dst, tlb_flush_low_async_work, data);
++    }
++}
++
+ void tlb_flush_by_mmuidx(CPUState *cpu, MMUIdxMap idxmap)
+ {
+     tlb_debug("mmu_idx: 0x%" PRIx16 "\n", idxmap);
+@@ -800,6 +825,30 @@
+     tlb_flush_range_by_mmuidx(cpu, addr, TARGET_PAGE_SIZE, idxmap, bits);
+ }
+ 
++void tlb_flush_range_by_mmuidx_on_cpu(CPUState *dst, vaddr addr, vaddr len,
++                                      MMUIdxMap idxmap, unsigned bits,
++                                      bool safe)
++{
++    run_on_cpu_func fn = tlb_flush_by_mmuidx_async_work;
++    run_on_cpu_data data = RUN_ON_CPU_HOST_INT(idxmap);
++
++    if (bits >= TARGET_PAGE_BITS) {
++        TLBFlushRangeData *d = g_new(TLBFlushRangeData, 1);
++
++        d->addr = addr & TARGET_PAGE_MASK;
++        d->len = len;
++        d->idxmap = idxmap;
++        d->bits = bits;
++        fn = tlb_flush_range_by_mmuidx_async_1;
++        data = RUN_ON_CPU_HOST_PTR(d);
++    }
++    if (safe) {
++        async_safe_run_on_cpu(dst, fn, data);
++    } else {
++        async_run_on_cpu(dst, fn, data);
++    }
++}
++
+ void tlb_flush_range_by_mmuidx_all_cpus_synced(CPUState *src_cpu,
+                                                vaddr addr,
+                                                vaddr len,
+--- a/accel/tcg/tb-jmp-cache.h
++++ b/accel/tcg/tb-jmp-cache.h
+@@ -12,7 +12,7 @@
+ #include "qemu/rcu.h"
+ #include "exec/cpu-common.h"
+ 
+-#define TB_JMP_CACHE_BITS 12
++#define TB_JMP_CACHE_BITS 13
+ #define TB_JMP_CACHE_SIZE (1 << TB_JMP_CACHE_BITS)
+ 
+ /*
+--- a/accel/tcg/tb-maint.c
++++ b/accel/tcg/tb-maint.c
+@@ -896,10 +896,11 @@
+     CPUState *cpu;
+ 
+     if (tb_cflags(tb) & CF_PCREL) {
+-        /* A TB may be at any virtual address */
+-        CPU_FOREACH(cpu) {
+-            tcg_flush_jmp_cache(cpu);
+-        }
++        /*
++         * A TB may be at any virtual address. No need to find it there:
++         * CF_INVALID, set above, keeps tb_lookup() from taking it, and its
++         * memory is not reused before tb_flush, which empties the caches.
++         */
+     } else {
+         uint32_t h = tb_jmp_cache_hash_func(tb->pc);
+ 
+--- a/accel/tcg/translate-all.c
++++ b/accel/tcg/translate-all.c
+@@ -625,6 +625,21 @@
+  * Called by generic code at e.g. cpu reset after cpu creation,
+  * therefore we must be prepared to allocate the jump cache.
+  */
++void tcg_flush_jmp_cache_low(CPUState *cpu)
++{
++    CPUJumpCache *jc = cpu->tb_jmp_cache;
++
++    if (unlikely(jc == NULL)) {
++        return;
++    }
++
++    for (int i = 0; i < TB_JMP_CACHE_SIZE; i++) {
++        if ((int64_t)jc->array[i].pc >= 0) {
++            qatomic_set(&jc->array[i].tb, NULL);
++        }
++    }
++}
++
+ void tcg_flush_jmp_cache(CPUState *cpu)
+ {
+     CPUJumpCache *jc = cpu->tb_jmp_cache;
+--- a/hw/intc/arm_gicv3_cpuif.c
++++ b/hw/intc/arm_gicv3_cpuif.c
+@@ -3152,7 +3152,11 @@
+              * state only changes on EL changes involving EL2 or EL3, so for
+              * the non-TCG case this is OK, as EL2 and EL3 can't exist.
+              */
+-            arm_register_el_change_hook(cpu, gicv3_cpuif_el_change_hook, cs);
++            if (arm_feature(&cpu->env, ARM_FEATURE_EL2) ||
++                arm_feature(&cpu->env, ARM_FEATURE_EL3)) {
++                arm_register_el_change_hook(cpu, gicv3_cpuif_el_change_hook,
++                                            cs);
++            }
+         } else {
+             assert(!arm_feature(&cpu->env, ARM_FEATURE_EL2));
+             assert(!arm_feature(&cpu->env, ARM_FEATURE_EL3));
+--- a/include/accel/tcg/cpu-ops.h
++++ b/include/accel/tcg/cpu-ops.h
+@@ -167,6 +167,11 @@
+ #else
+     /** @do_interrupt: Callback for interrupt handling.  */
+     void (*do_interrupt)(CPUState *cpu);
++    /**
++     * @do_interrupt_unlocked: Optional; true if the pending exception only
++     * touches this vCPU, so that @do_interrupt may run without the BQL.
++     */
++    bool (*do_interrupt_unlocked)(CPUState *cpu);
+     /** @cpu_exec_interrupt: Callback for processing interrupts in cpu_exec */
+     bool (*cpu_exec_interrupt)(CPUState *cpu, int interrupt_request);
+     /** @cpu_exec_reset: Callback for reset in cpu_exec.  */
+--- a/include/exec/cputlb.h
++++ b/include/exec/cputlb.h
+@@ -179,6 +179,19 @@
+ void tlb_flush_by_mmuidx(CPUState *cpu, MMUIdxMap idxmap);
+ 
+ /**
++ * tlb_flush_low_by_mmuidx:
++ * Like tlb_flush_by_mmuidx, for MMU indexes that hold nothing of the upper
++ * half of the address space: jump cache entries for that half stay.
++ * The _on_cpu forms queue the flush on @dst, if @safe as exclusive work.
++ */
++void tlb_flush_low_by_mmuidx(CPUState *cpu, MMUIdxMap idxmap);
++void tlb_flush_low_by_mmuidx_on_cpu(CPUState *dst, MMUIdxMap idxmap,
++                                    bool safe);
++void tlb_flush_range_by_mmuidx_on_cpu(CPUState *dst, vaddr addr, vaddr len,
++                                      MMUIdxMap idxmap, unsigned bits,
++                                      bool safe);
++
++/**
+  * tlb_flush_by_mmuidx_all_cpus_synced:
+  * @cpu: Originating CPU of the flush
+  * @idxmap: bitmap of MMU indexes to flush
+--- a/include/exec/tb-flush.h
++++ b/include/exec/tb-flush.h
+@@ -35,4 +35,7 @@
+ 
+ void tcg_flush_jmp_cache(CPUState *cs);
+ 
++/* The same for code in the lower half of the address space only. */
++void tcg_flush_jmp_cache_low(CPUState *cs);
++
+ #endif /* _TB_FLUSH_H_ */
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -2360,6 +2360,7 @@
+     .cpu_exec_halt = arm_cpu_exec_halt,
+     .cpu_exec_reset = cpu_reset,
+     .do_interrupt = arm_cpu_do_interrupt,
++    .do_interrupt_unlocked = arm_cpu_do_interrupt_unlocked,
+     .do_transaction_failed = arm_cpu_do_transaction_failed,
+     .do_unaligned_access = arm_cpu_do_unaligned_access,
+     .adjust_watchpoint_address = arm_adjust_watchpoint_address,
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -1211,6 +1211,7 @@
+ extern const VMStateDescription vmstate_arm_cpu;
+ 
+ void arm_cpu_do_interrupt(CPUState *cpu);
++bool arm_cpu_do_interrupt_unlocked(CPUState *cpu);
+ void arm_v7m_cpu_do_interrupt(CPUState *cpu);
+ 
+ hwaddr arm_cpu_get_phys_page_attrs_debug(CPUState *cpu, vaddr addr,
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -2127,23 +2127,23 @@
+     },
+     /* The counter itself */
+     { .name = "CNTPCT", .cp = 15, .crm = 14, .opc1 = 0,
+-      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW,
+       .accessfn = gt_pct_access,
+       .readfn = gt_cnt_read, .resetfn = arm_cp_reset_ignore,
+     },
+     { .name = "CNTPCT_EL0", .state = ARM_CP_STATE_AA64,
+       .opc0 = 3, .opc1 = 3, .crn = 14, .crm = 0, .opc2 = 1,
+-      .access = PL0_R, .type = ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_NO_RAW,
+       .accessfn = gt_pct_access, .readfn = gt_cnt_read,
+     },
+     { .name = "CNTVCT", .cp = 15, .crm = 14, .opc1 = 1,
+-      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW,
+       .accessfn = gt_vct_access,
+       .readfn = gt_virt_cnt_read, .resetfn = arm_cp_reset_ignore,
+     },
+     { .name = "CNTVCT_EL0", .state = ARM_CP_STATE_AA64,
+       .opc0 = 3, .opc1 = 3, .crn = 14, .crm = 0, .opc2 = 2,
+-      .access = PL0_R, .type = ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_NO_RAW,
+       .accessfn = gt_vct_access, .readfn = gt_virt_cnt_read,
+     },
+     /* Comparison value, indicating when the timer goes off */
+@@ -2228,23 +2228,23 @@
+  */
+ static const ARMCPRegInfo gen_timer_ecv_cp_reginfo[] = {
+     { .name = "CNTVCTSS", .cp = 15, .crm = 14, .opc1 = 9,
+-      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW,
+       .accessfn = gt_vct_access,
+       .readfn = gt_virt_cnt_read, .resetfn = arm_cp_reset_ignore,
+     },
+     { .name = "CNTVCTSS_EL0", .state = ARM_CP_STATE_AA64,
+       .opc0 = 3, .opc1 = 3, .crn = 14, .crm = 0, .opc2 = 6,
+-      .access = PL0_R, .type = ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_NO_RAW,
+       .accessfn = gt_vct_access, .readfn = gt_virt_cnt_read,
+     },
+     { .name = "CNTPCTSS", .cp = 15, .crm = 14, .opc1 = 8,
+-      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_64BIT | ARM_CP_NO_RAW,
+       .accessfn = gt_pct_access,
+       .readfn = gt_cnt_read, .resetfn = arm_cp_reset_ignore,
+     },
+     { .name = "CNTPCTSS_EL0", .state = ARM_CP_STATE_AA64,
+       .opc0 = 3, .opc1 = 3, .crn = 14, .crm = 0, .opc2 = 5,
+-      .access = PL0_R, .type = ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_NO_RAW,
+       .accessfn = gt_pct_access, .readfn = gt_cnt_read,
+     },
+ };
+@@ -2306,7 +2306,7 @@
+     },
+     { .name = "CNTVCT_EL0", .state = ARM_CP_STATE_AA64,
+       .opc0 = 3, .opc1 = 3, .crn = 14, .crm = 0, .opc2 = 2,
+-      .access = PL0_R, .type = ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_NO_RAW,
+       .readfn = gt_virt_cnt_read,
+     },
+ };
+@@ -2318,7 +2318,7 @@
+ static const ARMCPRegInfo gen_timer_ecv_cp_reginfo[] = {
+     { .name = "CNTVCTSS_EL0", .state = ARM_CP_STATE_AA64,
+       .opc0 = 3, .opc1 = 3, .crn = 14, .crm = 0, .opc2 = 6,
+-      .access = PL0_R, .type = ARM_CP_NO_RAW | ARM_CP_IO,
++      .access = PL0_R, .type = ARM_CP_NO_RAW,
+       .readfn = gt_virt_cnt_read,
+     },
+ };
+@@ -2776,9 +2776,24 @@
+     if (cpreg_field_type(ri) == MO_64 &&
+         extract64(raw_read(env, ri) ^ value, 48, 16) != 0) {
+         ARMCPU *cpu = env_archcpu(env);
+-        tlb_flush(CPU(cpu));
++
++        if (arm_feature(env, ARM_FEATURE_EL2) ||
++            arm_feature(env, ARM_FEATURE_EL3)) {
++            tlb_flush(CPU(cpu));
++        } else {
++            /*
++             * Under PAN, EL1 reaches only the kernel's own global pages, and
++             * the physical indexes know no ASID. Both stay.
++             */
++            tlb_flush_low_by_mmuidx(CPU(cpu), ARMMMUIdxBit_E10_0 |
++                                              ARMMMUIdxBit_E10_0_GCS |
++                                              ARMMMUIdxBit_E10_1 |
++                                              ARMMMUIdxBit_E10_1_GCS);
++        }
+     }
+     raw_write(env, ri, value);
++    /* Pairs with the barrier of a TLBI by ASID on another vCPU. */
++    smp_mb();
+ }
+ 
+ static void vmsa_tcr_ttbr_el2_write(CPUARMState *env, const ARMCPRegInfo *ri,
+@@ -8062,7 +8077,23 @@
+ 
+ const ARMCPRegInfo *get_arm_cp_reginfo(GHashTable *cpregs, uint32_t encoded_cp)
+ {
+-    return g_hash_table_lookup(cpregs, (gpointer)(uintptr_t)encoded_cp);
++    /* The table is complete, and constant, once a vCPU runs. */
++    static __thread struct {
++        GHashTable *cpregs;
++        uint32_t encoded_cp;
++        const ARMCPRegInfo *ri;
++    } cache[64], *c;
++
++    if (!current_cpu) {
++        return g_hash_table_lookup(cpregs, (gpointer)(uintptr_t)encoded_cp);
++    }
++    c = &cache[(encoded_cp ^ (encoded_cp >> 5) ^ (encoded_cp >> 11)) & 63];
++    if (c->cpregs != cpregs || c->encoded_cp != encoded_cp) {
++        c->ri = g_hash_table_lookup(cpregs, (gpointer)(uintptr_t)encoded_cp);
++        c->encoded_cp = encoded_cp;
++        c->cpregs = cpregs;
++    }
++    return c->ri;
+ }
+ 
+ void arm_cp_write_ignore(CPUARMState *env, const ARMCPRegInfo *ri,
+@@ -9492,6 +9523,24 @@
+  *       and KVM to re-inject guest debug exceptions, and to
+  *       inject a Synchronous-External-Abort.
+  */
++bool arm_cpu_do_interrupt_unlocked(CPUState *cs)
++{
++    ARMCPU *cpu = ARM_CPU(cs);
++
++    switch (cs->exception_index) {
++    case EXCP_UDEF:
++    case EXCP_SWI:
++    case EXCP_BKPT:
++    case EXCP_PREFETCH_ABORT:
++    case EXCP_DATA_ABORT:
++        /* The hooks are the only part of these that reaches other devices. */
++        return QLIST_EMPTY(&cpu->pre_el_change_hooks) &&
++               QLIST_EMPTY(&cpu->el_change_hooks);
++    default:
++        return false;
++    }
++}
++
+ void arm_cpu_do_interrupt(CPUState *cs)
+ {
+     ARMCPU *cpu = ARM_CPU(cs);
+@@ -9536,7 +9585,7 @@
+      * BQL needs to be held for any modification of
+      * cs->interrupt_request.
+      */
+-    g_assert(bql_locked());
++    g_assert(bql_locked() || arm_cpu_do_interrupt_unlocked(cs));
+ 
+     arm_call_pre_el_change_hook(cpu);
+ 
+@@ -9549,7 +9598,8 @@
+ 
+     arm_call_el_change_hook(cpu);
+ 
+-    if (!kvm_enabled()) {
++    /* Unlocked, we come from cpu_handle_exception, which never chains TBs. */
++    if (!kvm_enabled() && bql_locked()) {
+         cpu_set_interrupt(cs, CPU_INTERRUPT_EXITTB);
+     }
+ 
+--- a/target/arm/tcg/helper-a64.c
++++ b/target/arm/tcg/helper-a64.c
+@@ -686,9 +686,11 @@
+         goto illegal_return;
+     }
+ 
+-    bql_lock();
+-    arm_call_pre_el_change_hook(cpu);
+-    bql_unlock();
++    if (!QLIST_EMPTY(&cpu->pre_el_change_hooks)) {
++        bql_lock();
++        arm_call_pre_el_change_hook(cpu);
++        bql_unlock();
++    }
+ 
+     if (!return_to_aa64) {
+         env->aarch64 = false;
+@@ -753,9 +755,11 @@
+      */
+     aarch64_sve_change_el(env, cur_el, new_el, return_to_aa64);
+ 
+-    bql_lock();
+-    arm_call_el_change_hook(cpu);
+-    bql_unlock();
++    if (!QLIST_EMPTY(&cpu->el_change_hooks)) {
++        bql_lock();
++        arm_call_el_change_hook(cpu);
++        bql_unlock();
++    }
+ 
+     return;
+ 
+--- a/target/arm/tcg/tlb-insns.c
++++ b/target/arm/tcg/tlb-insns.c
+@@ -323,6 +323,73 @@
+     tlb_flush_by_mmuidx_all_cpus_synced(cs, mask);
+ }
+ 
++/*
++ * vmsa_ttbr_write() flushes on every change of ASID, so a vCPU holds non-global
++ * entries of one ASID only, the one it runs now. A vCPU that switches to @value's
++ * ASID while we look starts from an empty TLB and sees the new page tables.
++ */
++static bool runs_asid(CPUState *cs, uint64_t value)
++{
++    CPUARMState *env = cpu_env(cs);
++    uint64_t tcr = qatomic_read(&env->cp15.tcr_el[1]);
++    uint64_t ttbr = tcr & (1 << 22) ? qatomic_read(&env->cp15.ttbr1_el[1])
++                                    : qatomic_read(&env->cp15.ttbr0_el[1]);
++
++    return !extract64(ttbr ^ value, 48, tcr & (1ull << 36) ? 16 : 8);
++}
++
++static bool tlbi_by_asid(CPUARMState *env)
++{
++    return !arm_feature(env, ARM_FEATURE_EL2) &&
++           !arm_feature(env, ARM_FEATURE_EL3);
++}
++
++static void tlbi_aa64_aside1is_write(CPUARMState *env, const ARMCPRegInfo *ri,
++                                     uint64_t value)
++{
++    CPUState *cs = env_cpu(env), *dst;
++    int mask = ARMMMUIdxBit_E10_0 | ARMMMUIdxBit_E10_0_GCS |
++               ARMMMUIdxBit_E10_1 | ARMMMUIdxBit_E10_1_GCS;
++    bool remote = false;
++
++    if (!tlbi_by_asid(env)) {
++        tlbi_aa64_vmalle1is_write(env, ri, value);
++        return;
++    }
++    smp_mb();
++    CPU_FOREACH(dst) {
++        if (dst != cs && runs_asid(dst, value)) {
++            tlb_flush_low_by_mmuidx_on_cpu(dst, mask, false);
++            remote = true;
++        }
++    }
++    if (remote) {
++        tlb_flush_low_by_mmuidx_on_cpu(cs, mask, true);
++    } else if (runs_asid(cs, value)) {
++        tlb_flush_low_by_mmuidx(cs, mask);
++    }
++}
++
++static void tlbi_range_by_asid(CPUARMState *env, uint64_t value, vaddr addr,
++                               vaddr len, int mask, int bits)
++{
++    CPUState *cs = env_cpu(env), *dst;
++    bool remote = false;
++
++    smp_mb();
++    CPU_FOREACH(dst) {
++        if (dst != cs && runs_asid(dst, value)) {
++            tlb_flush_range_by_mmuidx_on_cpu(dst, addr, len, mask, bits, false);
++            remote = true;
++        }
++    }
++    if (remote) {
++        tlb_flush_range_by_mmuidx_on_cpu(cs, addr, len, mask, bits, true);
++    } else if (runs_asid(cs, value)) {
++        tlb_flush_range_by_mmuidx(cs, addr, len, mask, bits);
++    }
++}
++
+ static void tlbi_aa64_vmalle1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                     uint64_t value)
+ {
+@@ -442,6 +509,21 @@
+     tlb_flush_page_bits_by_mmuidx_all_cpus_synced(cs, pageaddr, mask, bits);
+ }
+ 
++/* VAE1IS, VALE1IS: the forms that name an ASID */
++static void tlbi_aa64_vae1is_asid_write(CPUARMState *env,
++                                        const ARMCPRegInfo *ri, uint64_t value)
++{
++    int mask = vae1_tlbmask(env);
++    uint64_t pageaddr = sextract64(value << 12, 0, 56);
++
++    if (!tlbi_by_asid(env) || (int64_t)pageaddr < 0) {
++        tlbi_aa64_vae1is_write(env, ri, value);
++        return;
++    }
++    tlbi_range_by_asid(env, value, pageaddr, TARGET_PAGE_SIZE, mask,
++                       vae1_tlbbits(env, pageaddr));
++}
++
+ static void tlbi_aa64_vae1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                  uint64_t value)
+ {
+@@ -642,13 +724,13 @@
+       .access = PL1_W, .accessfn = access_ttlbis,
+       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .fgt = FGT_TLBIVAE1IS,
+-      .writefn = tlbi_aa64_vae1is_write },
++      .writefn = tlbi_aa64_vae1is_asid_write },
+     { .name = "TLBI_ASIDE1IS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 3, .opc2 = 2,
+       .access = PL1_W, .accessfn = access_ttlbis,
+       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .fgt = FGT_TLBIASIDE1IS,
+-      .writefn = tlbi_aa64_vmalle1is_write },
++      .writefn = tlbi_aa64_aside1is_write },
+     { .name = "TLBI_VAAE1IS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 3, .opc2 = 3,
+       .access = PL1_W, .accessfn = access_ttlbis,
+@@ -660,7 +742,7 @@
+       .access = PL1_W, .accessfn = access_ttlbis,
+       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .fgt = FGT_TLBIVALE1IS,
+-      .writefn = tlbi_aa64_vae1is_write },
++      .writefn = tlbi_aa64_vae1is_asid_write },
+     { .name = "TLBI_VAALE1IS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 3, .opc2 = 7,
+       .access = PL1_W, .accessfn = access_ttlbis,
+@@ -937,6 +1019,24 @@
+     do_rvae_write(env, value, vae1_tlbmask(env), true);
+ }
+ 
++/* RVAE1IS, RVALE1IS: the forms that name an ASID */
++static void tlbi_aa64_rvae1is_asid_write(CPUARMState *env,
++                                         const ARMCPRegInfo *ri,
++                                         uint64_t value)
++{
++    int mask = vae1_tlbmask(env);
++    ARMMMUIdx one_idx = ARM_MMU_IDX_A | ctz32(mask);
++    TLBIRange range;
++
++    if (!tlbi_by_asid(env) || extract64(value, 36, 1)) {
++        tlbi_aa64_rvae1is_write(env, ri, value);
++        return;
++    }
++    range = tlbi_aa64_get_range(env, one_idx, value);
++    tlbi_range_by_asid(env, value, range.base, range.length, mask,
++                       tlbbits_for_regime(env, one_idx, range.base));
++}
++
+ static void tlbi_aa64_rvae2_write(CPUARMState *env,
+                                   const ARMCPRegInfo *ri,
+                                   uint64_t value)
+@@ -1017,7 +1117,7 @@
+       .access = PL1_W, .accessfn = access_ttlbis,
+       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .fgt = FGT_TLBIRVAE1IS,
+-      .writefn = tlbi_aa64_rvae1is_write },
++      .writefn = tlbi_aa64_rvae1is_asid_write },
+     { .name = "TLBI_RVAAE1IS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 2, .opc2 = 3,
+       .access = PL1_W, .accessfn = access_ttlbis,
+@@ -1029,7 +1129,7 @@
+       .access = PL1_W, .accessfn = access_ttlbis,
+       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
+       .fgt = FGT_TLBIRVALE1IS,
+-      .writefn = tlbi_aa64_rvae1is_write },
++      .writefn = tlbi_aa64_rvae1is_asid_write },
+     { .name = "TLBI_RVAALE1IS", .state = ARM_CP_STATE_AA64,
+       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 2, .opc2 = 7,
+       .access = PL1_W, .accessfn = access_ttlbis,

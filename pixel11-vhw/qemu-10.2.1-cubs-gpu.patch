@@ -1,0 +1,274 @@
+--- a/hw/display/virtio-gpu-base.c
++++ b/hw/display/virtio-gpu-base.c
+@@ -67,6 +67,20 @@
+         .refresh_rate = g->req_state[scanout].refresh_rate,
+     };
+ 
++    const char *panel = getenv("CUBS_PANEL");
++
++    /*
++     * A phone's panel, "hz,width in mm,height in mm": it has one mode. Android
++     * takes the largest of a monitor's modes for the size of the panel, and
++     * scales the camera cutout and the rounded corners by that.
++     */
++    if (panel && sscanf(panel, "%" SCNu32 ",%" SCNu16 ",%" SCNu16,
++                        &info.refresh_rate, &info.width_mm,
++                        &info.height_mm) == 3) {
++        info.refresh_rate *= 1000;
++        info.maxx = 1;
++    }
++
+     for (output_idx = 0, node = g->conf.outputs;
+          output_idx <= scanout && node; output_idx++, node = node->next) {
+         if (output_idx == scanout && node->value && node->value->name) {
+--- a/hw/display/virtio-gpu-rutabaga.c
++++ b/hw/display/virtio-gpu-rutabaga.c
+@@ -4,6 +4,9 @@
+ #include "qapi/error.h"
+ #include "qemu/error-report.h"
+ #include "qemu/iov.h"
++#include "qemu/main-loop.h"
++#include "qemu/timer.h"
++#include <sys/mman.h>
+ #include "trace.h"
+ #include "hw/virtio/virtio.h"
+ #include "hw/virtio/virtio-gpu.h"
+@@ -232,16 +235,60 @@
+     CHECK(!result, cmd);
+ }
+ 
++/*
++ * The guest's screen. All page flips are copied to this one surface. With
++ * CUBS_SCREEN=file it also is that file, for a viewer to map: a page with
++ * struct screen_head, then the pixels. @seq is odd while they are written.
++ */
++#define SCREEN_PIXELS 4096
++
++static struct screen_head {
++    uint32_t magic, seq, active, width, height, stride, format;
++} *screen;
++
++static void screen_set(struct virtio_gpu_scanout *scanout,
++                       pixman_format_code_t format, int width, int height)
++{
++    size_t size = SCREEN_PIXELS + (size_t)width * height * 4;
++    const char *path = getenv("CUBS_SCREEN");
++    int fd = path ? open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0600) : -1;
++    void *map = MAP_FAILED;
++
++    if (fd >= 0) {
++        if (ftruncate(fd, size) == 0) {
++            map = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++        }
++        close(fd);
++    }
++    if (map == MAP_FAILED) {
++        map = g_malloc0(size);
++    }
++    /* A former mapping is left alone: a listener may still look at it. */
++    screen = map;
++    screen->width = width;
++    screen->height = height;
++    screen->stride = width * 4;
++    screen->seq = (screen->seq + 1) & ~1u;
++    screen->format = format;
++    qatomic_store_release(&screen->magic, 0x53425543); /* CUBS */
++
++    scanout->ds = qemu_create_displaysurface_from(width, height, format,
++                                                  width * 4,
++                                                  map + SCREEN_PIXELS);
++    dpy_gfx_replace_surface(scanout->con, scanout->ds);
++}
++
+ static void
+ rutabaga_cmd_resource_flush(VirtIOGPU *g, struct virtio_gpu_ctrl_command *cmd)
+ {
+-    int32_t result, i;
+-    struct virtio_gpu_scanout *scanout = NULL;
++    int32_t result;
++    struct virtio_gpu_scanout *scanout;
+     struct virtio_gpu_simple_resource *res;
+     struct rutabaga_transfer transfer = { 0 };
+     struct iovec transfer_iovec;
+     struct virtio_gpu_resource_flush rf;
+-    bool found = false;
++    DeviceState *transport;
++    bool in_io;
+ 
+     VirtIOGPUBase *vb = VIRTIO_GPU_BASE(g);
+     VirtIOGPURutabaga *vr = VIRTIO_GPU_RUTABAGA(g);
+@@ -256,31 +303,36 @@
+     res = virtio_gpu_find_resource(g, rf.resource_id);
+     CHECK(res, cmd);
+ 
+-    for (i = 0; i < vb->conf.max_outputs; i++) {
+-        scanout = &vb->scanout[i];
+-        if (i == res->scanout_bitmask) {
+-            found = true;
+-            break;
+-        }
+-    }
+-
+-    if (!found) {
++    scanout = &vb->scanout[0];
++    if (!scanout->ds || scanout->resource_id != rf.resource_id) {
+         return;
+     }
+ 
+-    transfer.x = 0;
+-    transfer.y = 0;
+-    transfer.z = 0;
+     transfer.w = res->width;
+     transfer.h = res->height;
+     transfer.d = 1;
+ 
+-    transfer_iovec.iov_base = pixman_image_get_data(res->image);
++    transfer_iovec.iov_base = surface_data(scanout->ds);
+     transfer_iovec.iov_len = res->width * res->height * 4;
+ 
++    /*
++     * This waits for the graphics card. The vCPUs need not: only this thread
++     * touches the queue, and a device reset is handed to it as well. Neither
++     * is their access to the registers re-entrant, which the guard would say.
++     */
++    qatomic_set(&screen->seq, screen->seq + 1);
++    smp_mb();
++    transport = qdev_get_parent_bus(DEVICE(g))->parent;
++    in_io = transport->mem_reentrancy_guard.engaged_in_io;
++    transport->mem_reentrancy_guard.engaged_in_io = false;
++    bql_unlock();
+     result = rutabaga_resource_transfer_read(vr->rutabaga, 0,
+                                              rf.resource_id, &transfer,
+                                              &transfer_iovec);
++    bql_lock();
++    transport->mem_reentrancy_guard.engaged_in_io = in_io;
++    qatomic_set(&screen->active, 1);
++    qatomic_store_release(&screen->seq, screen->seq + 1);
+     CHECK(!result, cmd);
+     dpy_gfx_update_full(scanout->con);
+ }
+@@ -291,6 +343,7 @@
+     struct virtio_gpu_simple_resource *res;
+     struct virtio_gpu_scanout *scanout = NULL;
+     struct virtio_gpu_set_scanout ss;
++    pixman_format_code_t pformat;
+ 
+     VirtIOGPUBase *vb = VIRTIO_GPU_BASE(g);
+     VirtIOGPURutabaga *vr = VIRTIO_GPU_RUTABAGA(g);
+@@ -306,6 +359,12 @@
+     scanout = &vb->scanout[ss.scanout_id];
+ 
+     if (ss.resource_id == 0) {
++        if (screen) {
++            qatomic_set(&screen->active, 0);
++            qatomic_store_release(&screen->seq, screen->seq + 2);
++        }
++        scanout->ds = NULL;
++        scanout->resource_id = 0;
+         dpy_gfx_replace_surface(scanout->con, NULL);
+         dpy_gl_scanout_disable(scanout->con);
+         return;
+@@ -314,25 +373,17 @@
+     res = virtio_gpu_find_resource(g, ss.resource_id);
+     CHECK(res, cmd);
+ 
+-    if (!res->image) {
+-        pixman_format_code_t pformat;
+-        pformat = virtio_gpu_get_pixman_format(res->format);
+-        CHECK(pformat, cmd);
+-
+-        res->image = pixman_image_create_bits(pformat,
+-                                              res->width,
+-                                              res->height,
+-                                              NULL, 0);
+-        CHECK(res->image, cmd);
+-        pixman_image_ref(res->image);
++    /* A page flip keeps the surface; only a mode switch needs a new one. */
++    pformat = virtio_gpu_get_pixman_format(res->format);
++    CHECK(pformat, cmd);
++    if (!scanout->ds || surface_width(scanout->ds) != res->width ||
++        surface_height(scanout->ds) != res->height ||
++        surface_format(scanout->ds) != pformat) {
++        screen_set(scanout, pformat, res->width, res->height);
+     }
+ 
+     vb->enable = 1;
+-
+-    /* realloc the surface ptr */
+-    scanout->ds = qemu_create_displaysurface_pixman(res->image);
+-    dpy_gfx_replace_surface(scanout->con, NULL);
+-    dpy_gfx_replace_surface(scanout->con, scanout->ds);
++    scanout->resource_id = ss.resource_id;
+     res->scanout_bitmask = ss.scanout_id;
+ }
+ 
+@@ -1068,8 +1119,41 @@
+     virtio_gpu_process_cmdq(g);
+ }
+ 
++/*
++ * Under load the guest is at times late to announce buffers that are in the
++ * queue already, or never does, and sends nothing further until they are
++ * answered. So look at the queue as well: if it holds the same unseen buffers
++ * twice in a row, take them.
++ */
++#define LOOK_MS 5
++
++static QEMUTimer *look_timer;
++
++static void virtio_gpu_rutabaga_look(void *opaque)
++{
++    static int seen = -1;
++    static unsigned missed;
++    VirtIOGPU *g = opaque;
++    VirtIODevice *vdev = VIRTIO_DEVICE(g);
++    VirtQueue *vq = virtio_get_queue(vdev, 0);
++    int at = -1;
++
++    if (virtio_queue_ready(vq) && !virtio_queue_empty(vq)) {
++        at = virtio_queue_get_last_avail_idx(vdev, 0);
++        if (at == seen) {
++            if (is_power_of_2(++missed)) {
++                warn_report("virtio-gpu: missed %u notifications", missed);
++            }
++            qemu_bh_schedule(g->ctrl_bh);
++        }
++    }
++    seen = at;
++    timer_mod(look_timer, qemu_clock_get_ms(QEMU_CLOCK_REALTIME) + LOOK_MS);
++}
++
+ static void virtio_gpu_rutabaga_realize(DeviceState *qdev, Error **errp)
+ {
++    ERRP_GUARD();
+     int num_capsets;
+     VirtIOGPUBase *bdev = VIRTIO_GPU_BASE(qdev);
+     VirtIOGPU *gpudev = VIRTIO_GPU(qdev);
+@@ -1094,6 +1178,12 @@
+ 
+     bdev->virtio_config.num_capsets = num_capsets;
+     virtio_gpu_device_realize(qdev, errp);
++    if (*errp) {
++        return;
++    }
++    look_timer = timer_new_ms(QEMU_CLOCK_REALTIME, virtio_gpu_rutabaga_look,
++                              gpudev);
++    timer_mod(look_timer, qemu_clock_get_ms(QEMU_CLOCK_REALTIME) + LOOK_MS);
+ }
+ 
+ static const Property virtio_gpu_rutabaga_properties[] = {
+--- a/hw/virtio/virtio.c
++++ b/hw/virtio/virtio.c
+@@ -1742,6 +1742,12 @@
+ 
+     if (virtio_vdev_has_feature(vdev, VIRTIO_RING_F_EVENT_IDX)) {
+         vring_set_avail_event(vq, vq->last_avail_idx);
++        /*
++         * A device that just pops until the queue is empty looks at the avail
++         * index next. Were that read to pass this write, the driver could
++         * have added a buffer without seeing that it has to notify us.
++         */
++        smp_mb();
+     }
+ 
+     i = head;

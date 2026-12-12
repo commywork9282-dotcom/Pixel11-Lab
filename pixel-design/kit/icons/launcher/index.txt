@@ -1,0 +1,433 @@
+Drawn by Android in the dark theme at 192 px on the longer side; vectors also as SVG, with theme colours as currentColor.
+
+ic_add_circle_filled: VectorDrawable, 24×24 dp, drawn dark: ic_add_circle_filled.png
+  vector 24×24 dp; SVG: ic_add_circle_filled.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_all_set: VectorDrawable, 48×48 dp, drawn dark: ic_all_set.png
+  vector 48×48 dp; SVG: ic_all_set.svg
+ic_allapps_search: VectorDrawable, 24×24 dp, drawn dark: ic_allapps_search.png
+  vector 24×24 dp; SVG: ic_allapps_search.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/widgetPickerSearchTextColor: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_ambientcue_edu: VectorDrawable, 56×56 dp, drawn dark: ic_ambientcue_edu.png
+  vector 56×56 dp; SVG: ic_ambientcue_edu.svg
+ic_apps: VectorDrawable, 24×24 dp, drawn dark: ic_apps.png
+  vector 24×24 dp; SVG: ic_apps.svg
+  note: the whole icon is tinted with #ffffffff: its colours are currentColor
+ic_arrow_down_24dp: VectorDrawable, 24×24 dp, drawn dark: ic_arrow_down_24dp.png
+  vector 24×24 dp; SVG: ic_arrow_down_24dp.svg
+  note: the whole icon is tinted with android:attr/colorControlNormal: its colours are currentColor
+ic_aspect_ratio: VectorDrawable, 24×24 dp, drawn dark: ic_aspect_ratio.png
+  vector 24×24 dp; SVG: ic_aspect_ratio.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_assistant_search: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_assistant_search.png
+  vector 20×20 dp; SVG: ic_assistant_search.svg
+ic_battery_widget_category: VectorDrawable, 24×24 dp, drawn dark: ic_battery_widget_category.png
+  vector 24×24 dp; SVG: ic_battery_widget_category.svg
+ic_block_no_shadow: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_block_no_shadow.png
+  vector 20×20 dp; SVG: ic_block_no_shadow.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_branded_spark: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_branded_spark.png
+  vector 20×20 dp; SVG: ic_branded_spark.svg
+ic_bubble_button: VectorDrawable, 24×24 dp, drawn dark: ic_bubble_button.png
+  vector 24×24 dp; SVG: ic_bubble_button.svg
+ic_caption_desktop_button_foreground: VectorDrawable, 108.2×108.2 dp, drawn dark: ic_caption_desktop_button_foreground.png
+  vector 108×108 dp; SVG: ic_caption_desktop_button_foreground.svg
+ic_chevron_down: VectorDrawable, 48×48 dp, drawn dark: ic_chevron_down.png
+  vector 48×48 dp; SVG: ic_chevron_down.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_chevron_end: VectorDrawable, 24×24 dp, drawn dark: ic_chevron_end.png
+  vector 24×24 dp; SVG: ic_chevron_end.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_chevron_end_rounded: VectorDrawable, 24×24 dp, drawn dark: ic_chevron_end_rounded.png
+  vector 24×24 dp; SVG: ic_chevron_end_rounded.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_chevron_left_rounded_700: VectorDrawable, 24×24 dp, drawn dark: ic_chevron_left_rounded_700.png
+  vector 24×24 dp; SVG: ic_chevron_left_rounded_700.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: com.google.android.apps.nexuslauncher:attr/pageIndicatorDotColor is drawn as currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_chevron_right: VectorDrawable, 48×48 dp, drawn dark: ic_chevron_right.png
+  vector 48×48 dp; SVG: ic_chevron_right.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_chevron_start: VectorDrawable, 24×24 dp, drawn dark: ic_chevron_start.png
+  vector 24×24 dp; SVG: ic_chevron_start.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_chevron_start_rounded: VectorDrawable, 24×24 dp, drawn dark: ic_chevron_start_rounded.png
+  vector 24×24 dp; SVG: ic_chevron_start_rounded.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_circle_dismiss: VectorDrawable, 24×24 dp, drawn dark: ic_circle_dismiss.png
+  vector 24×24 dp; SVG: ic_circle_dismiss.svg
+ic_clock_black_24dp: VectorDrawable, 24×24 dp, drawn dark: ic_clock_black_24dp.png
+  vector 24×24 dp; SVG: ic_clock_black_24dp.svg
+ic_clone_app_badge: VectorDrawable, 24×24 dp, drawn dark: ic_clone_app_badge.png
+  vector 24×24 dp; SVG: ic_clone_app_badge.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/badge_tint_clone = #FF3C4043: its colours are currentColor
+ic_close: VectorDrawable, 52.2×52.2 dp, drawn dark: ic_close.png
+  vector 52×52 dp; SVG: ic_close.svg
+ic_close_no_background: VectorDrawable, 24×24 dp, drawn dark: ic_close_no_background.png
+  vector 24×24 dp; SVG: ic_close_no_background.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_close_pin_keyboard_snackbar: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_close_pin_keyboard_snackbar.png
+  vector 20×20 dp; SVG: ic_close_pin_keyboard_snackbar.svg
+ic_close_white: VectorDrawable, 24×24 dp, drawn dark: ic_close_white.png
+  vector 24×24 dp; SVG: ic_close_white.svg
+ic_close_white_rounded: VectorDrawable, 24×24 dp, drawn dark: ic_close_white_rounded.png
+  vector 24×24 dp; SVG: ic_close_white_rounded.svg
+ic_close_work_edu: VectorDrawable, 24×24 dp, drawn dark: ic_close_work_edu.png
+  vector 24×24 dp; SVG: ic_close_work_edu.svg
+ic_conversations_widget_category: VectorDrawable, 48×48 dp, drawn dark: ic_conversations_widget_category.png
+  vector 48×48 dp; SVG: ic_conversations_widget_category.svg
+  note: #0 is drawn as currentColor
+  note: #0 is drawn as currentColor
+ic_corp_off: VectorDrawable, 24×24 dp, drawn dark: ic_corp_off.png
+  vector 24×24 dp; SVG: ic_corp_off.svg
+ic_create: VectorDrawable, 24×24 dp, drawn dark: ic_create.png
+  vector 24×24 dp; SVG: ic_create.svg
+ic_create_avd: AnimatedVectorDrawable, 24×24 dp, drawn dark: ic_create_avd.png
+  vector 24×24 dp; SVG: ic_create_avd.svg
+  note: drawn from ic_create inside a animated-vector
+ic_create_new_folder: VectorDrawable, 24×24 dp, drawn dark: ic_create_new_folder.png
+  vector 24×24 dp; SVG: ic_create_new_folder.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_delete: VectorDrawable, 24×24 dp, drawn dark: ic_delete.png
+  vector 24×24 dp; SVG: ic_delete.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_desktop: VectorDrawable, 24×24 dp, drawn dark: ic_desktop.png
+  vector 24×24 dp; SVG: ic_desktop.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_desktop_add: VectorDrawable, 24×24 dp, drawn dark: ic_desktop_add.png
+  vector 24×24 dp; SVG: ic_desktop_add.svg
+ic_desktop_task: VectorDrawable, 20.2×16 dp, drawn dark: ic_desktop_task.png
+  vector 20×16 dp; SVG: ic_desktop_task.svg
+ic_desktop_with_bg: VectorDrawable, 48×48 dp, drawn dark: ic_desktop_with_bg.png
+  vector 48×48 dp; SVG: ic_desktop_with_bg.svg
+ic_disable_app_lock_button: VectorDrawable, 24×24 dp, drawn dark: ic_disable_app_lock_button.png
+  vector 24×24 dp; SVG: ic_disable_app_lock_button.svg
+ic_done: VectorDrawable, 24×24 dp, drawn dark: ic_done.png
+  vector 24×24 dp; SVG: ic_done.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_enable_app_lock_button: VectorDrawable, 24×24 dp, drawn dark: ic_enable_app_lock_button.png
+  vector 24×24 dp; SVG: ic_enable_app_lock_button.svg
+ic_error_icon: VectorDrawable, 24×24 dp, drawn dark: ic_error_icon.png
+  vector 24×24 dp; SVG: ic_error_icon.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+ic_expand_arrows: VectorDrawable, 24×24 dp, drawn dark: ic_expand_arrows.png
+  vector 24×24 dp; SVG: ic_expand_arrows.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_flag: VectorDrawable, 24×24 dp, drawn dark: ic_flag.png
+  vector 24×24 dp; SVG: ic_flag.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_game: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_game.png
+  vector 20×20 dp; SVG: ic_game.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_gm_close_24: VectorDrawable, 24×24 dp, drawn dark: ic_gm_close_24.png
+  vector 24×24 dp; SVG: ic_gm_close_24.svg
+ic_handoff_suggestion_badge: AdaptiveIconDrawable, 16×16 dp, drawn dark: ic_handoff_suggestion_badge.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@com.google.android.apps.nexuslauncher:color/taskbar_handoff_suggestion_badge_background_color = #FF1A73E8">
+  |   <foreground drawable="@com.google.android.apps.nexuslauncher:drawable/ic_handoff_suggestion_badge_foreground">
+  |   <monochrome drawable="@com.google.android.apps.nexuslauncher:drawable/ic_handoff_suggestion_badge_foreground">
+ic_handoff_suggestion_badge_foreground: VectorDrawable, 24×24 dp, drawn dark: ic_handoff_suggestion_badge_foreground.png
+  vector 24×24 dp; SVG: ic_handoff_suggestion_badge_foreground.svg
+  note: the whole icon is tinted with #ffffffff: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_home_screen_files_context_menu_copy_file: VectorDrawable, 24×24 dp, drawn dark: ic_home_screen_files_context_menu_copy_file.png
+  vector 24×24 dp; SVG: ic_home_screen_files_context_menu_copy_file.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+ic_home_screen_files_context_menu_copy_folder: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_home_screen_files_context_menu_copy_folder.png
+  vector 20×20 dp; SVG: ic_home_screen_files_context_menu_copy_folder.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+ic_home_screen_files_context_menu_move_to_trash: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_home_screen_files_context_menu_move_to_trash.png
+  vector 20×20 dp; SVG: ic_home_screen_files_context_menu_move_to_trash.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+ic_home_screen_files_context_menu_open_in_app: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_home_screen_files_context_menu_open_in_app.png
+  vector 20×20 dp; SVG: ic_home_screen_files_context_menu_open_in_app.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+  note: autoMirrored: flipped in right-to-left languages
+ic_info_no_shadow: VectorDrawable, 24×24 dp, drawn dark: ic_info_no_shadow.png
+  vector 24×24 dp; SVG: ic_info_no_shadow.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_ink_selection: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_ink_selection.png
+  vector 20×20 dp; SVG: ic_ink_selection.svg
+ic_install_no_shadow: VectorDrawable, 24×24 dp, drawn dark: ic_install_no_shadow.png
+  vector 24×24 dp; SVG: ic_install_no_shadow.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_install_to_private: VectorDrawable, 24×24 dp, drawn dark: ic_install_to_private.png
+  vector 24×24 dp; SVG: ic_install_to_private.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_instant_app_badge: VectorDrawable, 24×24 dp, drawn dark: ic_instant_app_badge.png
+  vector 24×24 dp; SVG: ic_instant_app_badge.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/badge_tint_instant = #FF000000: its colours are currentColor
+ic_keyboard_black_24dp: VectorDrawable, 24×24 dp, drawn dark: ic_keyboard_black_24dp.png
+  vector 24×24 dp; SVG: ic_keyboard_black_24dp.svg
+ic_launcher_home: AdaptiveIconDrawable, 72×72 dp, drawn dark: ic_launcher_home.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@com.google.android.apps.nexuslauncher:color/icon_background = #FF4285F4">
+  |   <foreground>
+  |     <bitmap src="@com.google.android.apps.nexuslauncher:mipmap/ic_launcher_home_foreground">
+ic_lens_color_28: VectorDrawable, 28.2×28.2 dp, drawn dark: ic_lens_color_28.png
+  vector 28×28 dp; SVG: ic_lens_color_28.svg
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+ic_lock: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_lock.png
+  vector 20×20 dp; SVG: ic_lock.svg
+ic_lock_fill_40px: VectorDrawable, 40×40 dp, drawn dark: ic_lock_fill_40px.png
+  vector 40×40 dp; SVG: ic_lock_fill_40px.svg
+ic_magic_cue: VectorDrawable, 24×24 dp, drawn dark: ic_magic_cue.png
+  vector 24×24 dp; SVG: ic_magic_cue.svg
+ic_mic_color_28: VectorDrawable, 28.2×28.2 dp, drawn dark: ic_mic_color_28.png
+  vector 28×28 dp; SVG: ic_mic_color_28.svg
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+  note: com.google.android.apps.nexuslauncher:attr/qsbIconTint is drawn as currentColor
+ic_more_vert_dots: VectorDrawable, 24×24 dp, drawn dark: ic_more_vert_dots.png
+  vector 24×24 dp; SVG: ic_more_vert_dots.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_mtrl_arrow_circle: VectorDrawable, 24×24 dp, drawn dark: ic_mtrl_arrow_circle.png
+  vector 24×24 dp; SVG: ic_mtrl_arrow_circle.svg
+ic_mtrl_checked_circle: VectorDrawable, 24×24 dp, drawn dark: ic_mtrl_checked_circle.png
+  vector 24×24 dp; SVG: ic_mtrl_checked_circle.svg
+ic_mtrl_chip_checked_black: VectorDrawable, 24×24 dp, drawn dark: ic_mtrl_chip_checked_black.png
+  vector 24×24 dp; SVG: ic_mtrl_chip_checked_black.svg
+ic_mtrl_chip_checked_circle: VectorDrawable, 24×24 dp, drawn dark: ic_mtrl_chip_checked_circle.png
+  vector 24×24 dp; SVG: ic_mtrl_chip_checked_circle.svg
+  note: #0 is drawn as currentColor
+  note: #0 is drawn as currentColor
+ic_mtrl_chip_close_circle: VectorDrawable, 17.9×17.9 dp, drawn dark: ic_mtrl_chip_close_circle.png
+  vector 18×18 dp; SVG: ic_mtrl_chip_close_circle.svg
+ic_note_taking_widget_category: VectorDrawable, 48×48 dp, drawn dark: ic_note_taking_widget_category.png
+  vector 48×48 dp; SVG: ic_note_taking_widget_category.svg
+  note: autoMirrored: flipped in right-to-left languages
+ic_overview_share_copy: VectorDrawable, 14.1×16 dp, drawn dark: ic_overview_share_copy.png
+  vector 14×16 dp; SVG: ic_overview_share_copy.svg
+ic_overview_share_save: VectorDrawable, 12.2×13 dp, drawn dark: ic_overview_share_save.png
+  vector 12×13 dp; SVG: ic_overview_share_save.svg
+ic_palette: VectorDrawable, 24×24 dp, drawn dark: ic_palette.png
+  vector 24×24 dp; SVG: ic_palette.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_paste_spark: VectorDrawable, 24×24 dp, drawn dark: ic_paste_spark.png
+  vector 24×24 dp; SVG: ic_paste_spark.svg
+ic_pin: VectorDrawable, 24×24 dp, drawn dark: ic_pin.png
+  vector 24×24 dp; SVG: ic_pin.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_play_btn: VectorDrawable, 24×24 dp, drawn dark: ic_play_btn.png
+  vector 24×24 dp; SVG: ic_play_btn.svg
+ic_plus: VectorDrawable, 19×17.9 dp, drawn dark: ic_plus.png
+  vector 19×18 dp; SVG: ic_plus.svg
+ic_private_profile_app_badge: VectorDrawable, 24×24 dp, drawn dark: ic_private_profile_app_badge.png
+  vector 24×24 dp; SVG: ic_private_profile_app_badge.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/badge_tint_private = #FF3C4043: its colours are currentColor
+ic_private_profile_app_scroller_badge: VectorDrawable, 32×32 dp, drawn dark: ic_private_profile_app_scroller_badge.png
+  vector 32×32 dp; SVG: ic_private_profile_app_scroller_badge.svg
+  note: android:attr/textColorPrimaryInverse is drawn as currentColor
+  note: android:attr/textColorPrimaryInverse is drawn as currentColor
+ic_private_profile_divider_badge: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_private_profile_divider_badge.png
+  vector 20×20 dp; SVG: ic_private_profile_divider_badge.svg
+ic_private_space_with_background: VectorDrawable, 48×48 dp, drawn dark: ic_private_space_with_background.png
+  vector 48×48 dp; SVG: ic_private_space_with_background.svg
+ic_ps_settings: VectorDrawable, 40×40 dp, drawn dark: ic_ps_settings.png
+  vector 40×40 dp; SVG: ic_ps_settings.svg
+ic_query_builder: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_query_builder.png
+  vector 20×20 dp; SVG: ic_query_builder.svg
+  note: autoMirrored: flipped in right-to-left languages
+ic_remove_no_shadow: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_remove_no_shadow.png
+  vector 20×20 dp; SVG: ic_remove_no_shadow.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_remove_task_option: VectorDrawable, 24×24 dp, drawn dark: ic_remove_task_option.png
+  vector 24×24 dp; SVG: ic_remove_task_option.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_save_app_pair_left_right: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_save_app_pair_left_right.png
+  vector 20×20 dp; SVG: ic_save_app_pair_left_right.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_save_app_pair_up_down: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_save_app_pair_up_down.png
+  vector 20×20 dp; SVG: ic_save_app_pair_up_down.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_schedule: VectorDrawable, 24×24 dp, drawn dark: ic_schedule.png
+  vector 24×24 dp; SVG: ic_schedule.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_screenshot: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_screenshot.png
+  vector 20×20 dp; SVG: ic_screenshot.svg
+ic_search: VectorDrawable, 24×24 dp, drawn dark: ic_search.png
+  vector 24×24 dp; SVG: ic_search.svg
+ic_setting: VectorDrawable, 24×24 dp, drawn dark: ic_setting.png
+  vector 24×24 dp; SVG: ic_setting.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_share: VectorDrawable, 24×24 dp, drawn dark: ic_share.png
+  vector 24×24 dp; SVG: ic_share.svg
+ic_snapshot_widget_category: VectorDrawable, 192×192 dp, drawn dark: ic_snapshot_widget_category.png
+  vector 192×192 dp; SVG: ic_snapshot_widget_category.svg
+ic_sparkle: VectorDrawable, 24×24 dp, drawn dark: ic_sparkle.png
+  vector 24×24 dp; SVG: ic_sparkle.svg
+ic_split_horizontal: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_split_horizontal.png
+  vector 20×20 dp; SVG: ic_split_horizontal.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_split_vertical: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_split_vertical.png
+  vector 20×20 dp; SVG: ic_split_vertical.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_suggest_history: AdaptiveIconDrawable, 72×72 dp, drawn dark: ic_suggest_history.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@android:color/white = #FFFFFFFF">
+  |   <monochrome>
+  |     <vector tint="@android:color/black = #FF000000" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="48.0" viewportHeight="48.0">
+  |       <group pivotX="12.0" pivotY="12.0" scaleX="0.92" scaleY="0.92" translateX="12.0" translateY="12.0">
+  |         <path fillColor="#ffffffff" pathData="M15.3,16.7 L16.7,15.3 13,11.6V7H11V12.4ZM12,22Q9.925,22 8.1,21.212Q6.275,20.425 4.925,19.075Q3.575,17.725 2.788,15.9Q2,14.075 2,12Q2,9.925 2.788,8.1Q3.575,6.275 4.925,4.925Q6.275,3.575 8.1,2.787Q9.925,2 12,2Q14.075,2 15.9,2.787Q17.725,3.575 19.075,4.925Q20.425,6.275 21.212,8.1Q22,9.925 22,12Q22,14.075 21.212,15.9Q20.425,17.725 19.075,19.075Q17.725,20.425 15.9,21.212Q14.075,22 12,22ZM12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12ZM12,20Q15.325,20 17.663,17.663Q20,15.325 20,12Q20,8.675 17.663,6.337Q15.325,4 12,4Q8.675,4 6.338,6.337Q4,8.675 4,12Q4,15.325 6.338,17.663Q8.675,20 12,20Z">
+  |   <foreground>
+  |     <vector tint="@com.google.android.apps.nexuslauncher:color/web_icon_tint = #FF1A237E" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="48.0" viewportHeight="48.0">
+  |       <group pivotX="12.0" pivotY="12.0" scaleX="0.92" scaleY="0.92" translateX="12.0" translateY="12.0">
+  |         <path fillColor="#ffffffff" pathData="M15.3,16.7 L16.7,15.3 13,11.6V7H11V12.4ZM12,22Q9.925,22 8.1,21.212Q6.275,20.425 4.925,19.075Q3.575,17.725 2.788,15.9Q2,14.075 2,12Q2,9.925 2.788,8.1Q3.575,6.275 4.925,4.925Q6.275,3.575 8.1,2.787Q9.925,2 12,2Q14.075,2 15.9,2.787Q17.725,3.575 19.075,4.925Q20.425,6.275 21.212,8.1Q22,9.925 22,12Q22,14.075 21.212,15.9Q20.425,17.725 19.075,19.075Q17.725,20.425 15.9,21.212Q14.075,22 12,22ZM12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12Q12,12 12,12ZM12,20Q15.325,20 17.663,17.663Q20,15.325 20,12Q20,8.675 17.663,6.337Q15.325,4 12,4Q8.675,4 6.338,6.337Q4,8.675 4,12Q4,15.325 6.338,17.663Q8.675,20 12,20Z">
+ic_suggest_search: AdaptiveIconDrawable, 16×16 dp, drawn dark: ic_suggest_search.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@android:color/white = #FFFFFFFF">
+  |   <foreground>
+  |     <vector height="24.0dip" width="24.0dip" autoMirrored="true" viewportWidth="960.0" viewportHeight="960.0">
+  |       <group pivotX="480.0" pivotY="480.0" scaleX="0.46" scaleY="0.46">
+  |         <path fillColor="@android:color/black = #FF000000" pathData="M380,640Q271,640 195.5,564.5Q120,489 120,380Q120,271 195.5,195.5Q271,120 380,120Q489,120 564.5,195.5Q640,271 640,380Q640,424 626,463Q612,502 588,532L812,756Q823,767 823,784Q823,801 812,812Q801,823 784,823Q767,823 756,812L532,588Q502,612 463,626Q424,640 380,640ZM380,560Q455,560 507.5,507.5Q560,455 560,380Q560,305 507.5,252.5Q455,200 380,200Q305,200 252.5,252.5Q200,305 200,380Q200,455 252.5,507.5Q305,560 380,560Z">
+  |   <monochrome>
+  |     <vector height="24.0dip" width="24.0dip" autoMirrored="true" viewportWidth="960.0" viewportHeight="960.0">
+  |       <group pivotX="480.0" pivotY="480.0" scaleX="0.46" scaleY="0.46">
+  |         <path fillColor="@android:color/black = #FF000000" pathData="M380,640Q271,640 195.5,564.5Q120,489 120,380Q120,271 195.5,195.5Q271,120 380,120Q489,120 564.5,195.5Q640,271 640,380Q640,424 626,463Q612,502 588,532L812,756Q823,767 823,784Q823,801 812,812Q801,823 784,823Q767,823 756,812L532,588Q502,612 463,626Q424,640 380,640ZM380,560Q455,560 507.5,507.5Q560,455 560,380Q560,305 507.5,252.5Q455,200 380,200Q305,200 252.5,252.5Q200,305 200,380Q200,455 252.5,507.5Q305,560 380,560Z">
+ic_suggest_search_sparkle: AdaptiveIconDrawable, 72×72 dp, drawn dark: ic_suggest_search_sparkle.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@android:color/white = #FFFFFFFF">
+  |   <monochrome>
+  |     <vector tint="@android:color/black = #FF000000" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="1920.0" viewportHeight="1920.0">
+  |       <group pivotX="480.0" pivotY="480.0" scaleX="0.92" scaleY="0.92" translateX="480.0" translateY="480.0">
+  |         <path fillColor="#ffffffff" pathData="M784,840L532,588Q502,612 463,626Q424,640 380,640Q271,640 195.5,564.5Q120,489 120,380Q120,271 195.5,195.5Q271,120 380,120Q411,120 440,126.5Q469,133 495,146L433,208Q420,204 407,202Q394,200 380,200Q305,200 252.5,252.5Q200,305 200,380Q200,455 252.5,507.5Q305,560 380,560Q450,560 500.5,514.5Q551,469 559,400L639,400Q636,438 622.5,472Q609,506 588,532L840,784L784,840ZM700,480Q700,388 636,324Q572,260 480,260Q572,260 636,196Q700,132 700,40Q700,132 764,196Q828,260 920,260Q828,260 764,324Q700,388 700,480Z">
+  |   <foreground>
+  |     <vector tint="@com.google.android.apps.nexuslauncher:color/web_icon_tint = #FF1A237E" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="1920.0" viewportHeight="1920.0">
+  |       <group pivotX="480.0" pivotY="480.0" scaleX="0.92" scaleY="0.92" translateX="480.0" translateY="480.0">
+  |         <path fillColor="#ffffffff" pathData="M784,840L532,588Q502,612 463,626Q424,640 380,640Q271,640 195.5,564.5Q120,489 120,380Q120,271 195.5,195.5Q271,120 380,120Q411,120 440,126.5Q469,133 495,146L433,208Q420,204 407,202Q394,200 380,200Q305,200 252.5,252.5Q200,305 200,380Q200,455 252.5,507.5Q305,560 380,560Q450,560 500.5,514.5Q551,469 559,400L639,400Q636,438 622.5,472Q609,506 588,532L840,784L784,840ZM700,480Q700,388 636,324Q572,260 480,260Q572,260 636,196Q700,132 700,40Q700,132 764,196Q828,260 920,260Q828,260 764,324Q700,388 700,480Z">
+ic_suggest_trend: AdaptiveIconDrawable, 72×72 dp, drawn dark: ic_suggest_trend.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@android:color/white = #FFFFFFFF">
+  |   <monochrome>
+  |     <vector tint="@android:color/black = #FF000000" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="48.0" viewportHeight="48.0">
+  |       <group pivotX="12.0" pivotY="12.0" scaleX="0.92" scaleY="0.92" translateX="12.0" translateY="12.0">
+  |         <path fillColor="#ffffffff" pathData="M16,6v2h2.58l-5.17,5.17 -4,-4L2,16.59 3.41,18l6,-6 4,4L20,9.42V12h2V6z">
+  |   <foreground>
+  |     <vector tint="@com.google.android.apps.nexuslauncher:color/web_icon_tint = #FF1A237E" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="48.0" viewportHeight="48.0">
+  |       <group pivotX="12.0" pivotY="12.0" scaleX="0.92" scaleY="0.92" translateX="12.0" translateY="12.0">
+  |         <path fillColor="#ffffffff" pathData="M16,6v2h2.58l-5.17,5.17 -4,-4L2,16.59 3.41,18l6,-6 4,4L20,9.42V12h2V6z">
+ic_suggest_url: AdaptiveIconDrawable, 72×72 dp, drawn dark: ic_suggest_url.png
+  its XML:
+  | <adaptive-icon>
+  |   <background drawable="@android:color/white = #FFFFFFFF">
+  |   <monochrome>
+  |     <vector tint="@android:color/black = #FF000000" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="48.0" viewportHeight="48.0">
+  |       <group pivotX="12.0" pivotY="12.0" scaleX="0.92" scaleY="0.92" translateX="12.0" translateY="12.0">
+  |         <path fillColor="#ffffffff" pathData="M11 19.95V18Q10.175 18 9.588 17.413Q9 16.825 9 16V15L4.2 10.2Q4.125 10.65 4.062 11.1Q4 11.55 4 12Q4 15.025 5.988 17.3Q7.975 19.575 11 19.95ZM17.9 17.4Q18.925 16.275 19.462 14.887Q20 13.5 20 12Q20 9.55 18.638 7.525Q17.275 5.5 15 4.6V5Q15 5.825 14.413 6.412Q13.825 7 13 7H11V9Q11 9.425 10.713 9.712Q10.425 10 10 10H8V12H14Q14.425 12 14.713 12.287Q15 12.575 15 13V16H16Q16.65 16 17.175 16.387Q17.7 16.775 17.9 17.4ZM12 22Q9.925 22 8.1 21.212Q6.275 20.425 4.925 19.075Q3.575 17.725 2.788 15.9Q2 14.075 2 12Q2 9.925 2.788 8.1Q3.575 6.275 4.925 4.925Q6.275 3.575 8.1 2.787Q9.925 2 12 2Q14.075 2 15.9 2.787Q17.725 3.575 19.075 4.925Q20.425 6.275 21.212 8.1Q22 9.925 22 12Q22 14.075 21.212 15.9Q20.425 17.725 19.075 19.075Q17.725 20.425 15.9 21.212Q14.075 22 12 22Z">
+  |   <foreground>
+  |     <vector tint="@com.google.android.apps.nexuslauncher:color/web_icon_tint = #FF1A237E" height="108.0dip" width="108.0dip" autoMirrored="true" viewportWidth="48.0" viewportHeight="48.0">
+  |       <group pivotX="12.0" pivotY="12.0" scaleX="0.92" scaleY="0.92" translateX="12.0" translateY="12.0">
+  |         <path fillColor="#ffffffff" pathData="M11 19.95V18Q10.175 18 9.588 17.413Q9 16.825 9 16V15L4.2 10.2Q4.125 10.65 4.062 11.1Q4 11.55 4 12Q4 15.025 5.988 17.3Q7.975 19.575 11 19.95ZM17.9 17.4Q18.925 16.275 19.462 14.887Q20 13.5 20 12Q20 9.55 18.638 7.525Q17.275 5.5 15 4.6V5Q15 5.825 14.413 6.412Q13.825 7 13 7H11V9Q11 9.425 10.713 9.712Q10.425 10 10 10H8V12H14Q14.425 12 14.713 12.287Q15 12.575 15 13V16H16Q16.65 16 17.175 16.387Q17.7 16.775 17.9 17.4ZM12 22Q9.925 22 8.1 21.212Q6.275 20.425 4.925 19.075Q3.575 17.725 2.788 15.9Q2 14.075 2 12Q2 9.925 2.788 8.1Q3.575 6.275 4.925 4.925Q6.275 3.575 8.1 2.787Q9.925 2 12 2Q14.075 2 15.9 2.787Q17.725 3.575 19.075 4.925Q20.425 6.275 21.212 8.1Q22 9.925 22 12Q22 14.075 21.212 15.9Q20.425 17.725 19.075 19.075Q17.725 20.425 15.9 21.212Q14.075 22 12 22Z">
+ic_super_g_color_24: VectorDrawable, 24×24 dp, drawn dark: ic_super_g_color_24.png
+  vector 24×24 dp; SVG: ic_super_g_color_24.svg
+ic_super_g_dynamic_24: VectorDrawable, 24×24 dp, drawn dark: ic_super_g_dynamic_24.png
+  vector 24×24 dp; SVG: ic_super_g_dynamic_24.svg
+  note: com.google.android.apps.nexuslauncher:color/super_g_dynamic_primary is drawn as currentColor
+ic_sysbar_accessibility_button: VectorDrawable, 21×21 dp, drawn dark: ic_sysbar_accessibility_button.png
+  vector 21×21 dp; SVG: ic_sysbar_accessibility_button.svg
+ic_sysbar_back: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_sysbar_back.png
+  vector 20×20 dp; SVG: ic_sysbar_back.svg
+  note: autoMirrored: flipped in right-to-left languages
+ic_sysbar_back_kids: VectorDrawable, 24×24 dp, drawn dark: ic_sysbar_back_kids.png
+  vector 24×24 dp; SVG: ic_sysbar_back_kids.svg
+  note: autoMirrored: flipped in right-to-left languages
+ic_sysbar_home: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_sysbar_home.png
+  vector 20×20 dp; SVG: ic_sysbar_home.svg
+ic_sysbar_home_kids: VectorDrawable, 24×24 dp, drawn dark: ic_sysbar_home_kids.png
+  vector 24×24 dp; SVG: ic_sysbar_home_kids.svg
+ic_sysbar_recent: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_sysbar_recent.png
+  vector 20×20 dp; SVG: ic_sysbar_recent.svg
+ic_sysbar_rotate_button_ccw_start_0: AnimatedVectorDrawable, 28.2×28.2 dp, drawn dark: ic_sysbar_rotate_button_ccw_start_0.png
+  vector 28×28 dp; SVG: ic_sysbar_rotate_button_ccw_start_0.svg
+  note: drawn from $ic_sysbar_rotate_button_ccw_start_0__0 inside a animated-vector
+ic_sysbar_rotate_button_ccw_start_90: AnimatedVectorDrawable, 28.2×28.2 dp, drawn dark: ic_sysbar_rotate_button_ccw_start_90.png
+  vector 28×28 dp; SVG: ic_sysbar_rotate_button_ccw_start_90.svg
+  note: drawn from $ic_sysbar_rotate_button_ccw_start_90__0 inside a animated-vector
+ic_sysbar_rotate_button_cw_start_0: AnimatedVectorDrawable, 28.2×28.2 dp, drawn dark: ic_sysbar_rotate_button_cw_start_0.png
+  vector 28×28 dp; SVG: ic_sysbar_rotate_button_cw_start_0.svg
+  note: drawn from $ic_sysbar_rotate_button_cw_start_0__0 inside a animated-vector
+ic_sysbar_rotate_button_cw_start_90: AnimatedVectorDrawable, 28.2×28.2 dp, drawn dark: ic_sysbar_rotate_button_cw_start_90.png
+  vector 28×28 dp; SVG: ic_sysbar_rotate_button_cw_start_90.svg
+  note: drawn from $ic_sysbar_rotate_button_cw_start_90__0 inside a animated-vector
+ic_system_headless_app_badge: VectorDrawable, 24×24 dp, drawn dark: ic_system_headless_app_badge.png
+  vector 24×24 dp; SVG: ic_system_headless_app_badge.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/badge_tint_system_headless = #FF4285F4: its colours are currentColor
+ic_taskbar_all_apps_search_button: VectorDrawable, 44.2×44.2 dp, drawn dark: ic_taskbar_all_apps_search_button.png
+  vector 44×44 dp; SVG: ic_taskbar_all_apps_search_button.svg
+  note: autoMirrored: flipped in right-to-left languages
+ic_taskbar_all_apps_search_button_expressive_theme: VectorDrawable, 52.2×52.2 dp, drawn dark: ic_taskbar_all_apps_search_button_expressive_theme.png
+  vector 52×52 dp; SVG: ic_taskbar_all_apps_search_button_expressive_theme.svg
+ic_translate: VectorDrawable, 24×24 dp, drawn dark: ic_translate.png
+  vector 24×24 dp; SVG: ic_translate.svg
+ic_undo: VectorDrawable, 24×24 dp, drawn dark: ic_undo.png
+  vector 24×24 dp; SVG: ic_undo.svg
+ic_uninstall_no_shadow: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_uninstall_no_shadow.png
+  vector 20×20 dp; SVG: ic_uninstall_no_shadow.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_unpin: VectorDrawable, 24×24 dp, drawn dark: ic_unpin.png
+  vector 24×24 dp; SVG: ic_unpin.svg
+ic_unstash_no_shadow: VectorDrawable, 24×24 dp, drawn dark: ic_unstash_no_shadow.png
+  vector 24×24 dp; SVG: ic_unstash_no_shadow.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_view_carousel: VectorDrawable, 120×120 dp, drawn dark: ic_view_carousel.png
+  vector 120×120 dp; SVG: ic_view_carousel.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_visibility: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_visibility.png
+  vector 20×20 dp; SVG: ic_visibility.svg
+ic_visibility_filled: VectorDrawable, 20.2×20.2 dp, drawn dark: ic_visibility_filled.png
+  vector 20×20 dp; SVG: ic_visibility_filled.svg
+ic_warning: VectorDrawable, 24×24 dp, drawn dark: ic_warning.png
+  vector 24×24 dp; SVG: ic_warning.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_widget: VectorDrawable, 24×24 dp, drawn dark: ic_widget.png
+  vector 24×24 dp; SVG: ic_widget.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:attr/colorControlNormal: its colours are currentColor
+ic_widget_height_decrease: VectorDrawable, 24×24 dp, drawn dark: ic_widget_height_decrease.png
+  vector 24×24 dp; SVG: ic_widget_height_decrease.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_widget_height_increase: VectorDrawable, 24×24 dp, drawn dark: ic_widget_height_increase.png
+  vector 24×24 dp; SVG: ic_widget_height_increase.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_widget_suggestion: VectorDrawable, 24×24 dp, drawn dark: ic_widget_suggestion.png
+  vector 24×24 dp; SVG: ic_widget_suggestion.svg
+  note: android:attr/colorControlNormal is drawn as currentColor
+ic_widget_width_decrease: VectorDrawable, 24×24 dp, drawn dark: ic_widget_width_decrease.png
+  vector 24×24 dp; SVG: ic_widget_width_decrease.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_widget_width_increase: VectorDrawable, 24×24 dp, drawn dark: ic_widget_width_increase.png
+  vector 24×24 dp; SVG: ic_widget_width_increase.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/materialColorOnSurface = #FFE4E5F0: its colours are currentColor
+ic_widget_with_background: VectorDrawable, 48×48 dp, drawn dark: ic_widget_with_background.png
+  vector 48×48 dp; SVG: ic_widget_with_background.svg
+ic_work_app_badge: VectorDrawable, 24×24 dp, drawn dark: ic_work_app_badge.png
+  vector 24×24 dp; SVG: ic_work_app_badge.svg
+  note: the whole icon is tinted with com.google.android.apps.nexuslauncher:color/badge_tint_work = #FF1A73E8: its colours are currentColor
+ic_workspace_organizer_delete_icon: VectorDrawable, 24×24 dp, drawn dark: ic_workspace_organizer_delete_icon.png
+  vector 24×24 dp; SVG: ic_workspace_organizer_delete_icon.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+ic_workspace_organizer_end_arrow: VectorDrawable, 24×24 dp, drawn dark: ic_workspace_organizer_end_arrow.png
+  vector 24×24 dp; SVG: ic_workspace_organizer_end_arrow.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor
+ic_workspace_organizer_start_arrow: VectorDrawable, 24×24 dp, drawn dark: ic_workspace_organizer_start_arrow.png
+  vector 24×24 dp; SVG: ic_workspace_organizer_start_arrow.svg
+  note: the whole icon is tinted with android:attr/textColorPrimary: its colours are currentColor

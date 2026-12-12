@@ -1,0 +1,55 @@
+Stock CUBS DVT tree
+Matched 62 google,level-sgia and 25 google,pulse-sgia nodes. These counts include all statuses.
+The faulting node inherits interrupt-parent = <0x01> from the root node.
+The GICv3 node at 0x09228000 has phandle 0x01 and four interrupt cells.
+The node's <0x00 0x0d 0x04 0x00> means GIC SPI 13, level-triggered.
+
+Stock irq-gia-google.ko level_sgia_data, 32 bytes at .rodata+0x688
+ 0688 00000000 ffffffff 08000000 0c000000  ................
+ 0698 10000000 14000000 00000000 00000000  ................
+
+Driver interpretation from stock irq-gia-lib.ko
+Offset 0x00 is passed to gia_process_each_status_reg in the interrupt handler.
+The restore path writes 0xffffffff at 0x08 and writes the cached mask at 0x0c.
+The getter reports the inverse of the 0x0c bit for a line's masked state.
+The reset state, effects of the 0x08 write and detailed delivery timing remain unverified.
+
+gia_irq_handler_chained status register selection
+    3c2c:	f9400a88 	ldr	x8, [x20, #16]
+    3c30:	aa1403e0 	mov	x0, x20
+    3c34:	b9400101 	ldr	w1, [x8]
+    3c38:	94000a71 	bl	65fc <gia_process_each_status_reg>
+
+gia_restore_state clear and mask register selection
+    39b8:	f9402269 	ldr	x9, [x19, #64]
+    39bc:	8b284121 	add	x1, x9, w8, uxtw
+    39c0:	97fffede 	bl	3538 <writel_relaxed>
+    39d4:	f9400a69 	ldr	x9, [x19, #16]
+    39dc:	b9400929 	ldr	w9, [x9, #8]
+    3a04:	f9402268 	ldr	x8, [x19, #64]
+    3a08:	12800000 	mov	w0, #0xffffffff            	// #-1
+    3a0c:	8b294101 	add	x1, x8, w9, uxtw
+    3a10:	97fffeca 	bl	3538 <writel_relaxed>
+    3a14:	f9401668 	ldr	x8, [x19, #40]
+    3a18:	b875d900 	ldr	w0, [x8, w21, sxtw #2]
+    3a20:	f9400a68 	ldr	x8, [x19, #16]
+    3a24:	39406909 	ldrb	w9, [x8, #26]
+    3a28:	b9400d08 	ldr	w8, [x8, #12]
+    3a30:	54fffc41 	b.ne	39b8 <gia_restore_state+0x5c>  // b.any
+
+gia_irq_get_irqchip_state masked-state path
+    5614:	7100083f 	cmp	w1, #0x2
+    5620:	54000200 	b.eq	5660 <gia_irq_get_irqchip_state+0x64>  // b.none
+    5660:	f9400a88 	ldr	x8, [x20, #16]
+    5668:	39406909 	ldrb	w9, [x8, #26]
+    566c:	b9400d08 	ldr	w8, [x8, #12]
+    5670:	7100053f 	cmp	w9, #0x1
+    5674:	54000521 	b.ne	5718 <gia_irq_get_irqchip_state+0x11c>  // b.any
+    5718:	f9402289 	ldr	x9, [x20, #64]
+    571c:	8b284120 	add	x0, x9, w8, uxtw
+    5720:	97fff76a 	bl	34c8 <readl_relaxed>
+    5724:	924012a8 	and	x8, x21, #0x1f
+    5728:	2a0003e9 	mov	w9, w0
+    572c:	9ac82528 	lsr	x8, x9, x8
+    5730:	f240011f 	tst	x8, #0x1
+    5734:	1a9f17e8 	cset	w8, eq	// eq = none

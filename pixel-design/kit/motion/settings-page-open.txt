@@ -1,0 +1,14 @@
+settings-page-open, from: open settings
+tap Display: 780 ms at normal speed, looks finished by 780 ms (filmed 5 times slower, 125 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  -
+    84 ms  29,722 277x75
+   161 ms  17,722 379x75
+   269 ms  30,722 366x75
+   331 ms  -
+   434 ms  6,75 390x849
+   519 ms  6,27 405x896
+   607 ms  21,75 390x849
+   692 ms  18,75 382x849
+   780 ms  17,76 381x847
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

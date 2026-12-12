@@ -1,0 +1,13 @@
+app-close, from: open calculator
+key home: 431 ms at normal speed, looks finished by 372 ms (filmed 5 times slower, 71 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  389,154 3x101
+    98 ms  0,0 411x923
+   145 ms  0,5 411x919
+   194 ms  0,53 411x870
+   240 ms  0,58 411x808
+   287 ms  0,56 411x814
+   334 ms  0,46 408x849
+   384 ms  0,44 411x830
+   431 ms  27,44 382x873
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

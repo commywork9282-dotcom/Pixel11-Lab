@@ -1,0 +1,458 @@
+--- /dev/null
++++ b/hw/arm/cubs-sgia.c
+@@ -0,0 +1,342 @@
++/*
++ * Experimental Google SGIA for the Pixel 11 CUBS diagnostic board.
++ *
++ * Register usage from irq-gia-{google,lib}.ko in CP4A.261205.008.B2.
++ * Addresses and wiring come from the supplied CUBS device tree.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "qemu/osdep.h"
++#include "qemu/bitops.h"
++#include "qemu/error-report.h"
++#include "qemu/log.h"
++#include "qemu/module.h"
++#include "qapi/error.h"
++#include "hw/arm/cubs-sgia.h"
++#include "hw/irq.h"
++#include "hw/sysbus.h"
++#include "system/device_tree.h"
++#include "system/memory.h"
++#include <libfdt.h>
++
++#define TYPE_CUBS_SGIA "cubs-sgia"
++OBJECT_DECLARE_SIMPLE_TYPE(CubsSgia, CUBS_SGIA)
++
++enum {
++    SGIA_STATUS = 0x00,
++    SGIA_PULSE_OTHER_STATUS = 0x04,
++    SGIA_ENABLE = 0x08,
++    SGIA_UNMASK = 0x0c,
++    SGIA_TRIGGER = 0x10,
++    SGIA_WINDOW = 0x20,
++    SGIA_LINES = 32,
++};
++
++struct CubsSgia {
++    SysBusDevice parent_obj;
++    MemoryRegion mmio;
++    MemoryRegion secure_alias;
++    qemu_irq parent_irq;
++    uint32_t inputs;
++    uint32_t enable;
++    uint32_t unmask;
++    uint32_t trigger;
++    uint32_t pending_input;
++    uint32_t pending_trigger;
++    bool pulse;
++    bool multi_output;
++};
++
++static uint32_t sgia_status(CubsSgia *s)
++{
++    uint32_t active = s->pulse ? s->pending_input : s->inputs | s->trigger;
++
++    return active & s->enable;
++}
++
++static void sgia_update(CubsSgia *s)
++{
++    uint32_t pending = sgia_status(s);
++
++    if (s->pulse) {
++        pending |= s->pending_trigger & s->enable;
++    }
++    if (s->multi_output) {
++        if (pending & s->unmask) {
++            qemu_log_mask(LOG_UNIMP, "cubs-sgia: multi-output delivery is unknown\n");
++        }
++        return;
++    }
++    qemu_set_irq(s->parent_irq, (pending & s->unmask) != 0);
++}
++
++static void sgia_input(void *opaque, int line, int level)
++{
++    CubsSgia *s = opaque;
++    uint32_t bit = BIT(line);
++
++    if (s->pulse && level && !(s->inputs & bit)) {
++        s->pending_input |= bit;
++    }
++    s->inputs = level ? s->inputs | bit : s->inputs & ~bit;
++    sgia_update(s);
++}
++
++static MemTxResult sgia_read(void *opaque, hwaddr offset, uint64_t *value,
++                             unsigned size, MemTxAttrs attrs)
++{
++    CubsSgia *s = opaque;
++
++    switch (offset) {
++    case SGIA_STATUS:
++        *value = sgia_status(s);
++        return MEMTX_OK;
++    case SGIA_PULSE_OTHER_STATUS:
++        if (s->pulse) {
++            *value = s->pending_trigger & s->enable;
++            return MEMTX_OK;
++        }
++        break;
++    case SGIA_ENABLE:
++        *value = s->enable;
++        return MEMTX_OK;
++    case SGIA_UNMASK:
++        *value = s->unmask;
++        return MEMTX_OK;
++    case SGIA_TRIGGER:
++        *value = s->trigger;
++        return MEMTX_OK;
++    }
++    qemu_log_mask(LOG_UNIMP, "cubs-sgia: unsupported read at 0x%" HWADDR_PRIx "\n",
++                  offset);
++    return MEMTX_ERROR;
++}
++
++static MemTxResult sgia_write(void *opaque, hwaddr offset, uint64_t value,
++                              unsigned size, MemTxAttrs attrs)
++{
++    CubsSgia *s = opaque;
++
++    switch (offset) {
++    case SGIA_STATUS:
++        if (!s->pulse) {
++            goto unsupported;
++        }
++        s->pending_input &= ~value;
++        break;
++    case SGIA_PULSE_OTHER_STATUS:
++        if (!s->pulse) {
++            goto unsupported;
++        }
++        s->pending_trigger &= ~value;
++        break;
++    case SGIA_ENABLE:
++        s->enable = value;
++        break;
++    case SGIA_UNMASK:
++        s->unmask = value;
++        break;
++    case SGIA_TRIGGER:
++        if (s->pulse) {
++            s->pending_trigger |= value & ~s->trigger;
++        }
++        s->trigger = value;
++        break;
++    default:
++        goto unsupported;
++    }
++    sgia_update(s);
++    return MEMTX_OK;
++
++unsupported:
++    qemu_log_mask(LOG_UNIMP, "cubs-sgia: unsupported write at 0x%" HWADDR_PRIx "\n",
++                  offset);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps sgia_ops = {
++    .read_with_attrs = sgia_read,
++    .write_with_attrs = sgia_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid.min_access_size = 4,
++    .valid.max_access_size = 4,
++    .impl.min_access_size = 4,
++    .impl.max_access_size = 4,
++};
++
++static void sgia_reset(DeviceState *dev)
++{
++    CubsSgia *s = CUBS_SGIA(dev);
++
++    s->inputs = 0;
++    s->enable = 0;
++    s->unmask = 0;
++    s->trigger = 0;
++    s->pending_input = 0;
++    s->pending_trigger = 0;
++    sgia_update(s);
++}
++
++static void sgia_init(Object *obj)
++{
++    CubsSgia *s = CUBS_SGIA(obj);
++
++    memory_region_init_io(&s->mmio, obj, &sgia_ops, s, TYPE_CUBS_SGIA,
++                          SGIA_WINDOW);
++    sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->mmio);
++    sysbus_init_irq(SYS_BUS_DEVICE(s), &s->parent_irq);
++    qdev_init_gpio_in_named(DEVICE(s), sgia_input, "source", SGIA_LINES);
++}
++
++static void sgia_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++
++    dc->user_creatable = false;
++    device_class_set_legacy_reset(dc, sgia_reset);
++}
++
++static const TypeInfo sgia_info = {
++    .name = TYPE_CUBS_SGIA,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(CubsSgia),
++    .instance_init = sgia_init,
++    .class_init = sgia_class_init,
++};
++
++static void sgia_register(void)
++{
++    type_register_static(&sgia_info);
++}
++
++type_init(sgia_register);
++
++/* All SGIA blocks in the audited DVT tree are root children. */
++static int sgia_parent(const void *fdt, int node)
++{
++    int len;
++    const fdt32_t *handle;
++
++    handle = fdt_getprop(fdt, node, "interrupt-parent", &len);
++    if (!handle && len == -FDT_ERR_NOTFOUND) {
++        handle = fdt_getprop(fdt, 0, "interrupt-parent", &len);
++    }
++    return len == sizeof(*handle) ?
++           fdt_node_offset_by_phandle(fdt, fdt32_to_cpu(*handle)) : -1;
++}
++
++void cubs_sgia_create(MachineState *machine, DeviceState *gic,
++                      MemoryRegion *mem, MemoryRegion *secure_mem)
++{
++    int size, node, parent, len, count;
++    int gic_node;
++    g_autofree void *fdt = load_device_tree(machine->dtb, &size);
++    g_autoptr(GHashTable) devices = g_hash_table_new(g_direct_hash, g_direct_equal);
++
++    if (!fdt || fdt_node_check_compatible(fdt, 0, "google,malibu-cubs") ||
++        fdt_address_cells(fdt, 0) != 2 || fdt_size_cells(fdt, 0) != 2) {
++        error_report("cubs-sgia needs a composed CUBS FDT");
++        exit(EXIT_FAILURE);
++    }
++    gic_node = fdt_path_offset(fdt, "/interrupt-controller@9228000");
++
++    fdt_for_each_subnode(node, fdt, 0) {
++        bool pulse = !fdt_node_check_compatible(fdt, node, "google,pulse-sgia");
++        const fdt32_t *reg;
++        hwaddr addr;
++        MemoryRegionSection section;
++        DeviceState *dev;
++        bool secure_overlap = false;
++        const char *name;
++        const char *status;
++        g_autofree char *id = NULL;
++
++        if (!pulse && fdt_node_check_compatible(fdt, node, "google,level-sgia")) {
++            continue;
++        }
++        status = fdt_getprop(fdt, node, "status", &len);
++        if (status && !(len == sizeof("okay") && !memcmp(status, "okay", len)) &&
++            !(len == sizeof("ok") && !memcmp(status, "ok", len))) {
++            continue;
++        }
++        name = fdt_get_name(fdt, node, NULL);
++        reg = fdt_getprop(fdt, node, "reg", &len);
++        if (!reg || len != 4 * sizeof(*reg) || fdt32_to_cpu(reg[2]) ||
++            fdt32_to_cpu(reg[3]) != SGIA_WINDOW) {
++            error_report("cubs-sgia: unsupported reg tuple at %s", name);
++            exit(EXIT_FAILURE);
++        }
++        addr = ((uint64_t)fdt32_to_cpu(reg[0]) << 32) | fdt32_to_cpu(reg[1]);
++        section = memory_region_find(mem, addr, SGIA_WINDOW);
++        if (section.mr) {
++            const char *region = memory_region_name(section.mr);
++
++            if (strcmp(region, "virt.flash1") && strcmp(region, "virt.secure-ram") &&
++                strcmp(region, "gpex_mmio_window")) {
++                error_report("cubs-sgia: %s overlaps %s", name, region);
++                exit(EXIT_FAILURE);
++            }
++            memory_region_unref(section.mr);
++        }
++        if (secure_mem) {
++            section = memory_region_find(secure_mem, addr, SGIA_WINDOW);
++            if (section.mr) {
++                secure_overlap = !strcmp(memory_region_name(section.mr),
++                                         "virt.secure-ram");
++                memory_region_unref(section.mr);
++            }
++        }
++        id = g_strdup_printf("sgia-%" HWADDR_PRIx, addr);
++        dev = qdev_new(TYPE_CUBS_SGIA);
++        CUBS_SGIA(dev)->pulse = pulse;
++        object_property_add_child(OBJECT(machine), id, OBJECT(dev));
++        sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
++        /* Replace just the 32-byte window inside a known virt aperture. */
++        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(dev), 0, addr, 1);
++        if (secure_overlap) {
++            CubsSgia *s = CUBS_SGIA(dev);
++
++            memory_region_init_alias(&s->secure_alias, OBJECT(dev),
++                                     "cubs-sgia-secure-view", &s->mmio, 0,
++                                     SGIA_WINDOW);
++            memory_region_add_subregion_overlap(secure_mem, addr,
++                                                &s->secure_alias, 1);
++        }
++        g_hash_table_insert(devices, GINT_TO_POINTER(node), dev);
++    }
++
++    fdt_for_each_subnode(node, fdt, 0) {
++        DeviceState *dev = g_hash_table_lookup(devices, GINT_TO_POINTER(node));
++        DeviceState *parent_dev;
++        const fdt32_t *irq;
++        uint32_t line;
++
++        if (!dev) {
++            continue;
++        }
++        parent = sgia_parent(fdt, node);
++        parent_dev = g_hash_table_lookup(devices, GINT_TO_POINTER(parent));
++        irq = fdt_getprop(fdt, node, "interrupts", &len);
++        count = len / sizeof(*irq);
++        if (irq && count == 4 && parent == gic_node && gic_node >= 0 &&
++            fdt32_to_cpu(irq[0]) == 0 && fdt32_to_cpu(irq[2]) == 4 &&
++            fdt32_to_cpu(irq[3]) == 0 && fdt32_to_cpu(irq[1]) < CUBS_SGIA_SPI_COUNT) {
++            line = fdt32_to_cpu(irq[1]);
++            sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, qdev_get_gpio_in(gic, line));
++        } else if (irq && count == 1 && parent_dev && fdt32_to_cpu(*irq) < SGIA_LINES) {
++            line = fdt32_to_cpu(*irq);
++            sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0,
++                               qdev_get_gpio_in_named(parent_dev, "source", line));
++        } else if (irq && count == 7 && parent_dev && CUBS_SGIA(dev)->pulse) {
++            /* Observed seven-output pulse instance. Source-to-output selection
++             * still needs evidence. MMIO remains available for driver probe.
++             */
++            CUBS_SGIA(dev)->multi_output = true;
++        } else {
++            error_report("cubs-sgia: unsupported route at %s",
++                         fdt_get_name(fdt, node, NULL));
++            exit(EXIT_FAILURE);
++        }
++    }
++}
+--- /dev/null
++++ b/include/hw/arm/cubs-sgia.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef HW_ARM_CUBS_SGIA_H
++#define HW_ARM_CUBS_SGIA_H
++
++#include "hw/boards.h"
++
++/* Rounded up in GIC banks of 32. Highest SGIA SPI in the DVT FDT is 555. */
++#define CUBS_SGIA_SPI_COUNT 576
++
++void cubs_sgia_create(MachineState *machine, DeviceState *gic,
++                      MemoryRegion *mem, MemoryRegion *secure_mem);
++
++#endif
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -1,6 +1,6 @@
+ arm_ss = ss.source_set()
+ arm_common_ss = ss.source_set()
+-arm_common_ss.add(when: 'CONFIG_ARM_VIRT', if_true: files('virt.c'))
++arm_common_ss.add(when: 'CONFIG_ARM_VIRT', if_true: files('virt.c', 'cubs-sgia.c'))
+ arm_common_ss.add(when: 'CONFIG_ACPI', if_true: files('virt-acpi-build.c'))
+ arm_common_ss.add(when: 'CONFIG_DIGIC', if_true: files('digic_boards.c'))
+ arm_common_ss.add(when: 'CONFIG_EMCRAFT_SF2', if_true: files('msf2-som.c'))
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -36,6 +36,7 @@
+ #include "monitor/qdev.h"
+ #include "hw/sysbus.h"
+ #include "hw/arm/boot.h"
++#include "hw/arm/cubs-sgia.h"
+ #include "hw/arm/primecell.h"
+ #include "hw/arm/virt.h"
+ #include "hw/arm/machines-qom.h"
+@@ -794,6 +795,7 @@
+ 
+ static void create_gic(VirtMachineState *vms, MemoryRegion *mem)
+ {
++    int external_irqs = vms->cubs_sgia ? CUBS_SGIA_SPI_COUNT : NUM_IRQS;
+     MachineState *ms = MACHINE(vms);
+     /* We create a standalone GIC */
+     SysBusDevice *gicbusdev;
+@@ -835,7 +837,7 @@
+     /* Note that the num-irq property counts both internal and external
+      * interrupts; there are always 32 of the former (mandated by GIC spec).
+      */
+-    qdev_prop_set_uint32(vms->gic, "num-irq", NUM_IRQS + 32);
++    qdev_prop_set_uint32(vms->gic, "num-irq", external_irqs + 32);
+     if (!kvm_irqchip_in_kernel()) {
+         qdev_prop_set_bit(vms->gic, "has-security-extensions", vms->secure);
+     }
+@@ -904,7 +906,7 @@
+      */
+     for (i = 0; i < smp_cpus; i++) {
+         DeviceState *cpudev = DEVICE(qemu_get_cpu(i));
+-        int intidbase = NUM_IRQS + i * GIC_INTERNAL;
++        int intidbase = external_irqs + i * GIC_INTERNAL;
+         /* Mapping from the output timer irq lines from the CPU to the
+          * GIC PPI inputs we use for the virt board.
+          */
+@@ -2575,6 +2577,13 @@
+     vms->bootinfo.skip_dtb_autoload = true;
+     vms->bootinfo.firmware_loaded = firmware_loaded;
+     vms->bootinfo.psci_conduit = vms->psci_conduit;
++    if (vms->cubs_sgia) {
++        if (!machine->dtb || firmware_loaded) {
++            error_report("cubs-sgia requires direct boot with an explicit CUBS DTB");
++            exit(EXIT_FAILURE);
++        }
++        cubs_sgia_create(machine, vms->gic, sysmem, secure_sysmem);
++    }
+     arm_load_kernel(ARM_CPU(first_cpu), machine, &vms->bootinfo);
+ 
+     vms->machine_done.notify = virt_machine_done;
+@@ -3563,6 +3572,16 @@
+     VIRT_MACHINE(obj)->gic_version = VIRT_GIC_VERSION_3;
+ }
+ 
++static bool cubs_get_sgia(Object *obj, Error **errp)
++{
++    return VIRT_MACHINE(obj)->cubs_sgia;
++}
++
++static void cubs_set_sgia(Object *obj, bool value, Error **errp)
++{
++    VIRT_MACHINE(obj)->cubs_sgia = value;
++}
++
+ static void cubs_gic_lab_class_init(ObjectClass *oc, const void *data)
+ {
+     MachineClass *mc = MACHINE_CLASS(oc);
+@@ -3573,6 +3592,9 @@
+     mc->default_cpu_type = ARM_CPU_TYPE_NAME("max");
+     mc->max_cpus = 7;
+     VIRT_MACHINE_CLASS(oc)->cubs_gic_lab = true;
++    object_class_property_add_bool(oc, "sgia", cubs_get_sgia, cubs_set_sgia);
++    object_class_property_set_description(oc, "sgia",
++                                          "Enable the experimental CUBS SGIA model");
+ }
+ 
+ static const TypeInfo cubs_gic_lab_info = {
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -142,6 +142,7 @@
+     PFlashCFI01 *flash[2];
+     bool secure;
+     bool highmem;
++    bool cubs_sgia;
+     bool highmem_compact;
+     bool highmem_cxl;
+     bool highmem_ecam;

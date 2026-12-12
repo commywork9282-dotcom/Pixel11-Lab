@@ -1,0 +1,13 @@
+TAP version 14
+# random seed: R02Sd46fbce3eec3678294307e18f65fa38f
+# starting QEMU: exec /dev/shm/codex-cubs-vhw.SCNoZr8E/qemu-build-fdt/qemu-system-aarch64 -qtest unix:/tmp/qtest-2316033.sock -qtest-log /dev/null -chardev socket,path=/tmp/qtest-2316033.qmp,id=char0 -mon chardev=char0,mode=control -display none -audio none -run-with exit-with-parent=on -machine none -accel qtest
+# Start of cubs tests
+# Start of ufs-hci tests
+# starting QEMU: exec /dev/shm/codex-cubs-vhw.SCNoZr8E/qemu-build-fdt/qemu-system-aarch64 -qtest unix:/tmp/qtest-2316033.sock -qtest-log /dev/null -chardev socket,path=/tmp/qtest-2316033.qmp,id=char0 -mon chardev=char0,mode=control -display none -audio none -run-with exit-with-parent=on -M cubs-gic-lab,sgia=on,ufs-hci-lab=on -nodefaults -m 3072M -smp 7 -dtb '/dev/shm/codex-cubs-vhw.SCNoZr8E/sgia-overlays/cubs-06.dtb' -blockdev nbd,node-name=drv1,read-only=on,server.type=unix,server.path='/dev/shm/codex-cubs-vhw.SCNoZr8E/ufs-platform/checkpoint-run.MDbuxc/super.sock' -device ufs-lu,bus=cubs-ufs,drive=drv1,lun=1 -accel qtest
+# 10 GiB read-only UFS LUN, liblp geometry, and 7 EROFS extents
+# CUBS HCI MMIO and DMA passed, with completion via SGIA to SPI 378
+ok 1 /cubs/ufs-hci/readonly-super
+# slow test /cubs/ufs-hci/readonly-super executed in 0.73 secs
+# End of ufs-hci tests
+# End of cubs tests
+1..1

@@ -1,0 +1,14 @@
+recents-open, from: open calculator
+key recents: 682 ms at normal speed, looks finished by 652 ms (filmed 5 times slower, 101 frames)
+moment, and the box in which the picture changed since the moment before (x,y wxh in dp):
+     0 ms  389,154 3x101
+   103 ms  389,154 3x101
+   149 ms  0,0 411x914
+   227 ms  0,5 395x904
+   304 ms  0,84 367x712
+   381 ms  0,108 354x652
+   453 ms  0,116 349x634
+   528 ms  0,119 347x626
+   609 ms  0,120 346x623
+   682 ms  67,122 277x792
+The times start with the first frame that changed. A gesture's own part is not slowed, and an app still loading shows up as waiting.

@@ -1,0 +1,3 @@
+(allow surfaceflinger surfaceflinger (process (execmem)))
+(allow bootanim bootanim (process (execmem)))
+(allow system_server system_server (process (execmem)))

@@ -1,0 +1,30 @@
+{
+  "provenance": "official HTTPS byte ranges and ZIP member CRC32",
+  "members": [
+    {
+      "member": "abl.img",
+      "bytes": 3506176,
+      "sha256": "f3e956b9dd615e562ed6a0a81dbccb2c9e908c1e64a292879a23ac4c08dea87a"
+    },
+    {
+      "member": "bl31.img",
+      "bytes": 196608,
+      "sha256": "f14f14a5b79e7f332f19726634fc58c504119f313d7e3a2772600b690b6eb18e"
+    },
+    {
+      "member": "gsa_bl1.img",
+      "bytes": 49152,
+      "sha256": "e9a2c25c5af164fbaf3b88c684d7ade2d31e4b8ccdcaf97eff38724b94575460"
+    },
+    {
+      "member": "gsa_fw.img",
+      "bytes": 2453504,
+      "sha256": "f462a68c06400ce7d3fa6a5702bf7b717944ff29029ce39ab44238486c43118e"
+    },
+    {
+      "member": "tzsw.img",
+      "bytes": 8163328,
+      "sha256": "a60b1db877b113cccfb2472f516f5dfc8e5d3ad45d3a9645fa998f4a3f76bdde"
+    }
+  ]
+}

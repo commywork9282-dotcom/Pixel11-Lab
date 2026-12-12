@@ -1,0 +1,4 @@
+ro.hardware.vulkan=pastel
+ro.hardware.egl=angle
+debug.renderengine.graphite=false
+ro.hwui.use_vulkan=false
