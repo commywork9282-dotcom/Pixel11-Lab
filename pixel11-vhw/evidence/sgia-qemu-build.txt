@@ -1,5 +1,0 @@
-ninja: Entering directory `/dev/shm/codex-cubs-vhw.SCNoZr8E/qemu-build-fdt'
-[1/6] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
-[2/4] Compiling C object libsystem_arm.a.p/hw_arm_cubs-sgia.c.o
-[3/4] Compiling C object libsystem_arm.a.p/hw_arm_virt.c.o
-[4/4] Linking target qemu-system-aarch64

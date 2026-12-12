@@ -1,8 +1,6 @@
 # Pixel 11 virtual hardware lab
 
-The target is Google's Android 17 factory firmware for the Pixel 11, `cubs`, build `CP4A.261205.008.B2`, on x86-64 Linux with QEMU TCG. It boots to its own SystemUI, Pixel Launcher and Settings on both device trees. [How, with what substitutions, and how fast](lean-boot/README.md)
-
-The rest of this page prepares the stock components and covers the earlier approach, which modelled the Pixel's own hardware blocks and stopped at first-stage init. [That architecture](REPORT.md) · [Development log](DEVELOPMENT.md)
+Use these commands to prepare the factory components and test the experimental QEMU devices. For graphical boot, follow the [guest setup](lean-boot/README.md).
 
 ## Prepare the stock components
 
@@ -61,7 +59,7 @@ This audit reads both original artifacts and checks the `super_empty.img` metada
 
 ## Build the experimental QEMU machine
 
-Use QEMU 10.2.1 and build dependencies in an isolated development environment or a local tool prefix. The build here used Ubuntu packages extracted into tmpfs, with the tool prefix exposed through `PATH`, `PYTHONPATH`, `PKG_CONFIG_PATH`, `PKG_CONFIG_SYSROOT_DIR` and `LD_LIBRARY_PATH`. Meson and Ninja were 1.10.1 and 1.13.2. A normal developer environment with GLib, Pixman, zlib and libfdt headers can use the commands below directly. For a local prefix, add its include and library directories through `--extra-cflags` and `--extra-ldflags`. The first two patches reproduce the [pre-SGIA checkpoint](evidence/pre-sgia-checkpoint.json). The third patch adds the optional `sgia` machine property.
+Use QEMU 10.2.1, Meson, Ninja, and the GLib, Pixman, zlib and libfdt development headers. For a local tool prefix, pass its include and library directories with `--extra-cflags` and `--extra-ldflags`.
 
 ```bash
 curl -fL 'https://download.qemu.org/qemu-10.2.1.tar.xz' -o "$stage/qemu-10.2.1.tar.xz"
@@ -86,8 +84,6 @@ patch -d "$stage/qemu-src" -p1 < qemu-10.2.1-cubs-aoc-mba.patch
 qemu="$stage/qemu-build/qemu-system-aarch64"
 "$qemu" -machine help | grep cubs-gic-lab
 ```
-
-The [pre-UFS checkpoint](evidence/pre-ufs-hci-checkpoint.json) records the first five patches. The sixth and seventh patches backport the upstream UFS frontend and wire it to the CUBS lab. The eighth adds the optional AoC doorbell banks and mailbox MMIO tracing. The [current checkpoint](evidence/aoc-mba-boot-checkpoint.json) records all eight patches and the experimental boot settings. [QEMU UFS core split](https://github.com/qemu/qemu/commit/42feb94b790523f83c1d39141c59face0e327211), [QEMU SysBus frontend](https://github.com/qemu/qemu/commit/6ed05d5e65208a5ee23a02667d5df0dc6491c156)
 
 ## Reproduce the boot probes
 
@@ -158,11 +154,11 @@ python3 lab.py probe init --qemu "$qemu" --prepared "$stage/parsed" \
   --log "$stage/sgia-mba-fault.log"
 ```
 
-The same result was reproduced on the tree labelled `CUBS MP`. Compose base 0 with `overlay-10.dtbo` and apply the four diagnostic changes to that copy to reproduce the MP result. The model is restricted to direct kernel boot with a composed CUBS tree. Its hardware assumptions are in the [technical report](REPORT.md).
+For `CUBS MP`, compose base 0 with `overlay-10.dtbo` and apply the same diagnostic changes to that copy.
 
 ## Reproduce the AONSS transport probe
 
-The mailbox change is optional. The [pre-MBA checkpoint](evidence/pre-mba-checkpoint.json) uses the first three patches and the same DVT and MP trees. The MBA test uses QEMU GPIO as the remote endpoint and sets a synthetic register profile for test coverage. The stock firmware probe enables the transport without injecting a hardware revision.
+The MBA test uses QEMU GPIO as the remote endpoint and sets a synthetic register profile. The stock firmware probe enables the transport without injecting a hardware revision.
 
 ```bash
 python3 test-mba.py --qemu "$qemu" --dtb "$stage/dt/cubs-no-perf-monitor.dtb"
@@ -174,9 +170,7 @@ python3 lab.py probe init --qemu "$qemu" --prepared "$stage/parsed" \
 
 The same commands work with the diagnostic MP tree. The model expects hardware profile data in the form `revision:words:client-db:host-db:...`, with one capability tuple for each client index 0–3. The qtest profile is for transport testing. The stock probe reports unknown identity at `0x0b9d0004` and returns an MMIO transaction error. No peer firmware responses are generated.
 
-`--psci-topology` preserves the original children under `/psci` while QEMU installs its standard PSCI method and function IDs. The guest finds phandle `0x3cf`, which the stock UFS node references. QEMU still lacks the extended CPU suspend behavior required to register those power domains. Omitting the flag reproduces the previous checkpoint. [DTB check](evidence/psci-topology-test.txt), [DVT boot](evidence/psci-dvt-stock.txt), [MP boot](evidence/psci-mp-stock.txt)
-
-The experimental profiles use major 1, 2 or 3 with four payload words and sixteen doorbells in each direction per client. The stock probe consumes global capacity words for majors 1 and 2, and client-local capacity words for major 3. The optional extra banks use the same test profile. With all three banks enabled the original kernel executes 84 traced transactions across twelve doorbell clients and then faults at physical `0x0ea60034`, the separate CPM queue-mode request mailbox. AoC firmware and its services have yet to initialize. [Trace checks](evidence/aoc-mba-boot/trace-checks.txt), [CPM address](evidence/aoc-mba-boot/cpm-physical.txt)
+`--psci-topology` preserves the original children under `/psci`. To trace the synthetic profiles and extra mailbox banks, run the following commands.
 
 ```bash
 python3 lab.py probe init --qemu "$qemu" --prepared "$stage/parsed" \

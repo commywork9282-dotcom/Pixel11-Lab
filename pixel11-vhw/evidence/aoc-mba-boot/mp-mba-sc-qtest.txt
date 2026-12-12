@@ -1,2 +1,0 @@
-Four sc clients pass capacity, isolated IRQ routing, masking and W1C tests.
-Transmit is delivered to the peer pin, held until consumption and creates no reply.

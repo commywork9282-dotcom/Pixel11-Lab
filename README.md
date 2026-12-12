@@ -16,53 +16,14 @@ factory firmware on the first run.
 
 [Windows and Linux setup](release/START.md) · [Инструкция на русском](release/START.ru.md)
 
-## Screenshots
-
-Taken from the running guest with the default dark theme.
-
-<table>
-  <tr>
-    <td><img src="pixel11-vhw/lean-boot/evidence/2026-12-11-mp-home.png" alt="Pixel Launcher home screen" width="245"></td>
-    <td><img src="pixel-design/kit/screens/night/settings-root.png" alt="Android Settings" width="245"></td>
-  </tr>
-  <tr>
-    <td align="center">Home screen</td>
-    <td align="center">Settings</td>
-  </tr>
-</table>
-
-## What's in it
-
-- The QEMU patches and launch scripts for booting the Pixel factory images.
-- A local reference for 32 screens in each theme, with sizes, colours, icons
-  and samples of common animations.
-- A tool for measuring the live guest, looking up design tokens and comparing
-  screenshots. It also runs as an MCP server.
-
-## Using the reference
-
-The saved reference works with the guest off. The CLI needs Python 3, NumPy
-and Pillow.
-
-```sh
-./pixel-design/pixel-design tokens systemui tile
-./pixel-design/pixel-design find 'Dark theme'
-```
-
-The [design tool manual](pixel-design/README.md) covers live measurements
-and animation captures. The [dark theme overview](pixel-design/kit/screens/overview-night.png)
-shows the saved screens.
-
 ## Building
 
 The [QEMU build notes](pixel11-vhw/README.md) cover fetching and unpacking
 the factory images. The [guest setup](pixel11-vhw/lean-boot/README.md) covers
 the boot patches, hardware substitutions and local staging layout.
 
-## Layout
-
-- `pixel11-vhw/` holds the QEMU patches, boot scripts, logs and checkpoints.
-- `pixel-design/` holds the CLI, Android resource probe and saved reference.
+The [design tool manual](pixel-design/README.md) covers the CLI, live guest
+measurements and the saved reference included in the preview archives.
 
 ## Credits
 

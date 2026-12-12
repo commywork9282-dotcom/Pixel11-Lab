@@ -5,13 +5,12 @@ saved kit works on its own and includes light and dark screens.
 
 ## The saved kit
 
-- [Screen gallery](kit/screens/overview-night.png) and [light theme](kit/screens/overview-day.png)
-- `kit/tokens/` holds colour roles, type, corners and motion in JSON and QML.
-- `kit/screens/` has a picture and text specification for each screen in dp.
-- `kit/icons/` has rendered icons, vector resources and a size index.
-- `kit/motion/` has frame sheets, clips and timings.
+For offline commands in a Git checkout, unpack a preview archive and copy
+its `pixel-design/kit` folder into this directory. The kit holds design
+tokens, screen specifications, icons and motion samples.
+[Download the preview](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases/tag/v0.1.0-preview.1)
 
-From this directory:
+Run the CLI from this directory with Python 3, NumPy and Pillow installed.
 
 ```sh
 ./pixel-design tokens systemui tile

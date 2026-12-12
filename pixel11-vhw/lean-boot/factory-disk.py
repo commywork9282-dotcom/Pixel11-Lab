@@ -10,7 +10,6 @@ The partition order and LBAs are the lab's own, not the physical UFS layout.
 import argparse
 import http.client
 import runpy
-import json
 import os
 import socket
 import struct
@@ -29,6 +28,15 @@ from firmware import SHA256, URL, factory_reader
 LBA = 4096
 MIB = 1 << 20
 CHUNK = MIB
+FACTORY_PARTITIONS = {
+    "system.img": (7006303181, 1394434048),
+    "system_other.img": (8400737290, 149504000),
+    "vendor_dlkm.img": (8550241350, 49819648),
+    "system_dlkm.img": (8600061058, 13201408),
+    "system_ext.img": (8613262525, 535924736),
+    "product.img": (9149187337, 5107736576),
+    "vendor.img": (14256923968, 1177985024),
+}
 
 
 class Remote:
@@ -99,7 +107,10 @@ class Remote:
 
 
 def build(stock, cache, odm=None):
-    records = {row["name"]: row for row in json.loads((PROJECT / "evidence/inventory.json").read_text())["inner"]}
+    records = {
+        name: {"bytes": length, "factory_payload_offset": offset}
+        for name, (offset, length) in FACTORY_PARTITIONS.items()
+    }
     layout = runpy.run_path(str(PROJECT / "super-image.py"))
     super_size, prefix, sources = layout["plan_layout"](
         (stock[0] / "super_empty.img").read_bytes(), records, None, include_system_other=True)

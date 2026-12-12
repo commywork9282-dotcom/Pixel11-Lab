@@ -1,12 +1,13 @@
-# Pixel 11 firmware on a lean device tree
+# Pixel 11 graphical boot
 
-Google's factory firmware for the Pixel 11 (`cubs`, Android 17, `CP4A.261205.008.B2`) boots to its own SystemUI, Pixel Launcher and Settings in QEMU, on both the DVT and MP device trees (2026-12-11). Drawing runs on the host's graphics card. A boot takes about two minutes, and Google's apps keep the guest busy for roughly four more.
+Run Google's Pixel 11 factory firmware (`cubs`, Android 17,
+`CP4A.261205.008.B2`) with a device tree for QEMU's hardware. For the
+packaged VM, see the [startup guide](../../release/START.md).
 
-![Every launcher app on DVT](evidence/2026-12-10-dvt-apps.jpg)
+The graphical boot uses QEMU PCI UFS and virtio devices. The test setup
+can boot the DVT and MP variants of the tree.
 
-The tree lists only hardware QEMU really has: 666 of 729 device nodes are set to `disabled` in a scratch copy, so the stock drivers load and bind to nothing. CPM, AONSS, AoC, SGIA, SMMU and the Pixel UFS controller are not involved.
-
-## What is stock and what is not
+## Guest configuration
 
 Stock and unmodified: kernel, ramdisks, all six slot A partitions, dm-verity on every logical partition, SELinux enforcing with the factory policy, and all apps.
 
@@ -25,42 +26,6 @@ The lab adds one thing to the disk, an `odm` partition. It is listed in a replac
 | Network | Isolated. Only adb on `127.0.0.1:5555` reaches the guest. Google's setup wizard was skipped through settings, and no terms were accepted. |
 
 The open guest parts come from Cuttlefish build 17174557 (`aosp_cf_arm64_only_phone`). They are drivers and test HALs; no part of the system image or the interface is replaced.
-
-## Speed
-
-Measured on an i5-10400F with a GTX 1650, on DVT. "Scroll" is the Settings list: median and 90th percentile frame time, and frames drawn in the same scripted swipes.
-
-| State | Boot | Settings cold start | Scroll p50 / p90 | Frames |
-| --- | --- | --- | --- | --- |
-| Crash loops and power HAL retries fixed, QEMU as released | 212 s | 5.9 s | 48 / 150 ms | 94 |
-| + CPU emulation patch | 116 s | 4.6 s | 25 / 31 ms | 269 |
-| + PGO and LTO build | 114 s | 4.0 s | 22 / 28 ms | 258 |
-| + one 60 Hz panel mode | 116 s | 2.8–3.8 s | 29 / 48 ms | 360 |
-
-The last step raises the frame count by 40 %. The frame times rise because Android was previously held to 37.5 frames a second. MP gives 31 / 48 ms and 356 frames.
-
-What made the difference:
-
-- **[CPU emulation patch](../qemu-10.2.1-cubs-tcg-speed.patch).** Exceptions no longer take QEMU's global lock, an address space switch no longer discards kernel translations, and a TLB invalidation by ASID goes only to the vCPUs that run it. It is correct only for a machine without EL2 and EL3, which it checks for.
-- **[Graphics patch](../qemu-10.2.1-cubs-gpu.patch).** Reading a frame back no longer holds the global lock. Frames go to a shared file, which [viewer.py](viewer.py) maps.
-- **Guest settings.** [The layer](layer/) drops power hints for absent hardware. The kernel runs with `arm64.nopauth`. SVE and PAuth must stay in the CPU model, since the userland is built for them.
-
-## Faults worth knowing
-
-- **Boot stalls with `VIRTGPU_WAIT failed with EBUSY`.** The guest has filled its graphics queue and waits; QEMU was never told. One way to get there is a missing barrier in QEMU between writing `avail_event` and reading the avail index. The graphics patch adds it, yet one later boot stalled the same way, for a reason not found. So the patch also looks at the queue every 5 ms, and takes buffers that have waited through two looks. The log then says `missed N notifications`. Most come in the first minutes after boot.
-- **The guest dies when its screen goes off.** Android suspends the kernel, and nothing in the lab can wake it: touch, console and `system_wakeup` all fail. [`lab-awake`](layer/awake/Awake.java) holds a wake lock, so the screen can now go off and come back.
-- **The camera cutout is tiny and off centre, and animation is capped at 37.5 Hz.** QEMU's EDID offers 5120×2160, which Android takes for the panel size. `CUBS_PANEL=hz,width_mm,height_mm` describes a phone panel instead. `boot.py` sets it.
-- **Random I/O errors in the guest.** Ubuntu limits each user to 80 % of a tmpfs. Keep the guest disk on a different tmpfs from the build tree.
-- **The phone powers off after boot.** A battery that is present at 0 % does that. `lab-boot.sh` sets `present` last.
-
-## Tests
-
-| Test | Result |
-| --- | --- |
-| 27 launcher apps | All open. Now Playing crashes in `com.google.android.as`, on a malformed UUID; the cause is not known. Apps that need an account or the internet stop at that screen. |
-| 21 Settings pages | All open, 16 of them checked on the current layer. Developer options crashes if the lab sets `ro.debuggable=1`, so it does not. |
-| MP | Boots in 122 s. Home screen, scrolling and three Settings pages checked. |
-| Restart | Guest-initiated shutdown and restart on the same `/data`, repeatedly. |
 
 ## Run
 

@@ -67,7 +67,8 @@ def archive_members(archive, prefix, names, directory):
 
 
 def bundle(args, stage):
-    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", "out")
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", "out", "evidence",
+                                   "REPORT.md", "DEVELOPMENT.md")
     for name in ("pixel11-vhw", "pixel-design"):
         shutil.copytree(ROOT / name, stage / name, ignore=ignore)
     for name in ("NOTICE", "README.md"):

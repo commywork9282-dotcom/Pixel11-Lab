@@ -8,3 +8,8 @@ __pycache__/
 *.img
 *.qcow2
 *.sock
+/pixel-design/kit/
+/pixel11-vhw/evidence/
+/pixel11-vhw/lean-boot/evidence/
+/pixel11-vhw/DEVELOPMENT.md
+/pixel11-vhw/REPORT.md
