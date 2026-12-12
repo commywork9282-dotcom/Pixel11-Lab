@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+runtime=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+exec "$runtime/lib/ld-linux-x86-64.so.2" --library-path "$runtime/lib" \
+  "$runtime/bin/qemu-system-aarch64" -L "$runtime/share/qemu" "$@"

@@ -175,7 +175,11 @@ def main():
     args.log.with_suffix(".json").write_text(json.dumps(
         {"argv": command, "seconds": round(time.time() - started), **status}, indent=2) + "\n")
     print(args.log, status)
+    if status["timed_out"]:
+        return 124
+    code = status["qemu_exit"]
+    return code if code >= 0 else 128 - code
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

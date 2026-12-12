@@ -8,6 +8,13 @@ The build runs on x86-64 Linux. Pixel Launcher, SystemUI and Settings work.
 QEMU provides the devices the guest needs, and the lab uses a test KeyMint
 service. The guest stays offline.
 
+## Downloads
+
+The [preview release](https://github.com/commywork9282-dotcom/Pixel11-Lab/releases/tag/v0.1.0)
+has a Linux bundle and a Windows launcher for WSL 2. Both download the
+factory firmware on the first run. The [startup notes](release/START.md)
+list the host requirements.
+
 ## Screenshots
 
 Taken from the running guest with the default dark theme.

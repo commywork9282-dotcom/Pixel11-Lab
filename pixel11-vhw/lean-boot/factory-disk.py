@@ -55,11 +55,16 @@ class Remote:
                 connection.request("GET", self.url.path, headers={
                     "Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"})
                 response = connection.getresponse()
-                data = response.read()
-                if response.status != 206 or len(data) != count:
+                if (response.status != 206 or
+                        response.getheader("Content-Range") != f"bytes {start}-{end}/{self.size}"):
                     raise OSError(f"bad range reply {response.status}")
+                data = response.read(count + 1)
+                if len(data) != count:
+                    raise OSError(f"short range reply at {start}")
                 return data
             except (OSError, http.client.HTTPException):
+                if connection is not None:
+                    connection.close()
                 self.local.c = None
                 if attempt == 3:
                     raise
